@@ -190,21 +190,21 @@ export default function AdminClassesPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Class Batches & Sections</h1>
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Class Batches & Sections</h1>
             <p className="text-xs text-slate-500 mt-1">
               Organize student cohorts, section enrollments, and academic terms.
             </p>
           </div>
           <button
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 self-start sm:self-auto"
+            className="px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all flex items-center gap-2 self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" /> Create Class Batch
           </button>
         </div>
 
         {/* Search */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+        <div className="p-4 rounded-2xl bg-white border border-slate-200/80">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -218,13 +218,13 @@ export default function AdminClassesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search classes by name or description..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             />
           </form>
         </div>
 
         {/* Classes Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
@@ -259,7 +259,7 @@ export default function AdminClassesPage() {
                           <p className="text-[11px] text-slate-400 font-normal mt-0.5">{cls.description}</p>
                         )}
                       </td>
-                      <td className="py-3.5 px-4 text-indigo-600 font-semibold">
+                      <td className="py-3.5 px-4 text-slate-900 font-semibold">
                         {cls.course?.title || "N/A"}
                       </td>
                       <td className="py-3.5 px-4 text-slate-600 font-mono">
@@ -268,7 +268,7 @@ export default function AdminClassesPage() {
                       <td className="py-3.5 px-4">
                         <button
                           onClick={() => openRoster(cls)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-bold transition-colors"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-blue-700 hover:bg-blue-100 font-bold transition-colors"
                         >
                           <Users className="w-3.5 h-3.5" />
                           <span>{cls._count?.enrollments || 0} Students</span>
@@ -284,7 +284,7 @@ export default function AdminClassesPage() {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => openRoster(cls)}
-                            className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-[11px] transition-colors"
+                            className="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-200 text-slate-900 font-bold text-[11px] transition-colors"
                           >
                             Manage Roster
                           </button>
@@ -321,7 +321,7 @@ export default function AdminClassesPage() {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="e.g. CSE Batch 2024 - Section Alpha"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -332,7 +332,7 @@ export default function AdminClassesPage() {
                   required
                   value={formData.courseId}
                   onChange={(e) => setFormData({ ...formData, courseId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 >
                   {courses.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -349,7 +349,7 @@ export default function AdminClassesPage() {
                   value={formData.academicYear}
                   onChange={(e) => setFormData({ ...formData, academicYear: e.target.value })}
                   placeholder="2024-2025"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
             </div>
@@ -361,7 +361,7 @@ export default function AdminClassesPage() {
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="Section notes, schedule, or room details..."
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -376,7 +376,7 @@ export default function AdminClassesPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-50"
               >
                 {submitting ? "Creating..." : "Create Class Batch"}
               </button>
@@ -399,7 +399,7 @@ export default function AdminClassesPage() {
                 <select
                   value={selectedStudentToEnroll}
                   onChange={(e) => setSelectedStudentToEnroll(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 >
                   <option value="">Select a student to enroll in this class...</option>
                   {allStudents
@@ -413,7 +413,7 @@ export default function AdminClassesPage() {
                 <button
                   type="submit"
                   disabled={!selectedStudentToEnroll}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all disabled:opacity-50 flex items-center gap-1.5 shrink-0"
+                  className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all disabled:opacity-50 flex items-center gap-1.5 shrink-0"
                 >
                   <UserPlus className="w-4 h-4" /> Enroll
                 </button>

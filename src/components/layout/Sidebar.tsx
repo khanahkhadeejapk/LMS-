@@ -49,14 +49,14 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       ],
     },
     {
-      title: "User Management",
+      title: "Users",
       items: [
         { name: "Students", href: "/admin/students", icon: GraduationCap },
         { name: "Teachers", href: "/admin/teachers", icon: Users },
       ],
     },
     {
-      title: "Academic Structure",
+      title: "Academics",
       items: [
         { name: "Courses", href: "/admin/courses", icon: BookOpen },
         { name: "Classes & Batches", href: "/admin/classes", icon: Layers },
@@ -64,7 +64,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       ],
     },
     {
-      title: "Learning Content",
+      title: "Content",
       items: [
         { name: "AI Assistant", href: "/student/assistant", icon: Sparkles },
         { name: "Materials", href: "/admin/materials", icon: FileText },
@@ -73,11 +73,11 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       ],
     },
     {
-      title: "System & Settings",
+      title: "System",
       items: [
         { name: "Activity Logs", href: "/admin/activity", icon: Activity },
         { name: "Settings", href: "/admin/settings", icon: Settings },
-        { name: "My Profile", href: "/admin/profile", icon: User },
+        { name: "Profile", href: "/admin/profile", icon: User },
       ],
     },
   ];
@@ -88,23 +88,23 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         { name: "Dashboard", href: "/teacher/dashboard", icon: LayoutDashboard },
         { name: "My Classes", href: "/teacher/classes", icon: Layers },
         { name: "My Students", href: "/teacher/students", icon: GraduationCap },
-        { name: "Assigned Subjects", href: "/teacher/subjects", icon: FolderKanban },
+        { name: "Subjects", href: "/teacher/subjects", icon: FolderKanban },
       ],
     },
     {
-      title: "Teaching & Grading",
+      title: "Teaching",
       items: [
         { name: "AI Assistant", href: "/student/assistant", icon: Sparkles },
-        { name: "Learning Materials", href: "/teacher/materials", icon: FileText },
+        { name: "Materials", href: "/teacher/materials", icon: FileText },
         { name: "Assignments", href: "/teacher/assignments", icon: FileCheck },
-        { name: "Submissions & Grading", href: "/teacher/submissions", icon: Award },
+        { name: "Grading", href: "/teacher/submissions", icon: Award },
         { name: "Announcements", href: "/teacher/announcements", icon: Megaphone },
-        { name: "Student Progress", href: "/teacher/progress", icon: TrendingUp },
+        { name: "Progress", href: "/teacher/progress", icon: TrendingUp },
       ],
     },
     {
       title: "Account",
-      items: [{ name: "My Profile", href: "/teacher/profile", icon: User }],
+      items: [{ name: "Profile", href: "/teacher/profile", icon: User }],
     },
   ];
 
@@ -112,24 +112,24 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     {
       items: [
         { name: "Dashboard", href: "/student/dashboard", icon: LayoutDashboard },
-        { name: "My Courses & Classes", href: "/student/courses", icon: BookOpen },
-        { name: "My Subjects", href: "/student/subjects", icon: FolderKanban },
+        { name: "Courses & Classes", href: "/student/courses", icon: BookOpen },
+        { name: "Subjects", href: "/student/subjects", icon: FolderKanban },
       ],
     },
     {
-      title: "Learning Hub",
+      title: "Learning",
       items: [
         { name: "AI Assistant", href: "/student/assistant", icon: Sparkles },
-        { name: "Materials & Notes", href: "/student/materials", icon: FileText },
-        { name: "My Assignments", href: "/student/assignments", icon: FileCheck },
+        { name: "Materials", href: "/student/materials", icon: FileText },
+        { name: "Assignments", href: "/student/assignments", icon: FileCheck },
         { name: "Announcements", href: "/student/announcements", icon: Megaphone },
-        { name: "Grades & Feedback", href: "/student/grades", icon: Award },
-        { name: "Academic Progress", href: "/student/progress", icon: TrendingUp },
+        { name: "Grades", href: "/student/grades", icon: Award },
+        { name: "Progress", href: "/student/progress", icon: TrendingUp },
       ],
     },
     {
       title: "Account",
-      items: [{ name: "My Profile", href: "/student/profile", icon: User }],
+      items: [{ name: "Profile", href: "/student/profile", icon: User }],
     },
   ];
 
@@ -142,43 +142,44 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
   return (
     <>
-      {/* Mobile Backdrop */}
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm md:hidden animate-fade-in"
+          className="fixed inset-0 z-40 bg-slate-950/30 backdrop-blur-sm md:hidden animate-fade-in"
         />
       )}
 
-      {/* Sidebar Container */}
       <aside
         className={cn(
-          "fixed top-0 bottom-0 left-0 z-50 w-64 bg-slate-900 text-slate-300 flex flex-col transition-transform duration-300 ease-in-out md:static md:translate-x-0 border-r border-slate-800",
+          "fixed top-0 bottom-0 left-0 z-50 w-60 bg-white text-slate-600 flex flex-col transition-transform duration-200 ease-out md:static md:translate-x-0 border-r border-slate-200/70 shrink-0",
           isOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        {/* Brand header */}
-        <div className="h-16 flex items-center justify-between px-6 border-b border-slate-800 bg-slate-950/40">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+        {/* Brand */}
+        <div className="h-16 flex items-center justify-between px-5 border-b border-slate-100">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:scale-105">
               <BookOpen className="w-4 h-4" />
             </div>
-            <span className="font-extrabold text-base text-white tracking-tight">LMS</span>
+            <span className="font-semibold text-base text-slate-950 tracking-tight">
+              LMS
+            </span>
           </Link>
           <button
             onClick={onClose}
-            className="md:hidden text-slate-400 hover:text-white p-1 rounded-lg"
+            className="md:hidden text-slate-400 hover:text-slate-900 p-1 rounded-lg transition-colors"
+            aria-label="Close sidebar"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Navigation list */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-6">
+        {/* Navigation */}
+        <div className="flex-1 overflow-y-auto px-3 py-5 space-y-6">
           {sections.map((section, idx) => (
-            <div key={idx} className="space-y-1">
+            <div key={idx} className="space-y-0.5">
               {section.title && (
-                <p className="px-3 text-[11px] font-semibold tracking-wider text-slate-500 uppercase mb-2">
+                <p className="px-3 text-[11px] font-medium text-slate-400 mb-1.5">
                   {section.title}
                 </p>
               )}
@@ -191,19 +192,19 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                     href={item.href}
                     onClick={() => onClose()}
                     className={cn(
-                      "flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all duration-150 group",
+                      "flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors",
                       isActive
-                        ? "bg-indigo-600 text-white shadow-sm shadow-indigo-600/30 font-bold"
-                        : "text-slate-400 hover:text-white hover:bg-slate-800/60"
+                        ? "bg-slate-950 text-white"
+                        : "text-slate-600 hover:text-slate-950 hover:bg-slate-100/80"
                     )}
                   >
                     <Icon
                       className={cn(
-                        "w-4 h-4 transition-colors",
-                        isActive ? "text-white" : "text-slate-400 group-hover:text-white"
+                        "w-4 h-4 shrink-0",
+                        isActive ? "text-white" : "text-slate-400"
                       )}
                     />
-                    <span>{item.name}</span>
+                    <span className="truncate">{item.name}</span>
                   </Link>
                 );
               })}
@@ -211,14 +212,16 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           ))}
         </div>
 
-        {/* Bottom Role Banner */}
-        <div className="p-4 border-t border-slate-800/80 bg-slate-950/30">
-          <div className="flex items-center gap-3 px-2 py-1.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+        {/* User Role Footer */}
+        <div className="p-4 border-t border-slate-100">
+          <div className="flex items-center gap-2.5 px-1">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
             <div className="min-w-0">
-              <p className="text-xs font-semibold text-white truncate">{user?.name}</p>
-              <p className="text-[10px] text-slate-400 font-mono tracking-wide uppercase">
-                {user?.role} ACCESS
+              <p className="text-xs font-medium text-slate-900 truncate">
+                {user?.name}
+              </p>
+              <p className="text-[10px] text-slate-400 capitalize">
+                {user?.role?.toLowerCase()} portal
               </p>
             </div>
           </div>

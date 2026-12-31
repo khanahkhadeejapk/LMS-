@@ -50,14 +50,14 @@ export default function StudentMaterialsPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Study Notes & Resources</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Study Notes & Resources</h1>
           <p className="text-xs text-slate-500 mt-1">
             Searchable repository of lecture slides, lab manuals, and revision documents.
           </p>
         </div>
 
         {/* Search & Filter Bar */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col md:flex-row gap-3 items-center justify-between">
+        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex flex-col md:flex-row gap-3 items-center justify-between">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -71,7 +71,7 @@ export default function StudentMaterialsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by topic, chapter, or keyword..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             />
           </form>
 
@@ -83,7 +83,7 @@ export default function StudentMaterialsPage() {
             <select
               value={fileTypeFilter}
               onChange={(e) => setFileTypeFilter(e.target.value)}
-              className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             >
               <option value="all">All File Formats</option>
               <option value="pdf">PDF Documents</option>
@@ -108,11 +108,11 @@ export default function StudentMaterialsPage() {
             materials.map((mat) => (
               <div
                 key={mat.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-lg border border-teal-200">
+                    <span className="text-[11px] font-bold text-teal-700 bg-slate-100 px-2.5 py-0.5 rounded-lg border border-teal-200">
                       {mat.subject?.code}
                     </span>
                     <Badge variant="outline" size="sm">
@@ -125,11 +125,11 @@ export default function StudentMaterialsPage() {
                       <FileText className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-extrabold text-sm text-slate-900 leading-snug line-clamp-2">
+                      <h3 className="font-semibold tracking-[-0.02em] text-sm text-slate-900 leading-snug line-clamp-2">
                         {mat.title}
                       </h3>
                       {mat.topic && (
-                        <p className="text-[11px] text-indigo-600 font-semibold mt-0.5">
+                        <p className="text-[11px] text-slate-900 font-semibold mt-0.5">
                           {mat.topic.name}
                         </p>
                       )}
@@ -148,7 +148,7 @@ export default function StudentMaterialsPage() {
                   <a
                     href={mat.fileUrl}
                     download={mat.fileName}
-                    className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition-all shadow-sm flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold transition-all flex items-center gap-1.5"
                   >
                     <Download className="w-3.5 h-3.5" /> Download
                   </a>

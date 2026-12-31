@@ -21,7 +21,6 @@ export function DashboardLayout({ children, allowedRoles }: DashboardLayoutProps
       if (!user) {
         router.push("/login");
       } else if (allowedRoles && !allowedRoles.includes(user.role)) {
-        // Redirect to their respective dashboard
         const redirectPath =
           user.role === "ADMIN"
             ? "/admin/dashboard"
@@ -35,13 +34,8 @@ export function DashboardLayout({ children, allowedRoles }: DashboardLayoutProps
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-semibold text-slate-500 tracking-wide uppercase">
-            Loading LMS...
-          </p>
-        </div>
+      <div className="min-h-screen bg-white flex items-center justify-center p-4">
+        <div className="w-6 h-6 border-2 border-slate-200 border-t-slate-900 rounded-full animate-spin" />
       </div>
     );
   }
@@ -51,7 +45,7 @@ export function DashboardLayout({ children, allowedRoles }: DashboardLayoutProps
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col md:flex-row">
+    <div className="min-h-screen bg-slate-50/40 text-slate-900 flex flex-col md:flex-row">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       <div className="flex-1 flex flex-col min-w-0">
@@ -60,7 +54,7 @@ export function DashboardLayout({ children, allowedRoles }: DashboardLayoutProps
           sidebarOpen={sidebarOpen}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto animate-fade-in">
+        <main className="flex-1 p-5 sm:p-7 lg:p-8 max-w-6xl w-full mx-auto animate-fade-in">
           {children}
         </main>
       </div>

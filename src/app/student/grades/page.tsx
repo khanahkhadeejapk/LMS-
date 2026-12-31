@@ -31,7 +31,7 @@ export default function StudentGradesPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Gradebook & Academic Transcript</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Gradebook & Academic Transcript</h1>
           <p className="text-xs text-slate-500 mt-1">
             Detailed breakdown of completed coursework, points awarded, and instructor evaluative feedback.
           </p>
@@ -50,20 +50,20 @@ export default function StudentGradesPage() {
             title="Evaluated Deliverables"
             value={evaluatedTasks.length}
             icon={CheckCircle}
-            iconBg="bg-blue-50"
-            iconColor="text-blue-600"
+            iconBg="bg-slate-100"
+            iconColor="text-slate-600"
           />
           <StatCard
             title="Total Coursework Units"
             value={assignments.length}
             icon={BookOpen}
-            iconBg="bg-indigo-50"
-            iconColor="text-indigo-600"
+            iconBg="bg-slate-50"
+            iconColor="text-slate-900"
           />
         </div>
 
         {/* Grades Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
@@ -111,7 +111,7 @@ export default function StudentGradesPage() {
                           {pct !== null ? (
                             <span
                               className={`font-mono font-bold ${
-                                pct >= 80 ? "text-emerald-600" : pct >= 60 ? "text-blue-600" : "text-amber-600"
+                                pct >= 80 ? "text-emerald-600" : pct >= 60 ? "text-slate-600" : "text-amber-600"
                               }`}
                             >
                               {pct}%

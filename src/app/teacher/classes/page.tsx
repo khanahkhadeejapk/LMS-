@@ -38,7 +38,7 @@ export default function TeacherClassesPage() {
     <DashboardLayout allowedRoles={["TEACHER"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">My Assigned Classes</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">My Assigned Classes</h1>
           <p className="text-xs text-slate-500 mt-1">
             Classes and student cohorts assigned to your teaching schedule.
           </p>
@@ -57,17 +57,17 @@ export default function TeacherClassesPage() {
             classes.map((cls) => (
               <div
                 key={cls.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-100">
+                    <span className="text-[11px] font-bold text-slate-900 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200/80">
                       {cls.course?.title}
                     </span>
                     <Badge variant="outline" size="sm">{cls.academicYear}</Badge>
                   </div>
 
-                  <h3 className="font-extrabold text-base text-slate-900 mb-1">{cls.name}</h3>
+                  <h3 className="font-semibold tracking-[-0.02em] text-base text-slate-900 mb-1">{cls.name}</h3>
                   <p className="text-xs text-slate-500 mb-4 line-clamp-2">
                     {cls.description || "Class cohort"}
                   </p>
@@ -88,7 +88,7 @@ export default function TeacherClassesPage() {
 
                   <button
                     onClick={() => openClassDetails(cls)}
-                    className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-sm"
+                    className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all"
                   >
                     View Roster
                   </button>

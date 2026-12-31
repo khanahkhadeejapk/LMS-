@@ -52,7 +52,7 @@ export default function AdminSettingsPage() {
     <DashboardLayout allowedRoles={["ADMIN"]}>
       <div className="max-w-4xl space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">System Settings</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">System Settings</h1>
           <p className="text-xs text-slate-500 mt-1">
             Global institutional preferences, storage limits, and academic parameters.
           </p>
@@ -60,9 +60,9 @@ export default function AdminSettingsPage() {
 
         <form onSubmit={handleSave} className="space-y-6">
           {/* General Branding */}
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-4">
+          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4">
             <h3 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
-              <Settings className="w-4 h-4 text-indigo-600" /> Institution Identity
+              <Settings className="w-4 h-4 text-slate-900" /> Institution Identity
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -73,7 +73,7 @@ export default function AdminSettingsPage() {
                   required
                   value={settings.site_name || ""}
                   onChange={(e) => setSettings({ ...settings, site_name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
 
@@ -84,7 +84,7 @@ export default function AdminSettingsPage() {
                   required
                   value={settings.support_email || ""}
                   onChange={(e) => setSettings({ ...settings, support_email: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
             </div>
@@ -96,15 +96,15 @@ export default function AdminSettingsPage() {
                 required
                 value={settings.academic_session || ""}
                 onChange={(e) => setSettings({ ...settings, academic_session: e.target.value })}
-                className="w-full sm:w-1/2 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full sm:w-1/2 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
           </div>
 
           {/* Security & Storage */}
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-4">
+          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4">
             <h3 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
-              <HardDrive className="w-4 h-4 text-purple-600" /> Storage & Access Policies
+              <HardDrive className="w-4 h-4 text-slate-600" /> Storage & Access Policies
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -119,7 +119,7 @@ export default function AdminSettingsPage() {
                   required
                   value={settings.max_upload_size_mb || "25"}
                   onChange={(e) => setSettings({ ...settings, max_upload_size_mb: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
 
@@ -128,7 +128,7 @@ export default function AdminSettingsPage() {
                 <select
                   value={settings.allow_registration || "false"}
                   onChange={(e) => setSettings({ ...settings, allow_registration: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 >
                   <option value="false">Disabled (Admin provisioned only)</option>
                   <option value="true">Enabled (Open self-registration)</option>
@@ -141,7 +141,7 @@ export default function AdminSettingsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-600/20 flex items-center gap-2 disabled:opacity-50 transition-all"
+              className="px-6 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold shadow-indigo-600/20 flex items-center gap-2 disabled:opacity-50 transition-all"
             >
               <Save className="w-4 h-4" />
               {saving ? "Saving Changes..." : "Save Settings"}

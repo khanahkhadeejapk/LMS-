@@ -11,9 +11,9 @@ import {
   FileText,
   FileCheck,
   Clock,
-  PlusCircle,
+  Plus,
   Award,
-  ArrowRight,
+  ArrowUpRight,
 } from "lucide-react";
 import Link from "next/link";
 import { formatDate, formatRelativeTime } from "@/lib/utils";
@@ -33,172 +33,139 @@ export default function TeacherDashboardPage() {
   return (
     <DashboardLayout allowedRoles={["TEACHER"]}>
       <div className="space-y-8">
-        {/* Header with Quick Actions */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Faculty Dashboard</h1>
-            <p className="text-xs text-slate-500 mt-1">
-              Teaching overview, pending grading queue, and student submission tracking.
+            <p className="text-xs font-medium text-slate-400 mb-1">Educator portal</p>
+            <h1 className="text-2xl sm:text-3xl font-semibold text-slate-950 tracking-[-0.03em]">
+              Overview
+            </h1>
+            <p className="text-sm text-slate-500 mt-1">
+              Classes, uploaded materials, and submissions awaiting review.
             </p>
           </div>
-          <div className="flex items-center gap-2.5">
-            <Link
-              href="/teacher/materials"
-              className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
-            >
-              <PlusCircle className="w-4 h-4" /> Upload Material
-            </Link>
+          <div className="flex items-center gap-2">
             <Link
               href="/teacher/assignments"
-              className="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all shadow-sm"
+              className="px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-950 text-xs font-medium transition-colors"
             >
-              New Assignment
+              New assignment
+            </Link>
+            <Link
+              href="/teacher/materials"
+              className="px-4 py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-medium transition-colors flex items-center gap-1.5"
+            >
+              <Plus className="w-3.5 h-3.5" /> Upload material
             </Link>
           </div>
         </div>
 
-        {/* 6 Core Stat Cards */}
+        {/* Stat Cards */}
         {loading ? (
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-6 gap-3.5">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-28 rounded-2xl bg-slate-200/70 animate-pulse" />
+              <div key={i} className="h-28 rounded-2xl bg-slate-100 animate-pulse" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            <StatCard title="Students" value={data?.stats?.assignedStudents || 0} icon={Users} />
+            <StatCard title="Classes" value={data?.stats?.classesCount || 0} icon={Layers} />
+            <StatCard title="Subjects" value={data?.stats?.subjectsCount || 0} icon={FolderKanban} />
+            <StatCard title="Materials" value={data?.stats?.uploadedMaterials || 0} icon={FileText} />
+            <StatCard title="Assignments" value={data?.stats?.assignments || 0} icon={FileCheck} />
             <StatCard
-              title="Assigned Students"
-              value={data?.stats?.assignedStudents || 0}
-              icon={Users}
-              iconBg="bg-blue-50"
-              iconColor="text-blue-600"
-            />
-            <StatCard
-              title="Assigned Classes"
-              value={data?.stats?.classesCount || 0}
-              icon={Layers}
-              iconBg="bg-purple-50"
-              iconColor="text-purple-600"
-            />
-            <StatCard
-              title="My Subjects"
-              value={data?.stats?.subjectsCount || 0}
-              icon={FolderKanban}
-              iconBg="bg-teal-50"
-              iconColor="text-teal-600"
-            />
-            <StatCard
-              title="Materials Uploaded"
-              value={data?.stats?.uploadedMaterials || 0}
-              icon={FileText}
-              iconBg="bg-cyan-50"
-              iconColor="text-cyan-600"
-            />
-            <StatCard
-              title="Assignments Created"
-              value={data?.stats?.assignments || 0}
-              icon={FileCheck}
-              iconBg="bg-indigo-50"
-              iconColor="text-indigo-600"
-            />
-            <StatCard
-              title="Pending to Grade"
+              title="To grade"
               value={data?.stats?.pendingSubmissions || 0}
               icon={Clock}
-              iconBg="bg-amber-50"
-              iconColor="text-amber-600"
               trend={
                 data?.stats?.pendingSubmissions > 0
-                  ? { value: "Action Needed", isPositive: false }
+                  ? { value: "Pending", isPositive: false }
                   : undefined
               }
             />
           </div>
         )}
 
-        {/* Submissions Pending Grading Queue & Recent Materials */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Submissions Queue */}
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <Award className="w-4 h-4 text-amber-500" />
-                  <h3 className="font-bold text-sm text-slate-900">Recent Student Submissions</h3>
-                </div>
-                <Link
-                  href="/teacher/submissions"
-                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
-                >
-                  Grade Desk <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+        {/* Submissions & Uploads */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 flex flex-col">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <Award className="w-4 h-4 text-slate-400" />
+                <h3 className="font-semibold text-sm text-slate-950">Recent submissions</h3>
               </div>
+              <Link
+                href="/teacher/submissions"
+                className="text-xs font-medium text-slate-500 hover:text-slate-950 flex items-center gap-0.5 transition-colors"
+              >
+                Grading desk <ArrowUpRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
 
-              <div className="divide-y divide-slate-100">
-                {data?.recentSubmissions?.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-6 text-center">
-                    No submissions currently awaiting grading.
-                  </p>
-                ) : (
-                  data?.recentSubmissions?.map((sub: any) => (
-                    <div key={sub.id} className="py-3 flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-900">{sub.student?.name}</p>
-                        <p className="text-[11px] text-slate-500 truncate mt-0.5">
-                          {sub.assignment?.title}
-                        </p>
-                        <span className="text-[10px] text-slate-400">
-                          {formatRelativeTime(sub.submittedAt)}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0">
-                        <Badge variant={sub.status === "GRADED" ? "success" : "warning"} size="sm">
-                          {sub.status}
-                        </Badge>
-                        <Link
-                          href="/teacher/submissions"
-                          className="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition-colors"
-                        >
-                          Grade
-                        </Link>
-                      </div>
+            <div className="divide-y divide-slate-100 flex-1">
+              {data?.recentSubmissions?.length === 0 ? (
+                <p className="text-xs text-slate-400 py-8 text-center">
+                  No submissions awaiting grading.
+                </p>
+              ) : (
+                data?.recentSubmissions?.map((sub: any) => (
+                  <div key={sub.id} className="py-3 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-slate-900">{sub.student?.name}</p>
+                      <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                        {sub.assignment?.title}
+                      </p>
+                      <span className="text-[11px] text-slate-400">
+                        {formatRelativeTime(sub.submittedAt)}
+                      </span>
                     </div>
-                  ))
-                )}
-              </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <Badge variant={sub.status === "GRADED" ? "success" : "warning"} size="sm">
+                        {sub.status}
+                      </Badge>
+                      <Link
+                        href="/teacher/submissions"
+                        className="px-3 py-1 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[11px] font-medium transition-colors"
+                      >
+                        Grade
+                      </Link>
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
 
-          {/* Recent Uploads & Announcements */}
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col justify-between">
+          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-indigo-600" />
-                  <h3 className="font-bold text-sm text-slate-900">Your Uploaded Materials</h3>
+                  <FileText className="w-4 h-4 text-slate-400" />
+                  <h3 className="font-semibold text-sm text-slate-950">Uploaded materials</h3>
                 </div>
                 <Link
                   href="/teacher/materials"
-                  className="text-xs font-semibold text-indigo-600 hover:text-indigo-800"
+                  className="text-xs font-medium text-slate-500 hover:text-slate-950 flex items-center gap-0.5 transition-colors"
                 >
-                  View All
+                  View all <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
               <div className="divide-y divide-slate-100">
                 {data?.recentUploads?.length === 0 ? (
-                  <p className="text-xs text-slate-400 py-6 text-center">
-                    No materials uploaded yet. Click "Upload Material" to share slides with students.
+                  <p className="text-xs text-slate-400 py-8 text-center">
+                    No materials uploaded yet.
                   </p>
                 ) : (
                   data?.recentUploads?.map((mat: any) => (
                     <div key={mat.id} className="py-3 flex items-center justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-slate-900 truncate">{mat.title}</p>
+                        <p className="text-xs font-medium text-slate-900 truncate">{mat.title}</p>
                         <p className="text-[11px] text-slate-400">{mat.subject?.name}</p>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-medium shrink-0">
+                      <span className="text-[11px] text-slate-400 shrink-0">
                         {formatDate(mat.createdAt)}
                       </span>
                     </div>
@@ -207,21 +174,21 @@ export default function TeacherDashboardPage() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs text-slate-500">Fast action:</span>
-              <div className="flex items-center gap-2">
+            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+              <span>Quick links</span>
+              <div className="flex items-center gap-3">
                 <Link
                   href="/teacher/announcements"
-                  className="text-xs font-semibold text-slate-700 hover:text-indigo-600"
+                  className="font-medium text-slate-600 hover:text-slate-950 transition-colors"
                 >
-                  Post Announcement
+                  Post announcement
                 </Link>
-                <span>•</span>
+                <span className="text-slate-200">·</span>
                 <Link
                   href="/teacher/students"
-                  className="text-xs font-semibold text-slate-700 hover:text-indigo-600"
+                  className="font-medium text-slate-600 hover:text-slate-950 transition-colors"
                 >
-                  View My Students
+                  My students
                 </Link>
               </div>
             </div>

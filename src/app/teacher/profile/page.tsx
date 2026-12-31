@@ -73,22 +73,22 @@ export default function TeacherProfilePage() {
     <DashboardLayout allowedRoles={["TEACHER"]}>
       <div className="max-w-4xl space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Instructor Profile & Credentials</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Instructor Profile & Credentials</h1>
           <p className="text-xs text-slate-500 mt-1">Manage public faculty bio, office hours, and credentials.</p>
         </div>
 
         {/* Identity Card */}
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex items-center gap-5">
+        <div className="p-6 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-5">
           <img
             src={
               user?.avatarUrl ||
               `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(user?.name || "Teacher")}`
             }
             alt={user?.name || "Teacher"}
-            className="w-16 h-16 rounded-full border-2 border-slate-200 object-cover shadow-sm"
+            className="w-16 h-16 rounded-full border-2 border-slate-200 object-cover"
           />
           <div>
-            <h3 className="text-lg font-extrabold text-slate-900">{user?.name}</h3>
+            <h3 className="text-lg font-semibold tracking-[-0.02em] text-slate-900">{user?.name}</h3>
             <p className="text-xs text-slate-500">{user?.email}</p>
             <div className="mt-2 flex items-center gap-2">
               <Badge variant="blue" size="sm">
@@ -100,9 +100,9 @@ export default function TeacherProfilePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Edit Profile Form */}
-          <form onSubmit={handleUpdateProfile} className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-4">
+          <form onSubmit={handleUpdateProfile} className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4">
             <h4 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
-              <User className="w-4 h-4 text-indigo-600" /> Teaching Profile
+              <User className="w-4 h-4 text-slate-900" /> Teaching Profile
             </h4>
 
             <div>
@@ -112,7 +112,7 @@ export default function TeacherProfilePage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -123,7 +123,7 @@ export default function TeacherProfilePage() {
                 value={qualification}
                 onChange={(e) => setQualification(e.target.value)}
                 placeholder="e.g. M.S. in Computer Science"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -134,7 +134,7 @@ export default function TeacherProfilePage() {
                 value={officeHours}
                 onChange={(e) => setOfficeHours(e.target.value)}
                 placeholder="Mon/Wed 2:00 PM - 4:00 PM"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -145,23 +145,23 @@ export default function TeacherProfilePage() {
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Teaching philosophy, background..."
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
             <button
               type="submit"
               disabled={savingProfile}
-              className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all disabled:opacity-50"
             >
               {savingProfile ? "Saving..." : "Save Faculty Details"}
             </button>
           </form>
 
           {/* Change Password Form */}
-          <form onSubmit={handleChangePassword} className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-4">
+          <form onSubmit={handleChangePassword} className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4">
             <h4 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
-              <Lock className="w-4 h-4 text-purple-600" /> Account Security
+              <Lock className="w-4 h-4 text-slate-600" /> Account Security
             </h4>
 
             <div>
@@ -172,7 +172,7 @@ export default function TeacherProfilePage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -184,14 +184,14 @@ export default function TeacherProfilePage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
             <button
               type="submit"
               disabled={changingPass}
-              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-sm disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all disabled:opacity-50"
             >
               {changingPass ? "Updating Password..." : "Update Password"}
             </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, ReactNode } from "react";
-import { CheckCircle, AlertCircle, Info, X } from "lucide-react";
+import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
 
 type ToastType = "success" | "error" | "info";
 
@@ -36,29 +36,30 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-md w-full px-4 pointer-events-none">
+      <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none">
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center justify-between gap-3 p-4 rounded-xl shadow-lg border backdrop-blur-md transition-all duration-300 animate-slide-up ${
-              toast.type === "success"
-                ? "bg-emerald-900/90 text-white border-emerald-700/60"
-                : toast.type === "error"
-                ? "bg-rose-900/90 text-white border-rose-700/60"
-                : "bg-slate-900/90 text-white border-slate-700/60"
-            }`}
+            className="pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-800 bg-slate-950/95 text-white backdrop-blur-md transition-all duration-200 animate-slide-up"
           >
-            <div className="flex items-center gap-3">
-              {toast.type === "success" && <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />}
-              {toast.type === "error" && <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />}
-              {toast.type === "info" && <Info className="w-5 h-5 text-blue-400 shrink-0" />}
-              <p className="text-sm font-medium">{toast.message}</p>
+            <div className="flex items-center gap-2.5 min-w-0">
+              {toast.type === "success" && (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              )}
+              {toast.type === "error" && (
+                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+              )}
+              {toast.type === "info" && (
+                <Info className="w-4 h-4 text-slate-300 shrink-0" />
+              )}
+              <p className="text-xs font-medium leading-snug">{toast.message}</p>
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-white/60 hover:text-white transition-colors p-1"
+              className="text-slate-400 hover:text-white transition-colors p-0.5 shrink-0"
+              aria-label="Dismiss notification"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             </button>
           </div>
         ))}

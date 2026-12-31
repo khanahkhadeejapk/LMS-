@@ -212,7 +212,7 @@ export default function TeacherMaterialsPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Teaching Materials</h1>
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Teaching Materials</h1>
             <p className="text-xs text-slate-500 mt-1">
               Upload lecture slides, problem sets, lab guides, and organize by subject topic.
             </p>
@@ -220,13 +220,13 @@ export default function TeacherMaterialsPage() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setShowTopicModal(true)}
-              className="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all shadow-sm flex items-center gap-1.5"
+              className="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-all flex items-center gap-1.5"
             >
-              <FolderPlus className="w-4 h-4 text-indigo-600" /> Add Topic Module
+              <FolderPlus className="w-4 h-4 text-slate-900" /> Add Topic Module
             </button>
             <button
               onClick={() => setShowUploadModal(true)}
-              className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all flex items-center gap-1.5"
             >
               <Upload className="w-4 h-4" /> Upload Material
             </button>
@@ -234,7 +234,7 @@ export default function TeacherMaterialsPage() {
         </div>
 
         {/* Search */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+        <div className="p-4 rounded-2xl bg-white border border-slate-200/80">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -248,13 +248,13 @@ export default function TeacherMaterialsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search materials by title or topic..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             />
           </form>
         </div>
 
         {/* Materials Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
@@ -290,7 +290,7 @@ export default function TeacherMaterialsPage() {
                           <div>
                             <p className="font-bold text-slate-900">{mat.title}</p>
                             {mat.topic && (
-                              <p className="text-[11px] text-indigo-600 font-semibold">{mat.topic.name}</p>
+                              <p className="text-[11px] text-slate-900 font-semibold">{mat.topic.name}</p>
                             )}
                           </div>
                         </div>
@@ -311,7 +311,7 @@ export default function TeacherMaterialsPage() {
                           <a
                             href={mat.fileUrl}
                             download={mat.fileName}
-                            className="p-1.5 text-slate-400 hover:text-indigo-600 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-400 hover:text-slate-900 rounded-lg transition-colors"
                             title="Download"
                           >
                             <Download className="w-4 h-4" />
@@ -349,7 +349,7 @@ export default function TeacherMaterialsPage() {
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 placeholder="e.g. Chapter 4: AVL Trees Lecture Slides"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -360,7 +360,7 @@ export default function TeacherMaterialsPage() {
                   required
                   value={formData.subjectId}
                   onChange={(e) => handleSubjectChange(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 >
                   {subjects.map((sub) => (
                     <option key={sub.id} value={sub.id}>
@@ -375,7 +375,7 @@ export default function TeacherMaterialsPage() {
                 <select
                   value={formData.topicId}
                   onChange={(e) => setFormData({ ...formData, topicId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 >
                   <option value="">General / None</option>
                   {topics.map((t) => (
@@ -389,7 +389,7 @@ export default function TeacherMaterialsPage() {
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Select File *</label>
-              <div className="border-2 border-dashed border-slate-200 rounded-xl p-4 text-center hover:border-indigo-400 transition-colors">
+              <div className="border-2 border-dashed border-slate-200 rounded-xl p-4 text-center hover:border-slate-400 transition-colors">
                 <input
                   type="file"
                   required
@@ -409,7 +409,7 @@ export default function TeacherMaterialsPage() {
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="Optional study notes or instructions for students..."
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -424,7 +424,7 @@ export default function TeacherMaterialsPage() {
               <button
                 type="submit"
                 disabled={uploading}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-50"
               >
                 {uploading ? "Uploading & Publishing..." : "Upload & Share"}
               </button>
@@ -447,7 +447,7 @@ export default function TeacherMaterialsPage() {
                 required
                 value={topicSubjectId}
                 onChange={(e) => setTopicSubjectId(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               >
                 {subjects.map((sub) => (
                   <option key={sub.id} value={sub.id}>
@@ -465,7 +465,7 @@ export default function TeacherMaterialsPage() {
                 value={topicName}
                 onChange={(e) => setTopicName(e.target.value)}
                 placeholder="e.g. Unit 3: Dynamic Programming"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -479,7 +479,7 @@ export default function TeacherMaterialsPage() {
               </button>
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"
+                className="px-4 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold"
               >
                 Create Topic
               </button>

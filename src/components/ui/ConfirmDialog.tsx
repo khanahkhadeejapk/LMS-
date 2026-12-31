@@ -31,19 +31,21 @@ export function ConfirmDialog({
     <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidth="sm">
       <div className="flex flex-col items-center text-center">
         <div
-          className={`w-12 h-12 rounded-full flex items-center justify-center mb-4 ${
-            isDestructive ? "bg-rose-50 text-rose-600" : "bg-amber-50 text-amber-600"
+          className={`w-10 h-10 rounded-full border flex items-center justify-center mb-4 ${
+            isDestructive
+              ? "bg-rose-50 text-rose-600 border-rose-200/70"
+              : "bg-slate-50 text-slate-600 border-slate-200/80"
           }`}
         >
-          <AlertTriangle className="w-6 h-6" />
+          <AlertTriangle className="w-4 h-4" />
         </div>
-        <p className="text-sm text-slate-600 mb-6">{message}</p>
-        <div className="flex items-center gap-3 w-full">
+        <p className="text-sm text-slate-500 mb-6 leading-relaxed">{message}</p>
+        <div className="flex items-center gap-2.5 w-full">
           <button
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors disabled:opacity-50"
+            className="flex-1 px-4 py-2.5 rounded-full border border-slate-200 text-slate-700 text-xs font-medium hover:bg-slate-50 hover:border-slate-300 transition-colors disabled:opacity-50"
           >
             {cancelText}
           </button>
@@ -51,10 +53,10 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={isLoading}
-            className={`flex-1 px-4 py-2.5 rounded-xl text-white text-sm font-semibold transition-all shadow-sm disabled:opacity-50 ${
+            className={`flex-1 px-4 py-2.5 rounded-full text-white text-xs font-medium transition-colors disabled:opacity-50 ${
               isDestructive
-                ? "bg-rose-600 hover:bg-rose-700 focus:ring-rose-500"
-                : "bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500"
+                ? "bg-rose-600 hover:bg-rose-700"
+                : "bg-slate-950 hover:bg-slate-800"
             }`}
           >
             {isLoading ? "Processing..." : confirmText}

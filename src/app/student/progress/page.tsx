@@ -29,7 +29,7 @@ export default function StudentProgressPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Academic Progress & Metrics</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Academic Progress & Metrics</h1>
           <p className="text-xs text-slate-500 mt-1">
             Visual milestones tracking coursework completion rates and performance per subject.
           </p>
@@ -48,8 +48,8 @@ export default function StudentProgressPage() {
               title="Overall Completion"
               value={`${data?.overallSummary?.overallCompletionRate || 0}%`}
               icon={TrendingUp}
-              iconBg="bg-purple-50"
-              iconColor="text-purple-600"
+              iconBg="bg-slate-100"
+              iconColor="text-slate-600"
             />
             <StatCard
               title="Tasks Finished"
@@ -70,25 +70,25 @@ export default function StudentProgressPage() {
               title="Mean Score"
               value={data?.overallSummary?.overallAverageGrade ? `${data.overallSummary.overallAverageGrade}%` : "100%"}
               icon={Award}
-              iconBg="bg-blue-50"
-              iconColor="text-blue-600"
+              iconBg="bg-slate-100"
+              iconColor="text-slate-600"
             />
           </div>
         )}
 
         {/* Subject Progress Cards */}
         <div className="space-y-4">
-          <h3 className="font-extrabold text-sm text-slate-900">Curriculum Subject Breakdown</h3>
+          <h3 className="font-semibold tracking-[-0.02em] text-sm text-slate-900">Curriculum Subject Breakdown</h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {data?.subjectProgress?.map((sub: any) => (
               <div
                 key={sub.subjectId}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-4"
+                className="p-6 rounded-2xl bg-white border border-slate-200/80 flex flex-col justify-between space-y-4"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono font-bold text-xs px-2.5 py-0.5 rounded-lg bg-teal-50 text-teal-700 border border-teal-200">
+                    <span className="font-mono font-bold text-xs px-2.5 py-0.5 rounded-lg bg-slate-100 text-teal-700 border border-teal-200">
                       {sub.subjectCode}
                     </span>
                     {sub.averageScore !== null && (
@@ -98,7 +98,7 @@ export default function StudentProgressPage() {
                     )}
                   </div>
 
-                  <h4 className="font-extrabold text-base text-slate-900">{sub.subjectName}</h4>
+                  <h4 className="font-semibold tracking-[-0.02em] text-base text-slate-900">{sub.subjectName}</h4>
                   <p className="text-xs text-slate-500 mt-0.5">Instructor: {sub.teacherName}</p>
                 </div>
 
@@ -112,7 +112,7 @@ export default function StudentProgressPage() {
 
                   <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
                     <div
-                      className="bg-indigo-600 h-full rounded-full transition-all duration-500"
+                      className="bg-slate-950 h-full rounded-full transition-all duration-500"
                       style={{ width: `${sub.completionRate}%` }}
                     />
                   </div>

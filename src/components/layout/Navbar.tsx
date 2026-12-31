@@ -10,7 +10,7 @@ import {
   LogOut,
   User as UserIcon,
   BookOpen,
-  CheckCircle,
+  CheckCircle2,
   FileText,
   AlertCircle,
   Clock,
@@ -32,7 +32,6 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
   const [showAIAssistant, setShowAIAssistant] = useState(false);
   const [notifications, setNotifications] = useState<any[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [loadingNotifications, setLoadingNotifications] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
 
   const notifRef = useRef<HTMLDivElement>(null);
@@ -40,7 +39,6 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
 
   const fetchNotifications = async () => {
     try {
-      setLoadingNotifications(true);
       const res = await fetch("/api/notifications");
       if (res.ok) {
         const data = await res.json();
@@ -49,8 +47,6 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
       }
     } catch {
       // ignore
-    } finally {
-      setLoadingNotifications(false);
     }
   };
 
@@ -60,7 +56,6 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
     }
   }, [user]);
 
-  // Close dropdowns on click outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (notifRef.current && !notifRef.current.contains(e.target as Node)) {
@@ -104,66 +99,56 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
     return "/student/profile";
   };
 
-  const getRoleBadge = () => {
-    if (user?.role === "ADMIN") return "bg-purple-100 text-purple-700 border-purple-200";
-    if (user?.role === "TEACHER") return "bg-blue-100 text-blue-700 border-blue-200";
-    return "bg-emerald-100 text-emerald-700 border-emerald-200";
-  };
-
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 sm:px-6 h-16 flex items-center justify-between shadow-sm">
+    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/70 px-4 sm:px-6 h-16 flex items-center justify-between">
       <div className="flex items-center gap-3">
         <button
           onClick={onToggleSidebar}
-          className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg md:hidden"
+          className="p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-100 rounded-lg md:hidden transition-colors"
           aria-label="Toggle Navigation"
         >
           {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
 
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shadow-indigo-200">
-            <BookOpen className="w-5 h-5" />
+        <Link href="/" className="flex items-center gap-2 md:hidden">
+          <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+            <BookOpen className="w-4 h-4" />
           </div>
-          <div>
-            <span className="font-extrabold text-lg text-slate-900 tracking-tight">LMS</span>
-          </div>
+          <span className="font-semibold text-base text-slate-950 tracking-tight">LMS</span>
         </Link>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
-        {/* AI Assistant Button */}
+      <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* AI Assistant Trigger */}
         <button
           onClick={() => setShowAIAssistant(true)}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-semibold text-xs shadow-sm shadow-indigo-200 transition-all active:scale-95"
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-800 font-medium text-xs transition-colors"
           title="Open AI Academic Assistant"
         >
-          <Sparkles className="w-3.5 h-3.5" />
+          <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
           <span className="hidden sm:inline">AI Assistant</span>
         </button>
 
-        {/* Notification Bell Dropdown */}
+        {/* Notifications */}
         <div className="relative" ref={notifRef}>
           <button
             onClick={() => setShowNotifications(!showNotifications)}
-            className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl relative transition-colors"
+            className="p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-100 rounded-full relative transition-colors"
             aria-label="Notifications"
           >
-            <Bell className="w-5 h-5" />
+            <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-sm">
-                {unreadCount > 9 ? "9+" : unreadCount}
-              </span>
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-indigo-600 ring-2 ring-white" />
             )}
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 py-2 z-50 animate-scale-up">
-              <div className="flex items-center justify-between px-4 py-2 border-b border-slate-100">
+            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200/80 shadow-lg shadow-slate-900/5 py-1.5 z-50 animate-scale-up">
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-100">
                 <div className="flex items-center gap-2">
-                  <h4 className="font-bold text-sm text-slate-900">Notifications</h4>
+                  <h4 className="font-semibold text-xs text-slate-950">Notifications</h4>
                   {unreadCount > 0 && (
-                    <span className="px-2 py-0.5 text-xs font-semibold bg-rose-100 text-rose-700 rounded-full">
+                    <span className="px-1.5 py-0.5 text-[10px] font-medium bg-slate-100 text-slate-700 rounded-full">
                       {unreadCount} new
                     </span>
                   )}
@@ -171,7 +156,7 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
                 {unreadCount > 0 && (
                   <button
                     onClick={() => markAsRead(undefined, true)}
-                    className="text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
+                    className="text-[11px] font-medium text-slate-500 hover:text-slate-950 transition-colors"
                   >
                     Mark all read
                   </button>
@@ -180,7 +165,7 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
 
               <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
                 {notifications.length === 0 ? (
-                  <div className="p-6 text-center text-slate-400 text-xs">
+                  <div className="p-8 text-center text-slate-400 text-xs">
                     No notifications yet.
                   </div>
                 ) : (
@@ -189,22 +174,22 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
                       key={notif.id}
                       onClick={() => !notif.isRead && markAsRead(notif.id)}
                       className={`p-3.5 hover:bg-slate-50 transition-colors cursor-pointer ${
-                        !notif.isRead ? "bg-indigo-50/40" : ""
+                        !notif.isRead ? "bg-slate-50/70" : ""
                       }`}
                     >
                       <div className="flex items-start gap-2.5">
                         <div className="mt-0.5 shrink-0">
                           {notif.type === "GRADE" ? (
-                            <CheckCircle className="w-4 h-4 text-emerald-500" />
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                           ) : notif.type === "MATERIAL" ? (
-                            <FileText className="w-4 h-4 text-blue-500" />
+                            <FileText className="w-4 h-4 text-slate-500" />
                           ) : (
-                            <AlertCircle className="w-4 h-4 text-amber-500" />
+                            <AlertCircle className="w-4 h-4 text-amber-600" />
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-xs font-bold text-slate-900 truncate">{notif.title}</p>
-                          <p className="text-xs text-slate-600 line-clamp-2 mt-0.5">{notif.message}</p>
+                          <p className="text-xs font-medium text-slate-900 truncate">{notif.title}</p>
+                          <p className="text-xs text-slate-500 line-clamp-2 mt-0.5">{notif.message}</p>
                           <div className="flex items-center gap-1 mt-1 text-[10px] text-slate-400">
                             <Clock className="w-3 h-3" />
                             <span>{formatRelativeTime(notif.createdAt)}</span>
@@ -219,11 +204,11 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
           )}
         </div>
 
-        {/* User Profile Menu */}
+        {/* User Menu */}
         <div className="relative" ref={userMenuRef}>
           <button
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="flex items-center gap-2.5 p-1 sm:p-1.5 rounded-xl hover:bg-slate-100 transition-colors"
+            className="flex items-center gap-2.5 p-1 pr-2 rounded-full hover:bg-slate-100 transition-colors"
           >
             <img
               src={
@@ -233,22 +218,20 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
                 )}`
               }
               alt={user?.name || "User Avatar"}
-              className="w-8 h-8 rounded-full border border-slate-200 object-cover"
+              className="w-7 h-7 rounded-full border border-slate-200 object-cover"
             />
             <div className="hidden md:flex flex-col text-left">
-              <span className="text-xs font-bold text-slate-900 leading-tight">{user?.name}</span>
-              <span
-                className={`text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.2 rounded border w-fit mt-0.5 ${getRoleBadge()}`}
-              >
-                {user?.role}
+              <span className="text-xs font-medium text-slate-900 leading-tight">{user?.name}</span>
+              <span className="text-[10px] text-slate-400 capitalize leading-tight">
+                {user?.role?.toLowerCase()}
               </span>
             </div>
           </button>
 
           {showUserMenu && (
-            <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-2xl border border-slate-200 py-1.5 z-50 animate-scale-up">
+            <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl border border-slate-200/80 shadow-lg shadow-slate-900/5 py-1.5 z-50 animate-scale-up">
               <div className="px-4 py-2.5 border-b border-slate-100">
-                <p className="text-xs font-bold text-slate-900">{user?.name}</p>
+                <p className="text-xs font-semibold text-slate-950">{user?.name}</p>
                 <p className="text-[11px] text-slate-500 truncate">{user?.email}</p>
               </div>
 
@@ -256,7 +239,7 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
                 <Link
                   href={getProfileLink()}
                   onClick={() => setShowUserMenu(false)}
-                  className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-indigo-600 transition-colors"
+                  className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-950 transition-colors"
                 >
                   <UserIcon className="w-4 h-4 text-slate-400" />
                   My Profile
@@ -269,10 +252,10 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
                     setShowUserMenu(false);
                     logout();
                   }}
-                  className="flex items-center gap-2.5 px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 w-full text-left transition-colors"
+                  className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 w-full text-left transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
-                  Log Out
+                  Sign out
                 </button>
               </div>
             </div>
@@ -280,7 +263,6 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
         </div>
       </div>
 
-      {/* AI Assistant Modal Dialog */}
       <AIAssistantModal
         isOpen={showAIAssistant}
         onClose={() => setShowAIAssistant(false)}

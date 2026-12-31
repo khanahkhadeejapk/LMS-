@@ -130,14 +130,14 @@ export default function TeacherSubmissionsPage() {
     <DashboardLayout allowedRoles={["TEACHER"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Grading Desk & Submissions</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Grading Desk & Submissions</h1>
           <p className="text-xs text-slate-500 mt-1">
             Review student files, assess deliverables, enter scores, and provide constructive feedback.
           </p>
         </div>
 
         {/* Filter Bar */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <span className="text-xs font-bold text-slate-700 shrink-0">Filter by Assignment:</span>
             <select
@@ -146,7 +146,7 @@ export default function TeacherSubmissionsPage() {
                 setSelectedAssignmentId(e.target.value);
                 fetchSubmissionsForAssignment(e.target.value);
               }}
-              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-80"
+              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/15 w-full sm:w-80"
             >
               <option value="all">All Assignments (Recent Submissions)</option>
               {assignments.map((a) => (
@@ -159,7 +159,7 @@ export default function TeacherSubmissionsPage() {
         </div>
 
         {/* Submissions Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
@@ -215,7 +215,7 @@ export default function TeacherSubmissionsPage() {
                           <a
                             href={sub.fileUrl}
                             download={sub.fileName}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-bold transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-900 hover:bg-slate-200 font-bold transition-colors"
                           >
                             <Download className="w-3.5 h-3.5" />
                             <span className="max-w-[120px] truncate">{sub.fileName || "Download"}</span>
@@ -253,7 +253,7 @@ export default function TeacherSubmissionsPage() {
                       <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => openGradingModal(sub)}
-                          className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition-all shadow-sm"
+                          className="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs transition-all"
                         >
                           {sub.status === "GRADED" ? "Update Grade" : "Enter Grade"}
                         </button>
@@ -291,7 +291,7 @@ export default function TeacherSubmissionsPage() {
                     <a
                       href={gradingSubmission.fileUrl}
                       download={gradingSubmission.fileName}
-                      className="font-bold text-indigo-600 hover:underline inline-flex items-center gap-1"
+                      className="font-bold text-slate-900 hover:underline inline-flex items-center gap-1"
                     >
                       <Download className="w-3.5 h-3.5" />
                       {gradingSubmission.fileName}
@@ -322,7 +322,7 @@ export default function TeacherSubmissionsPage() {
                   value={marks}
                   onChange={(e) => setMarks(e.target.value)}
                   placeholder="e.g. 92.5"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
 
@@ -335,7 +335,7 @@ export default function TeacherSubmissionsPage() {
                   value={feedback}
                   onChange={(e) => setFeedback(e.target.value)}
                   placeholder="Constructive feedback, highlights of student code/essay, areas for improvement..."
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
 
@@ -350,7 +350,7 @@ export default function TeacherSubmissionsPage() {
                 <button
                   type="submit"
                   disabled={savingGrade}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-50"
                 >
                   {savingGrade ? "Submitting Grade..." : "Save Grade & Notify Student"}
                 </button>

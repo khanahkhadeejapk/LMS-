@@ -24,7 +24,7 @@ export default function TeacherSubjectsPage() {
     <DashboardLayout allowedRoles={["TEACHER"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Assigned Subjects</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Assigned Subjects</h1>
           <p className="text-xs text-slate-500 mt-1">
             Course modules and curriculum subjects assigned to your teaching workload.
           </p>
@@ -43,17 +43,17 @@ export default function TeacherSubjectsPage() {
             subjects.map((sub) => (
               <div
                 key={sub.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200">
+                    <span className="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-teal-700 border border-teal-200">
                       {sub.code}
                     </span>
                     <Badge variant="blue" size="sm">{sub.class?.name}</Badge>
                   </div>
 
-                  <h3 className="font-extrabold text-base text-slate-900 mb-1">{sub.name}</h3>
+                  <h3 className="font-semibold tracking-[-0.02em] text-base text-slate-900 mb-1">{sub.name}</h3>
                   <p className="text-xs text-slate-500 mb-4 line-clamp-2">
                     {sub.description || "Course curriculum module"}
                   </p>
@@ -67,14 +67,14 @@ export default function TeacherSubjectsPage() {
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1">
-                      <FileCheck className="w-3.5 h-3.5 text-indigo-500" />
+                      <FileCheck className="w-3.5 h-3.5 text-slate-500" />
                       {sub._count?.assignments || 0} Assignments
                     </span>
                   </div>
 
                   <Link
                     href={`/teacher/materials?subjectId=${sub.id}`}
-                    className="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors"
+                    className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-200 text-slate-900 text-xs font-bold transition-colors"
                   >
                     Materials
                   </Link>

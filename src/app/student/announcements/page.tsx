@@ -22,7 +22,7 @@ export default function StudentAnnouncementsPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Campus & Class Announcements</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Campus & Class Announcements</h1>
           <p className="text-xs text-slate-500 mt-1">
             Stay updated with academic bulletins, schedule notices, and teacher communications.
           </p>
@@ -41,7 +41,7 @@ export default function StudentAnnouncementsPage() {
             announcements.map((item) => (
               <div
                 key={item.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all space-y-2.5"
+                className="p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all space-y-2.5"
               >
                 <div className="flex items-center gap-2">
                   <Badge
@@ -59,7 +59,7 @@ export default function StudentAnnouncementsPage() {
                   <span className="text-xs text-slate-400">• {formatDate(item.createdAt)}</span>
                 </div>
 
-                <h3 className="font-extrabold text-base text-slate-900">{item.title}</h3>
+                <h3 className="font-semibold tracking-[-0.02em] text-base text-slate-900">{item.title}</h3>
                 <p className="text-xs text-slate-600 leading-relaxed whitespace-pre-line">
                   {item.content}
                 </p>

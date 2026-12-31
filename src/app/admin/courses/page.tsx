@@ -114,7 +114,7 @@ export default function AdminCoursesPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Courses & Programs</h1>
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Courses & Programs</h1>
             <p className="text-xs text-slate-500 mt-1">
               Organize academic departments, degree paths, and certifications.
             </p>
@@ -131,14 +131,14 @@ export default function AdminCoursesPage() {
               });
               setShowAddModal(true);
             }}
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 self-start sm:self-auto"
+            className="px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all flex items-center gap-2 self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" /> Add New Course
           </button>
         </div>
 
         {/* Search */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+        <div className="p-4 rounded-2xl bg-white border border-slate-200/80">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -152,7 +152,7 @@ export default function AdminCoursesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search courses by title, code, or description..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             />
           </form>
         </div>
@@ -171,11 +171,11 @@ export default function AdminCoursesPage() {
             courses.map((course) => (
               <div
                 key={course.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3">
-                    <span className="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    <span className="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-slate-50 text-slate-900 border border-slate-200">
                       {course.code}
                     </span>
                     <Badge variant={course.status === "ACTIVE" ? "success" : "warning"} size="sm">
@@ -183,7 +183,7 @@ export default function AdminCoursesPage() {
                     </Badge>
                   </div>
 
-                  <h3 className="font-extrabold text-base text-slate-900 leading-snug mb-1.5">
+                  <h3 className="font-semibold tracking-[-0.02em] text-base text-slate-900 leading-snug mb-1.5">
                     {course.title}
                   </h3>
                   <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-4">
@@ -210,7 +210,7 @@ export default function AdminCoursesPage() {
                         });
                         setShowAddModal(true);
                       }}
-                      className="p-1.5 text-slate-400 hover:text-indigo-600 rounded-lg transition-colors"
+                      className="p-1.5 text-slate-400 hover:text-slate-900 rounded-lg transition-colors"
                       title="Edit Course"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -245,7 +245,7 @@ export default function AdminCoursesPage() {
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 placeholder="e.g. Computer Science & Engineering"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -258,7 +258,7 @@ export default function AdminCoursesPage() {
                   value={formData.code}
                   onChange={(e) => setFormData({ ...formData, code: e.target.value })}
                   placeholder="e.g. CSE-100"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
               <div>
@@ -269,7 +269,7 @@ export default function AdminCoursesPage() {
                   value={formData.academicYear}
                   onChange={(e) => setFormData({ ...formData, academicYear: e.target.value })}
                   placeholder="2024-2025"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
             </div>
@@ -281,7 +281,7 @@ export default function AdminCoursesPage() {
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="Brief summary of program curriculum and focus areas..."
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -290,7 +290,7 @@ export default function AdminCoursesPage() {
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               >
                 <option value="ACTIVE">ACTIVE</option>
                 <option value="DRAFT">DRAFT</option>
@@ -309,7 +309,7 @@ export default function AdminCoursesPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-50"
               >
                 {submitting ? "Saving..." : editingCourse ? "Update Course" : "Create Course"}
               </button>

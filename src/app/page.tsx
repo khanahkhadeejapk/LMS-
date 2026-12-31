@@ -5,17 +5,37 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
+  ArrowRight,
+  ArrowUpRight,
   BookOpen,
   GraduationCap,
-  Users,
   Shield,
-  ArrowRight,
-  CheckCircle2,
-  FileCheck,
-  Megaphone,
-  BarChart3,
-  Award,
+  Users,
 } from "lucide-react";
+
+const portals = [
+  {
+    icon: Shield,
+    role: "Administrators",
+    description:
+      "Manage users, courses, class cohorts, and audit logs from a single workspace.",
+    highlights: ["User & role control", "Course builder", "Activity logs"],
+  },
+  {
+    icon: Users,
+    role: "Educators",
+    description:
+      "Share lecture materials, publish assignments, and grade submissions quickly.",
+    highlights: ["Scoped rosters", "Materials hub", "Grading desk"],
+  },
+  {
+    icon: GraduationCap,
+    role: "Students",
+    description:
+      "Follow enrolled subjects, submit coursework on time, and track your grades.",
+    highlights: ["Notes & resources", "Assignments", "Progress view"],
+  },
+];
 
 export default function HomePage() {
   const { user, loading } = useAuth();
@@ -31,118 +51,122 @@ export default function HomePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
-        <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="w-6 h-6 border-2 border-slate-200 border-t-slate-900 rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white selection:bg-indigo-500 selection:text-white flex flex-col">
-      {/* Top Header */}
-      <header className="border-b border-slate-800 bg-slate-950/60 backdrop-blur sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-600/30">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <span className="font-extrabold text-xl tracking-tight">LMS</span>
-          </div>
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col selection:bg-indigo-600 selection:text-white">
+      {/* Subtle top wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(99,102,241,0.09),transparent)]"
+      />
 
-          <div className="flex items-center gap-4">
-            <Link
-              href="/login"
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all shadow-md shadow-indigo-600/20 flex items-center gap-2"
-            >
-              Sign In to Portal <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+      {/* Header */}
+      <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:scale-105">
+              <BookOpen className="w-4 h-4" />
+            </div>
+            <span className="font-semibold text-base tracking-tight text-slate-900">
+              LMS
+            </span>
+          </Link>
+
+          <Link
+            href="/login"
+            className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1"
+          >
+            Sign in
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </div>
       </header>
 
-      {/* Hero Section */}
-      <main className="flex-1 flex flex-col justify-center items-center px-6 py-20 text-center max-w-5xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/80 border border-indigo-700/50 text-indigo-300 text-xs font-semibold mb-6">
-          <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse" />
-          Enterprise-Ready Learning Management Platform
-        </div>
+      {/* Main */}
+      <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-6">
+        {/* Hero */}
+        <section className="pt-24 pb-20 sm:pt-32 sm:pb-28 text-center">
+          <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-600 mb-8">
+            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
+            Role-based academic platform
+          </p>
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-3xl leading-tight">
-          Modern Education. <br />
-          <span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-indigo-200 bg-clip-text text-transparent">
-            Role-Based & Powerful.
-          </span>
-        </h1>
+          <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.035em] text-slate-950 max-w-3xl mx-auto leading-[1.08]">
+            Simple, focused learning for modern campuses.
+          </h1>
 
-        <p className="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
-          Our LMS delivers streamlined academic administration, class management,
-          interactive learning materials, assignment grading, and real-time student progress tracking.
-        </p>
+          <p className="mt-6 text-base sm:text-lg text-slate-500 max-w-xl mx-auto leading-relaxed">
+            Courses, materials, assignments, and grades—organized cleanly for
+            administrators, teachers, and students.
+          </p>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            href="/login"
-            className="px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-all shadow-xl shadow-indigo-600/30 flex items-center gap-2"
-          >
-            Launch LMS Demo <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        {/* 3 User Roles Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20 text-left w-full">
-          {/* Admin Role */}
-          <div className="p-6 rounded-2xl bg-slate-800/60 border border-slate-700/80 backdrop-blur hover:border-indigo-500/50 transition-all">
-            <div className="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-4">
-              <Shield className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-white">Administrator</h3>
-            <p className="text-xs text-slate-400 mt-2 mb-4 leading-relaxed">
-              Complete platform oversight: manage students, teachers, courses, classes, enrollments, audit logs, and settings.
-            </p>
-            <div className="space-y-1.5 text-xs text-slate-300">
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-purple-400" /> User activation / deactivation</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-purple-400" /> Academic course & batch builder</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-purple-400" /> Real-time activity audit trails</div>
-            </div>
+          <div className="mt-10 flex items-center justify-center gap-4">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-sm font-medium transition-colors"
+            >
+              Open portal
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <a
+              href="#portals"
+              className="inline-flex items-center px-5 py-3 rounded-full border border-slate-200 hover:border-slate-300 bg-white text-slate-700 hover:text-slate-950 text-sm font-medium transition-colors"
+            >
+              Explore roles
+            </a>
           </div>
+        </section>
 
-          {/* Teacher Role */}
-          <div className="p-6 rounded-2xl bg-slate-800/60 border border-slate-700/80 backdrop-blur hover:border-indigo-500/50 transition-all">
-            <div className="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center mb-4">
-              <Users className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-white">Educator / Teacher</h3>
-            <p className="text-xs text-slate-400 mt-2 mb-4 leading-relaxed">
-              Focus on assigned subjects: upload documents & videos, publish assignments, grade submissions, and give feedback.
-            </p>
-            <div className="space-y-1.5 text-xs text-slate-300">
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-400" /> Scoped class & student access</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-400" /> Document & topic repository</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-blue-400" /> Fast interactive grading desk</div>
-            </div>
-          </div>
+        {/* Portals */}
+        <section
+          id="portals"
+          className="border-t border-slate-200/80 py-16 sm:py-20"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
+            {portals.map(({ icon: Icon, role, description, highlights }) => (
+              <div
+                key={role}
+                className="py-8 md:py-2 md:px-8 first:pt-0 md:first:pl-0 last:pb-0 md:last:pr-0 flex flex-col"
+              >
+                <div className="w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 flex items-center justify-center mb-5">
+                  <Icon className="w-4 h-4" />
+                </div>
 
-          {/* Student Role */}
-          <div className="p-6 rounded-2xl bg-slate-800/60 border border-slate-700/80 backdrop-blur hover:border-indigo-500/50 transition-all">
-            <div className="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
-              <GraduationCap className="w-6 h-6" />
-            </div>
-            <h3 className="text-lg font-bold text-white">Student</h3>
-            <p className="text-xs text-slate-400 mt-2 mb-4 leading-relaxed">
-              Distraction-free learning portal: access subject notes, submit assignments, track grades, and receive notifications.
-            </p>
-            <div className="space-y-1.5 text-xs text-slate-300">
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Enrolled courses & notes search</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> File upload assignment submissions</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Real-time grades & GPA breakdown</div>
-            </div>
+                <h2 className="text-base font-semibold text-slate-950 tracking-tight">
+                  {role}
+                </h2>
+
+                <p className="mt-2 text-sm text-slate-500 leading-relaxed flex-1">
+                  {description}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {highlights.map((item) => (
+                    <span
+                      key={item}
+                      className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-100 text-[11px] font-medium text-slate-600"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
+        </section>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-        LMS Platform • Built with Next.js, Prisma & TypeScript
+      <footer className="relative z-10 border-t border-slate-100">
+        <div className="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+          <span>© {new Date().getFullYear()} LMS</span>
+          <span>Next.js · Prisma · TypeScript</span>
+        </div>
       </footer>
     </div>
   );

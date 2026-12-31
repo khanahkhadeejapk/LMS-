@@ -48,14 +48,14 @@ export default function TeacherStudentsPage() {
     <DashboardLayout allowedRoles={["TEACHER"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">My Students</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">My Students</h1>
           <p className="text-xs text-slate-500 mt-1">
             Students enrolled in your assigned classes and academic subject sections.
           </p>
         </div>
 
         {/* Search */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+        <div className="p-4 rounded-2xl bg-white border border-slate-200/80">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -69,13 +69,13 @@ export default function TeacherStudentsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by student name, ID, or email..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             />
           </form>
         </div>
 
         {/* Students Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
@@ -133,7 +133,7 @@ export default function TeacherStudentsPage() {
                       <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => setSelectedStudent(student)}
-                          className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-colors inline-flex items-center gap-1"
+                          className="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-200 text-slate-900 text-xs font-bold transition-colors inline-flex items-center gap-1"
                         >
                           <Eye className="w-3.5 h-3.5" /> View Profile
                         </button>
@@ -166,9 +166,9 @@ export default function TeacherStudentsPage() {
                   className="w-14 h-14 rounded-full border border-slate-200 object-cover"
                 />
                 <div>
-                  <h4 className="text-base font-extrabold text-slate-900">{selectedStudent.name}</h4>
+                  <h4 className="text-base font-semibold tracking-[-0.02em] text-slate-900">{selectedStudent.name}</h4>
                   <p className="text-xs text-slate-500">{selectedStudent.email}</p>
-                  <p className="text-xs font-mono font-semibold text-indigo-600 mt-1">
+                  <p className="text-xs font-mono font-semibold text-slate-900 mt-1">
                     ID: {selectedStudent.studentProfile?.studentId || "N/A"}
                   </p>
                 </div>

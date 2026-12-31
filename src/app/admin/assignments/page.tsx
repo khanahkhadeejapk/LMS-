@@ -43,14 +43,14 @@ export default function AdminAssignmentsPage() {
     <DashboardLayout allowedRoles={["ADMIN"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Assignment Monitor</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Assignment Monitor</h1>
           <p className="text-xs text-slate-500 mt-1">
             Global view of student tasks, homework deadlines, and submission rates.
           </p>
         </div>
 
         {/* Search */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+        <div className="p-4 rounded-2xl bg-white border border-slate-200/80">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -64,13 +64,13 @@ export default function AdminAssignmentsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search assignments by title or subject..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             />
           </form>
         </div>
 
         {/* Assignments Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
@@ -104,7 +104,7 @@ export default function AdminAssignmentsPage() {
                         <td className="py-3.5 px-4 font-bold text-slate-900">
                           {assign.title}
                           {assign.attachmentName && (
-                            <span className="block text-[11px] text-indigo-600 font-normal mt-0.5">
+                            <span className="block text-[11px] text-slate-900 font-normal mt-0.5">
                               Attachment: {assign.attachmentName}
                             </span>
                           )}
@@ -123,7 +123,7 @@ export default function AdminAssignmentsPage() {
                           {assign.maxMarks} pts
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-900 font-bold">
                             <Users className="w-3.5 h-3.5" />
                             {assign._count?.submissions || 0} Submissions
                           </span>

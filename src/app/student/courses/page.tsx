@@ -24,7 +24,7 @@ export default function StudentCoursesPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">My Courses & Academic Batches</h1>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">My Courses & Academic Batches</h1>
           <p className="text-xs text-slate-500 mt-1">
             Official degree programs and class cohorts you are currently actively enrolled in.
           </p>
@@ -43,14 +43,14 @@ export default function StudentCoursesPage() {
             classes.map((cls) => (
               <div
                 key={cls.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-4"
+                className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                   <div>
-                    <span className="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-100">
+                    <span className="text-[11px] font-bold text-slate-900 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200/80">
                       {cls.course?.title} ({cls.course?.code})
                     </span>
-                    <h2 className="text-lg font-extrabold text-slate-900 mt-1">{cls.name}</h2>
+                    <h2 className="text-lg font-semibold tracking-[-0.02em] text-slate-900 mt-1">{cls.name}</h2>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant="outline" size="sm">Academic Year: {cls.academicYear}</Badge>
@@ -69,7 +69,7 @@ export default function StudentCoursesPage() {
                         className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 transition-colors flex flex-col justify-between"
                       >
                         <div>
-                          <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 w-fit block mb-1">
+                          <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-teal-700 border border-teal-200 w-fit block mb-1">
                             {sub.code}
                           </span>
                           <h5 className="font-bold text-xs text-slate-900">{sub.name}</h5>
@@ -84,7 +84,7 @@ export default function StudentCoursesPage() {
                           </span>
                           <Link
                             href="/student/materials"
-                            className="font-bold text-indigo-600 hover:text-indigo-800"
+                            className="font-bold text-slate-900 hover:text-slate-950"
                           >
                             Open Notes
                           </Link>

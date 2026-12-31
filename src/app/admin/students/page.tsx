@@ -159,21 +159,21 @@ export default function AdminStudentsPage() {
         {/* Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Student Directory</h1>
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Student Directory</h1>
             <p className="text-xs text-slate-500 mt-1">
               Enroll, monitor, activate, and manage academic cohorts.
             </p>
           </div>
           <button
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 self-start sm:self-auto"
+            className="px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all flex items-center gap-2 self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" /> Add New Student
           </button>
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm flex flex-col md:flex-row gap-3 items-center justify-between">
+        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex flex-col md:flex-row gap-3 items-center justify-between">
           <form onSubmit={handleSearchSubmit} className="flex-1 w-full md:max-w-md relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -181,7 +181,7 @@ export default function AdminStudentsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by student name, ID, or email..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15 text-slate-800"
             />
           </form>
 
@@ -196,7 +196,7 @@ export default function AdminStudentsPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
             >
               <option value="all">All Students</option>
               <option value="active">Active Only</option>
@@ -214,7 +214,7 @@ export default function AdminStudentsPage() {
         </div>
 
         {/* Table of Students */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
+        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
@@ -232,7 +232,7 @@ export default function AdminStudentsPage() {
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-slate-400">
                       <div className="flex flex-col items-center gap-2">
-                        <div className="w-6 h-6 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-6 h-6 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
                         <span>Loading student records...</span>
                       </div>
                     </td>
@@ -287,7 +287,7 @@ export default function AdminStudentsPage() {
                                 setSelectedStudent(student);
                                 setShowDetailModal(true);
                               }}
-                              className="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                              className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
                               title="View Profile"
                             >
                               <Eye className="w-4 h-4" />
@@ -355,7 +355,7 @@ export default function AdminStudentsPage() {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="e.g. John Doe"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               />
             </div>
 
@@ -368,7 +368,7 @@ export default function AdminStudentsPage() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="student@example.com"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
               <div>
@@ -379,7 +379,7 @@ export default function AdminStudentsPage() {
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   placeholder="••••••••"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
             </div>
@@ -392,7 +392,7 @@ export default function AdminStudentsPage() {
                   value={formData.studentId}
                   onChange={(e) => setFormData({ ...formData, studentId: e.target.value })}
                   placeholder="STU-2024-XXX"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
               <div>
@@ -402,7 +402,7 @@ export default function AdminStudentsPage() {
                   value={formData.gradeLevel}
                   onChange={(e) => setFormData({ ...formData, gradeLevel: e.target.value })}
                   placeholder="Year 2 / Sophomore"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
                 />
               </div>
             </div>
@@ -412,7 +412,7 @@ export default function AdminStudentsPage() {
               <select
                 value={formData.classId}
                 onChange={(e) => setFormData({ ...formData, classId: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
               >
                 <option value="">Select a class (optional)...</option>
                 {classes.map((cls) => (
@@ -434,7 +434,7 @@ export default function AdminStudentsPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-50"
               >
                 {submitting ? "Enrolling..." : "Create Student Account"}
               </button>
@@ -462,7 +462,7 @@ export default function AdminStudentsPage() {
                   className="w-14 h-14 rounded-full border border-slate-200 object-cover"
                 />
                 <div>
-                  <h4 className="text-base font-extrabold text-slate-900">{selectedStudent.name}</h4>
+                  <h4 className="text-base font-semibold tracking-[-0.02em] text-slate-900">{selectedStudent.name}</h4>
                   <p className="text-xs text-slate-500">{selectedStudent.email}</p>
                   <div className="flex items-center gap-2 mt-2">
                     <Badge variant="blue" size="sm">

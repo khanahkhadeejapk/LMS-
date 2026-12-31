@@ -19,6 +19,7 @@ export interface ChatMessage {
 }
 
 export interface CompletionOptions {
+  baseUrl?: string;
   model?: string;
   temperature?: number;
   maxTokens?: number;
@@ -77,6 +78,7 @@ export async function generatePhiCompletion(
   userPrompt: string,
   options?: CompletionOptions
 ): Promise<string> {
+  const baseUrl = (options?.baseUrl || LOCAL_LLM_BASE_URL).replace(/\/+$/, "");
   const model = options?.model || LOCAL_LLM_MODEL;
   const temperature = options?.temperature ?? 0.2; // Low temperature for high factual grounding
 
@@ -84,7 +86,7 @@ export async function generatePhiCompletion(
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 45000); // 45s timeout for local inference
 
-    const response = await fetch(`${LOCAL_LLM_BASE_URL}/api/chat`, {
+    const response = await fetch(`${baseUrl}/api/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -113,7 +115,7 @@ export async function generatePhiCompletion(
   } catch (err: any) {
     console.error(`[Local AI] Phi 3.5 generation error:`, err.message);
     throw new Error(
-      `Local Phi 3.5 model is currently unreachable at ${LOCAL_LLM_BASE_URL}. Ensure Ollama is running ('ollama run phi3.5').`
+      `Local model '${model}' is currently unreachable at ${baseUrl}. Ensure Ollama is running ('ollama run ${model}').`
     );
   }
 }
@@ -121,18 +123,29 @@ export async function generatePhiCompletion(
 /**
  * Check if the local AI daemon is available and what models are pulled
  */
-export async function checkLocalAIStatus(): Promise<{
+export async function checkLocalAIStatus(overrides?: {
+  baseUrl?: string;
+  model?: string;
+  embeddingModel?: string;
+}): Promise<{
   available: boolean;
   models: string[];
+  activeModel: string;
+  embeddingModel: string;
+  activeModelReady: boolean;
   phiReady: boolean;
   nomicReady: boolean;
   endpoint: string;
 }> {
+  const baseUrl = (overrides?.baseUrl || LOCAL_LLM_BASE_URL).replace(/\/+$/, "");
+  const activeModel = overrides?.model || LOCAL_LLM_MODEL;
+  const embeddingModel = overrides?.embeddingModel || EMBEDDING_MODEL;
+
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 2000);
 
-    const res = await fetch(`${LOCAL_LLM_BASE_URL}/api/tags`, {
+    const res = await fetch(`${baseUrl}/api/tags`, {
       signal: controller.signal,
     });
     clearTimeout(timeoutId);
@@ -140,14 +153,22 @@ export async function checkLocalAIStatus(): Promise<{
     if (res.ok) {
       const data = await res.json();
       const modelNames: string[] = (data.models || []).map((m: any) => m.name);
+      const targetLower = activeModel.toLowerCase();
+      const activeModelReady = modelNames.some((m) => {
+        const name = m.toLowerCase();
+        return name === targetLower || name === `${targetLower}:latest` || name.startsWith(`${targetLower}:`);
+      });
       return {
         available: true,
         models: modelNames,
+        activeModel,
+        embeddingModel,
+        activeModelReady,
         phiReady: modelNames.some((m) => m.toLowerCase().includes("phi")),
         nomicReady: modelNames.some((m) =>
           m.toLowerCase().includes("nomic-embed")
         ),
-        endpoint: LOCAL_LLM_BASE_URL,
+        endpoint: baseUrl,
       };
     }
   } catch {
@@ -157,9 +178,12 @@ export async function checkLocalAIStatus(): Promise<{
   return {
     available: false,
     models: [],
+    activeModel,
+    embeddingModel,
+    activeModelReady: false,
     phiReady: false,
     nomicReady: false,
-    endpoint: LOCAL_LLM_BASE_URL,
+    endpoint: baseUrl,
   };
 }
 

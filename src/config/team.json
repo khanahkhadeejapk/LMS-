@@ -1,0 +1,28 @@
+{
+  "admin": {
+    "name": "Haneen",
+    "email": "haneen@gmail.com"
+  },
+  "teacher": {
+    "name": "Jaber Areekoden",
+    "email": "jaber@gmail.com"
+  },
+  "student": {
+    "name": "Mohammed Abdul Basith",
+    "email": "basith@gmail.com"
+  },
+  "members": [
+    "Haneen",
+    "Jaber Areekoden",
+    "Mohammed Abdul Basith",
+    "Khanah Khadeeja"
+  ],
+  "moreTeachers": [
+    "Mrs. Rajeena M",
+    "Mrs. Fathima Sharin"
+  ],
+  "moreStudents": [
+    "Hashmi",
+    "Aiswarya"
+  ]
+}

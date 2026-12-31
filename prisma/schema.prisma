@@ -1,0 +1,306 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("STUDENT") // ADMIN, TEACHER, STUDENT
+  avatarUrl    String?
+  phone        String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  adminProfile   AdminProfile?
+  teacherProfile TeacherProfile?
+  studentProfile StudentProfile?
+
+  // Relations
+  enrollments          ClassEnrollment[]
+  teacherAssignments   TeacherAssignment[]
+  taughtSubjects       Subject[]            @relation("SubjectTeacher")
+  uploadedMaterials    Material[]           @relation("UploadedMaterials")
+  createdAssignments  Assignment[]         @relation("CreatedAssignments")
+  submissions          Submission[]         @relation("StudentSubmissions")
+  gradedSubmissions    Submission[]         @relation("GradedSubmissions")
+  publishedAnnouncements Announcement[]     @relation("UserAnnouncements")
+  notifications        Notification[]
+  activityLogs         ActivityLog[]
+
+  @@index([role])
+  @@index([email])
+}
+
+model AdminProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TeacherProfile {
+  id            String  @id @default(cuid())
+  userId        String  @unique
+  qualification String?
+  bio           String?
+  officeHours   String?
+  user          User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model StudentProfile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  studentId       String   @unique // e.g. STU-2024-001
+  enrollmentDate  DateTime @default(now())
+  gradeLevel      String?
+  guardianName    String?
+  guardianContact String?
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Course {
+  id           String   @id @default(cuid())
+  title        String
+  code         String   @unique
+  description  String?
+  academicYear String
+  status       String   @default("ACTIVE") // ACTIVE, DRAFT, ARCHIVED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  classes Class[]
+}
+
+model Class {
+  id           String   @id @default(cuid())
+  name         String
+  description  String?
+  academicYear String
+  status       String   @default("ACTIVE") // ACTIVE, DRAFT, ARCHIVED
+  courseId     String
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  subjects           Subject[]
+  enrollments        ClassEnrollment[]
+  teacherAssignments TeacherAssignment[]
+  assignments        Assignment[]
+
+  @@index([courseId])
+}
+
+model Subject {
+  id          String  @id @default(cuid())
+  name        String
+  code        String
+  description String?
+  status      String  @default("ACTIVE")
+  classId     String
+  class       Class   @relation(fields: [classId], references: [id], onDelete: Cascade)
+  teacherId   String?
+  teacher     User?   @relation("SubjectTeacher", fields: [teacherId], references: [id], onDelete: SetNull)
+
+  topics             Topic[]
+  materials          Material[]
+  assignments        Assignment[]
+  teacherAssignments TeacherAssignment[]
+
+  @@index([classId])
+  @@index([teacherId])
+}
+
+model ClassEnrollment {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  classId    String
+  class      Class    @relation(fields: [classId], references: [id], onDelete: Cascade)
+  enrolledAt DateTime @default(now())
+  status     String   @default("ACTIVE") // ACTIVE, COMPLETED, DROPPED
+
+  @@unique([studentId, classId])
+  @@index([studentId])
+  @@index([classId])
+}
+
+model TeacherAssignment {
+  id         String   @id @default(cuid())
+  teacherId  String
+  teacher    User     @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  classId    String
+  class      Class    @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subjectId  String?
+  subject    Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  assignedAt DateTime @default(now())
+
+  @@unique([teacherId, classId, subjectId])
+  @@index([teacherId])
+  @@index([classId])
+}
+
+model Topic {
+  id          String  @id @default(cuid())
+  name        String
+  description String?
+  subjectId   String
+  subject     Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  orderIndex  Int     @default(0)
+
+  materials Material[]
+
+  @@index([subjectId])
+}
+
+model Material {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?
+  subjectId    String
+  subject      Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topicId      String?
+  topic        Topic?   @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  fileUrl      String
+  fileName     String
+  fileType     String   // pdf, doc, docx, ppt, pptx, image, video, other
+  fileSize     Int      @default(0) // size in bytes
+  uploadedById String
+  uploadedBy   User     @relation("UploadedMaterials", fields: [uploadedById], references: [id], onDelete: Cascade)
+  visibility   String   @default("ENROLLED_ONLY") // PUBLIC, ENROLLED_ONLY, DRAFT
+  downloadCount Int     @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  chunks DocumentChunk[]
+
+  @@index([subjectId])
+  @@index([topicId])
+  @@index([uploadedById])
+}
+
+model DocumentChunk {
+  id          String   @id @default(cuid())
+  materialId  String
+  material    Material @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  chunkIndex  Int
+  pageNumber  Int?     @default(1)
+  content     String
+  embedding   String   // JSON array string representing the float vector
+  tokenCount  Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  @@index([materialId])
+  @@index([pageNumber])
+}
+
+model Assignment {
+  id             String   @id @default(cuid())
+  title          String
+  description    String?
+  instructions   String?
+  subjectId      String
+  subject        Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  classId        String
+  class          Class    @relation(fields: [classId], references: [id], onDelete: Cascade)
+  createdById    String
+  createdBy      User     @relation("CreatedAssignments", fields: [createdById], references: [id], onDelete: Cascade)
+  startDate      DateTime @default(now())
+  dueDate        DateTime
+  maxMarks       Int      @default(100)
+  status         String   @default("PUBLISHED") // DRAFT, PUBLISHED, ARCHIVED
+  attachmentUrl  String?
+  attachmentName String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  submissions Submission[]
+
+  @@index([classId])
+  @@index([subjectId])
+  @@index([createdById])
+}
+
+model Submission {
+  id            String    @id @default(cuid())
+  assignmentId  String
+  assignment    Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId     String
+  student       User      @relation("StudentSubmissions", fields: [studentId], references: [id], onDelete: Cascade)
+  fileUrl       String?
+  fileName      String?
+  fileSize      Int?      @default(0)
+  comments      String?
+  status        String    @default("SUBMITTED") // SUBMITTED, LATE, GRADED
+  submittedAt   DateTime  @default(now())
+  gradeMarks    Float?
+  gradeFeedback String?
+  gradedAt      DateTime?
+  gradedById    String?
+  gradedBy      User?     @relation("GradedSubmissions", fields: [gradedById], references: [id], onDelete: SetNull)
+
+  @@unique([assignmentId, studentId])
+  @@index([assignmentId])
+  @@index([studentId])
+}
+
+model Announcement {
+  id              String    @id @default(cuid())
+  title           String
+  content         String
+  authorId        String
+  author          User      @relation("UserAnnouncements", fields: [authorId], references: [id], onDelete: Cascade)
+  targetType      String    @default("ALL") // ALL, COURSE, CLASS, SUBJECT
+  targetCourseId  String?
+  targetClassId   String?
+  targetSubjectId String?
+  priority        String    @default("NORMAL") // NORMAL, IMPORTANT, URGENT
+  publishDate     DateTime  @default(now())
+  expiryDate      DateTime?
+  status          String    @default("PUBLISHED") // PUBLISHED, DRAFT, ARCHIVED
+  createdAt       DateTime  @default(now())
+
+  @@index([authorId])
+  @@index([targetType])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   @default("SYSTEM") // MATERIAL, ASSIGNMENT, GRADE, ANNOUNCEMENT, SYSTEM
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String   // e.g., USER_LOGIN, MATERIAL_UPLOAD, ASSIGNMENT_CREATED, SUBMISSION_GRADED
+  entityType String?
+  entityId   String?
+  details    String?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+model SystemSetting {
+  key         String   @id
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}

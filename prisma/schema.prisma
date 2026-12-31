@@ -34,6 +34,8 @@ model User {
   publishedAnnouncements Announcement[]     @relation("UserAnnouncements")
   notifications        Notification[]
   activityLogs         ActivityLog[]
+  attendanceRecords    Attendance[]         @relation("StudentAttendance")
+  markedAttendance     Attendance[]         @relation("MarkedAttendance")
 
   @@index([role])
   @@index([email])
@@ -91,6 +93,7 @@ model Class {
   enrollments        ClassEnrollment[]
   teacherAssignments TeacherAssignment[]
   assignments        Assignment[]
+  attendanceRecords  Attendance[]
 
   @@index([courseId])
 }
@@ -110,6 +113,7 @@ model Subject {
   materials          Material[]
   assignments        Assignment[]
   teacherAssignments TeacherAssignment[]
+  attendanceRecords  Attendance[]
 
   @@index([classId])
   @@index([teacherId])
@@ -303,4 +307,27 @@ model SystemSetting {
   value       String
   description String?
   updatedAt   DateTime @updatedAt
+}
+
+model Attendance {
+  id         String   @id @default(cuid())
+  studentId  String
+  student    User     @relation("StudentAttendance", fields: [studentId], references: [id], onDelete: Cascade)
+  classId    String
+  class      Class    @relation(fields: [classId], references: [id], onDelete: Cascade)
+  subjectId  String?
+  subject    Subject? @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  subjectKey String   @default("") // "" for class-wide attendance, or subjectId (SQLite safe unique key)
+  date       String   // YYYY-MM-DD
+  status     String   @default("PRESENT") // PRESENT, ABSENT, LATE
+  notes      String?
+  markedById String?
+  markedBy   User?    @relation("MarkedAttendance", fields: [markedById], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([studentId, classId, subjectKey, date])
+  @@index([classId, date])
+  @@index([studentId, date])
+  @@index([subjectId, date])
 }

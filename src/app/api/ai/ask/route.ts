@@ -5,6 +5,8 @@ import { executeLocalRAG } from "@/lib/ai/rag";
 import { checkLocalAIStatus } from "@/lib/ai/local-runtime";
 import {
   AIProviderMode,
+  UserCloudOverride,
+  applyUserCloudOverride,
   getPublicAIConfig,
   getResolvedAIConfig,
 } from "@/lib/ai/cloud-runtime";
@@ -20,7 +22,13 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { question, subjectId, forcedPipeline, provider: requestedProvider } = body;
+    const {
+      question,
+      subjectId,
+      forcedPipeline,
+      provider: requestedProvider,
+      cloudOverride,
+    } = body;
 
     if (!question || typeof question !== "string" || !question.trim()) {
       return NextResponse.json(
@@ -29,8 +37,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const aiConfig = await getResolvedAIConfig();
-    const canChoose = aiConfig.allowUserChoice || session.role === "ADMIN";
+    const baseConfig = await getResolvedAIConfig();
+    const canChoose = baseConfig.allowUserChoice || session.role === "ADMIN";
     const normalizedRequested: AIProviderMode | undefined =
       requestedProvider === "cloud" || requestedProvider === "local"
         ? requestedProvider
@@ -39,7 +47,17 @@ export async function POST(req: NextRequest) {
     const effectiveProvider: AIProviderMode =
       canChoose && normalizedRequested
         ? normalizedRequested
-        : aiConfig.defaultProvider;
+        : baseConfig.defaultProvider;
+
+    const safeOverride: UserCloudOverride | null =
+      canChoose && effectiveProvider === "cloud" && cloudOverride && typeof cloudOverride === "object"
+        ? {
+            provider: cloudOverride.provider === "openai" ? "openai" : "gemini",
+            model: typeof cloudOverride.model === "string" ? cloudOverride.model : undefined,
+            baseUrl: typeof cloudOverride.baseUrl === "string" ? cloudOverride.baseUrl : undefined,
+            apiKey: typeof cloudOverride.apiKey === "string" ? cloudOverride.apiKey : undefined,
+          }
+        : null;
 
     // Determine query route
     const routing = routeAIQuery(question);
@@ -50,7 +68,8 @@ export async function POST(req: NextRequest) {
         question.trim(),
         { userId: session.userId, role: session.role },
         subjectId,
-        effectiveProvider
+        effectiveProvider,
+        safeOverride
       );
 
       return NextResponse.json({
@@ -66,6 +85,12 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    // Validate override if needed for NL2SQL metadata display
+    const effectiveConfig =
+      effectiveProvider === "cloud"
+        ? applyUserCloudOverride(baseConfig, safeOverride)
+        : baseConfig;
+
     // Reserved for NL2SQL Pipeline (Cloud LLM schema-only)
     return NextResponse.json({
       success: true,
@@ -76,12 +101,12 @@ export async function POST(req: NextRequest) {
         "NL2SQL Query Routing Activated: This question asks for structured database records. Cloud LLM with schema-only access handles this query securely.",
       sources: [],
       retrievedChunksCount: 0,
-      model: aiConfig.cloudConfigured
-        ? `${aiConfig.cloudProvider}/${aiConfig.cloudModel} (NL2SQL)`
+      model: effectiveConfig.cloudConfigured
+        ? `${effectiveConfig.cloudProvider}/${effectiveConfig.cloudModel} (NL2SQL)`
         : "NL2SQL (configure cloud API key)",
     });
   } catch (error: any) {
-    console.error("[API /api/ai/ask] Error:", error);
+    console.error("[API /api/ai/ask] Error:", error?.message || "unknown error");
     return NextResponse.json(
       {
         error:

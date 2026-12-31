@@ -6,6 +6,8 @@ import {
 } from "./local-runtime";
 import {
   AIProviderMode,
+  UserCloudOverride,
+  applyUserCloudOverride,
   generateCloudCompletion,
   getResolvedAIConfig,
 } from "./cloud-runtime";
@@ -182,10 +184,15 @@ export async function executeLocalRAG(
   question: string,
   user: { userId: string; role: string },
   subjectId?: string,
-  requestedProvider?: AIProviderMode
+  requestedProvider?: AIProviderMode,
+  userCloudOverride?: UserCloudOverride | null
 ): Promise<RAGResponse> {
-  const aiConfig = await getResolvedAIConfig();
-  const provider: AIProviderMode = requestedProvider || aiConfig.defaultProvider;
+  const baseConfig = await getResolvedAIConfig();
+  const provider: AIProviderMode = requestedProvider || baseConfig.defaultProvider;
+  const aiConfig =
+    provider === "cloud"
+      ? applyUserCloudOverride(baseConfig, userCloudOverride)
+      : baseConfig;
   const chunks = await retrieveRelevantChunks(question, user, subjectId, 4);
 
   // If CLOUD provider is selected, use Gemini or OpenAI-compatible runtime

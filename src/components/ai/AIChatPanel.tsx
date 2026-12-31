@@ -13,17 +13,29 @@ import {
   Copy,
   Cpu,
   ExternalLink,
+  Eye,
+  EyeOff,
   HardDrive,
+  KeyRound,
   Maximize2,
   Minimize2,
   RotateCcw,
   Sparkles,
   Square,
   SquarePen,
+  Trash2,
   X,
 } from "lucide-react";
 
 type ProviderMode = "local" | "cloud";
+type CloudProviderType = "gemini" | "openai";
+
+interface UserCloudConfig {
+  provider: CloudProviderType;
+  model: string;
+  baseUrl: string;
+  apiKey: string;
+}
 
 interface SourceItem {
   documentTitle: string;
@@ -276,8 +288,112 @@ export function AIChatPanel({
   const [loadingStage, setLoadingStage] = useState("Searching course materials…");
   const [aiStatus, setAiStatus] = useState<AIStatus | null>(null);
   const [provider, setProvider] = useState<ProviderMode>("local");
+  const [userCloud, setUserCloud] = useState<UserCloudConfig | null>(null);
+  const [showKeyPanel, setShowKeyPanel] = useState(false);
+  const [draftProvider, setDraftProvider] = useState<CloudProviderType>("gemini");
+  const [draftModel, setDraftModel] = useState("");
+  const [draftBaseUrl, setDraftBaseUrl] = useState("");
+  const [draftApiKey, setDraftApiKey] = useState("");
+  const [showApiKeyText, setShowApiKeyText] = useState(false);
+  const [keyError, setKeyError] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [expandedSource, setExpandedSource] = useState<string | null>(null);
+
+  const userCloudStorageKey = user?.id ? `lms_ai_user_cloud_${user.id}` : null;
+
+  // Load personal browser-stored cloud key for the active user account
+  useEffect(() => {
+    if (!userCloudStorageKey) {
+      setUserCloud(null);
+      return;
+    }
+    try {
+      const raw = window.localStorage.getItem(userCloudStorageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.apiKey === "string" && parsed.apiKey.trim()) {
+          setUserCloud({
+            provider: parsed.provider === "openai" ? "openai" : "gemini",
+            model: typeof parsed.model === "string" ? parsed.model : "",
+            baseUrl: typeof parsed.baseUrl === "string" ? parsed.baseUrl : "",
+            apiKey: parsed.apiKey.trim(),
+          });
+          return;
+        }
+      }
+    } catch {
+      // ignore corrupted or unavailable localStorage
+    }
+    setUserCloud(null);
+  }, [userCloudStorageKey]);
+
+  const openKeyPanel = () => {
+    const baseProvider =
+      userCloud?.provider || aiStatus?.cloud?.provider || "gemini";
+    setDraftProvider(baseProvider);
+    setDraftModel(userCloud?.model || "");
+    setDraftBaseUrl(userCloud?.baseUrl || "");
+    setDraftApiKey(userCloud?.apiKey || "");
+    setShowApiKeyText(false);
+    setKeyError("");
+    setShowKeyPanel((prev) => !prev);
+  };
+
+  const handleSaveUserKey = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedKey = draftApiKey.trim();
+    if (!trimmedKey) {
+      setKeyError("Please enter your API key.");
+      return;
+    }
+    const trimmedUrl = draftBaseUrl.trim();
+    if (draftProvider === "openai" && trimmedUrl) {
+      try {
+        const parsed = new URL(trimmedUrl);
+        if (parsed.protocol !== "https:") {
+          setKeyError("Custom base URL must start with https://");
+          return;
+        }
+      } catch {
+        setKeyError("Please enter a valid https:// base URL.");
+        return;
+      }
+    }
+
+    const nextConfig: UserCloudConfig = {
+      provider: draftProvider,
+      model: draftModel.trim(),
+      baseUrl: draftProvider === "openai" ? trimmedUrl : "",
+      apiKey: trimmedKey,
+    };
+
+    setUserCloud(nextConfig);
+    if (userCloudStorageKey) {
+      try {
+        window.localStorage.setItem(userCloudStorageKey, JSON.stringify(nextConfig));
+      } catch {
+        // ignore
+      }
+    }
+    setKeyError("");
+    setShowKeyPanel(false);
+  };
+
+  const handleRemoveUserKey = () => {
+    setUserCloud(null);
+    setDraftApiKey("");
+    setDraftModel("");
+    setDraftBaseUrl("");
+    setKeyError("");
+    if (userCloudStorageKey) {
+      try {
+        window.localStorage.removeItem(userCloudStorageKey);
+      } catch {
+        // ignore
+      }
+    }
+    setShowKeyPanel(false);
+  };
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -334,14 +450,21 @@ export function AIChatPanel({
 
   const canSwitchProvider =
     aiStatus?.allowUserChoice !== false || user?.role === "ADMIN";
+  const hasUserCloudKey = Boolean(canSwitchProvider && userCloud?.apiKey);
   const localModel = aiStatus?.activeModel || "local model";
-  const cloudModel = aiStatus?.cloud?.model || "cloud model";
+  const cloudProviderEffective: CloudProviderType = hasUserCloudKey
+    ? userCloud!.provider
+    : aiStatus?.cloud?.provider || "gemini";
+  const cloudModel = hasUserCloudKey
+    ? userCloud!.model ||
+      (userCloud!.provider === "openai" ? "gpt-4o-mini" : "gemini-2.0-flash")
+    : aiStatus?.cloud?.model || "cloud model";
   const cloudProviderLabel =
-    aiStatus?.cloud?.provider === "openai" ? "OpenAI-compatible" : "Gemini";
+    cloudProviderEffective === "openai" ? "OpenAI-compatible" : "Gemini";
   const isLocalOnline = Boolean(
     aiStatus?.available && (aiStatus.activeModelReady ?? aiStatus.phiReady)
   );
-  const isCloudReady = Boolean(aiStatus?.cloud?.configured);
+  const isCloudReady = hasUserCloudKey || Boolean(aiStatus?.cloud?.configured);
   const activeModel = provider === "cloud" ? cloudModel : localModel;
   const isCurrentReady = provider === "cloud" ? isCloudReady : isLocalOnline;
 
@@ -376,10 +499,20 @@ export function AIChatPanel({
     }, 1100);
 
     try {
+      const payload: Record<string, any> = { question: userText, provider };
+      if (provider === "cloud" && hasUserCloudKey && userCloud) {
+        payload.cloudOverride = {
+          provider: userCloud.provider,
+          model: userCloud.model || undefined,
+          baseUrl: userCloud.baseUrl || undefined,
+          apiKey: userCloud.apiKey,
+        };
+      }
+
       const res = await fetch("/api/ai/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: userText, provider }),
+        body: JSON.stringify(payload),
         signal: controller.signal,
       });
 
@@ -428,7 +561,10 @@ export function AIChatPanel({
           {
             id: `${Date.now()}-e`,
             sender: "assistant",
-            text: `Could not complete request: ${err.message}. Check that Ollama is running locally.`,
+            text:
+              provider === "cloud"
+                ? `Could not complete request: ${err.message}. Check your Cloud API key, model name, or switch to Local.`
+                : `Could not complete request: ${err.message}. Check that Ollama is running locally.`,
             isError: true,
             timestamp: new Date().toLocaleTimeString([], {
               hour: "2-digit",
@@ -482,7 +618,9 @@ export function AIChatPanel({
   const statusText = !aiStatus
     ? "Checking…"
     : provider === "cloud"
-    ? isCloudReady
+    ? hasUserCloudKey
+      ? "Your key"
+      : isCloudReady
       ? "Ready"
       : "Key needed"
     : isLocalOnline
@@ -566,6 +704,34 @@ export function AIChatPanel({
         </div>
 
         <div className="flex items-center gap-1 shrink-0">
+          {canSwitchProvider && provider === "cloud" && (
+            <button
+              type="button"
+              onClick={openKeyPanel}
+              title={
+                hasUserCloudKey
+                  ? "Manage your Cloud API key"
+                  : "Add your own Cloud API key"
+              }
+              className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                showKeyPanel
+                  ? "bg-slate-950 text-white"
+                  : "text-slate-600 hover:text-slate-950 hover:bg-slate-100"
+              }`}
+            >
+              <KeyRound className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">API key</span>
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  hasUserCloudKey
+                    ? "bg-emerald-500"
+                    : isCloudReady
+                    ? "bg-slate-300"
+                    : "bg-amber-400"
+                }`}
+              />
+            </button>
+          )}
           {messages.length > 0 && (
             <button
               type="button"
@@ -603,6 +769,150 @@ export function AIChatPanel({
           )}
         </div>
       </div>
+
+      {/* Inline Per-User Cloud API Key Panel */}
+      {canSwitchProvider && provider === "cloud" && showKeyPanel && (
+        <form
+          onSubmit={handleSaveUserKey}
+          className="px-4 sm:px-5 py-4 border-b border-slate-200/80 bg-slate-50/70 shrink-0 animate-fade-in"
+        >
+          <div className="max-w-2xl mx-auto space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold text-slate-950 flex items-center gap-1.5">
+                  <KeyRound className="w-3.5 h-3.5 text-slate-500" />
+                  Your Cloud API key
+                </p>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  Stored only in this browser for your account—never saved on the server.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowKeyPanel(false)}
+                className="p-1 text-slate-400 hover:text-slate-900 rounded-md transition-colors"
+                aria-label="Close API key settings"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {keyError && (
+              <p className="text-[11px] font-medium text-rose-600">{keyError}</p>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                  Provider
+                </label>
+                <select
+                  value={draftProvider}
+                  onChange={(e) => {
+                    setDraftProvider(e.target.value as CloudProviderType);
+                    setKeyError("");
+                  }}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+                >
+                  <option value="gemini">Google Gemini</option>
+                  <option value="openai">OpenAI-compatible (OpenAI, Groq, OpenRouter)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                  Model <span className="text-slate-400 font-normal">(optional)</span>
+                </label>
+                <input
+                  type="text"
+                  value={draftModel}
+                  onChange={(e) => setDraftModel(e.target.value)}
+                  placeholder={
+                    draftProvider === "openai" ? "gpt-4o-mini" : "gemini-2.0-flash"
+                  }
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+                />
+              </div>
+            </div>
+
+            {draftProvider === "openai" && (
+              <div>
+                <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                  Base URL <span className="text-slate-400 font-normal">(optional, https://)</span>
+                </label>
+                <input
+                  type="url"
+                  value={draftBaseUrl}
+                  onChange={(e) => setDraftBaseUrl(e.target.value)}
+                  placeholder="https://api.openai.com/v1"
+                  className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+                />
+              </div>
+            )}
+
+            <div>
+              <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                API key
+              </label>
+              <div className="relative">
+                <input
+                  type={showApiKeyText ? "text" : "password"}
+                  value={draftApiKey}
+                  onChange={(e) => {
+                    setDraftApiKey(e.target.value);
+                    setKeyError("");
+                  }}
+                  placeholder="Paste your API key…"
+                  autoComplete="off"
+                  className="w-full pl-3 pr-9 py-2 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowApiKeyText((v) => !v)}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                  aria-label={showApiKeyText ? "Hide API key" : "Show API key"}
+                >
+                  {showApiKeyText ? (
+                    <EyeOff className="w-3.5 h-3.5" />
+                  ) : (
+                    <Eye className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <div>
+                {hasUserCloudKey && (
+                  <button
+                    type="button"
+                    onClick={handleRemoveUserKey}
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50 transition-colors"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    Remove key
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowKeyPanel(false)}
+                  className="px-3.5 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-xs font-medium text-white transition-colors"
+                >
+                  Save key
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      )}
 
       {/* Scrollable Conversation Area */}
       <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 pb-4">
@@ -642,19 +952,40 @@ export function AIChatPanel({
               <span>{statusText}</span>
             </div>
 
-            {provider === "cloud" && aiStatus && !isCloudReady && (
-              <div className="mt-4 px-3.5 py-2.5 rounded-xl border border-amber-200/80 bg-amber-50/70 text-xs text-amber-800 text-center max-w-md">
-                Cloud LLM isn&apos;t configured yet.{" "}
-                {user?.role === "ADMIN" ? (
+            {provider === "cloud" && aiStatus && !isCloudReady && !showKeyPanel && (
+              <div className="mt-4 px-4 py-3 rounded-xl border border-amber-200/80 bg-amber-50/70 text-xs text-amber-900 text-center max-w-md space-y-2.5">
+                <p>
+                  {canSwitchProvider
+                    ? "Cloud LLM isn't configured yet. Add your own API key to use Cloud, or switch to Local."
+                    : "Cloud LLM isn't configured yet. Ask your admin to add a shared API key, or switch to Local."}
+                </p>
+                {canSwitchProvider && (
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={openKeyPanel}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-[11px] font-medium transition-colors"
+                    >
+                      <KeyRound className="w-3 h-3" />
+                      Add your API key
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectProvider("local")}
+                      className="px-3 py-1.5 rounded-full border border-amber-300/80 bg-white/80 hover:bg-white text-amber-900 text-[11px] font-medium transition-colors"
+                    >
+                      Switch to Local
+                    </button>
+                  </div>
+                )}
+                {user?.role === "ADMIN" && (
                   <Link
                     href="/admin/settings"
                     onClick={onClose}
-                    className="font-semibold underline underline-offset-2"
+                    className="block text-[11px] text-amber-800/90 underline underline-offset-2 hover:text-amber-950"
                   >
-                    Add an API key in Settings
+                    Or configure a shared key in Admin Settings
                   </Link>
-                ) : (
-                  <span>Ask your admin to add an API key, or switch to Local.</span>
                 )}
               </div>
             )}

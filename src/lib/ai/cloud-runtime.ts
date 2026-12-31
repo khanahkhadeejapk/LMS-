@@ -3,6 +3,13 @@ import prisma from "@/lib/prisma";
 export type AIProviderMode = "local" | "cloud";
 export type CloudProviderType = "gemini" | "openai";
 
+export interface UserCloudOverride {
+  provider?: CloudProviderType;
+  model?: string;
+  baseUrl?: string;
+  apiKey?: string;
+}
+
 export interface ResolvedAIConfig {
   defaultProvider: AIProviderMode;
   allowUserChoice: boolean;
@@ -11,6 +18,7 @@ export interface ResolvedAIConfig {
   cloudBaseUrl: string;
   cloudApiKey: string;
   cloudConfigured: boolean;
+  cloudSource?: "user" | "shared";
   localBaseUrl: string;
   localModel: string;
   embeddingModel: string;
@@ -28,6 +36,74 @@ export interface PublicAIConfig {
 const DEFAULT_GEMINI_MODEL = "gemini-2.0-flash";
 const DEFAULT_OPENAI_MODEL = "gpt-4o-mini";
 const DEFAULT_OPENAI_BASE_URL = "https://api.openai.com/v1";
+
+/**
+ * Check whether an IPv4/IPv6 hostname targets a private, loopback, or link-local host.
+ * Used to block SSRF on user-supplied OpenAI-compatible base URLs.
+ */
+function isPrivateOrLocalHost(hostname: string): boolean {
+  const host = hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  if (
+    host === "localhost" ||
+    host === "0.0.0.0" ||
+    host === "::1" ||
+    host === "::" ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal") ||
+    host.endsWith(".localhost")
+  ) {
+    return true;
+  }
+
+  // IPv6 private/link-local ranges
+  if (
+    host.startsWith("fe80:") ||
+    host.startsWith("fc") ||
+    host.startsWith("fd") ||
+    host.startsWith("::ffff:")
+  ) {
+    return true;
+  }
+
+  // IPv4 private/loopback/link-local/CGNAT ranges
+  const ipv4Match = host.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (ipv4Match) {
+    const [a, b] = [Number(ipv4Match[1]), Number(ipv4Match[2])];
+    if (
+      a === 0 ||
+      a === 10 ||
+      a === 127 ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) ||
+      a >= 224
+    ) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+export function validateUserBaseUrl(rawUrl: string): string {
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl.trim());
+  } catch {
+    throw new Error("Invalid cloud API base URL.");
+  }
+  if (parsed.protocol !== "https:") {
+    throw new Error("Custom cloud API base URL must use https://.");
+  }
+  if (parsed.username || parsed.password) {
+    throw new Error("Cloud API base URL must not contain embedded credentials.");
+  }
+  if (isPrivateOrLocalHost(parsed.hostname)) {
+    throw new Error("Custom cloud API base URL cannot target a private or local network address.");
+  }
+  return parsed.toString().replace(/\/+$/, "");
+}
 
 /**
  * Resolve AI configuration from SystemSetting DB rows with .env fallbacks.
@@ -103,9 +179,62 @@ export async function getResolvedAIConfig(): Promise<ResolvedAIConfig> {
     cloudBaseUrl: cloudBaseUrl.replace(/\/+$/, ""),
     cloudApiKey,
     cloudConfigured: cloudApiKey.length > 0,
+    cloudSource: cloudApiKey.length > 0 ? "shared" : undefined,
     localBaseUrl,
     localModel,
     embeddingModel,
+  };
+}
+
+/**
+ * Overlay a user's personal browser-stored Cloud LLM key onto the resolved config.
+ * Never logs or persists the key.
+ */
+export function applyUserCloudOverride(
+  baseConfig: ResolvedAIConfig,
+  override?: UserCloudOverride | null
+): ResolvedAIConfig {
+  if (!override || typeof override !== "object") return baseConfig;
+  const apiKey =
+    typeof override.apiKey === "string" ? override.apiKey.trim() : "";
+  if (!apiKey) return baseConfig;
+  if (apiKey.length > 4096) {
+    throw new Error("API key is unexpectedly long.");
+  }
+
+  const cloudProvider: CloudProviderType =
+    override.provider === "openai" ? "openai" : "gemini";
+
+  const rawModel =
+    typeof override.model === "string" ? override.model.trim() : "";
+  if (rawModel.length > 120) {
+    throw new Error("Model name is too long.");
+  }
+  const cloudModel =
+    rawModel ||
+    (cloudProvider === "openai" ? DEFAULT_OPENAI_MODEL : DEFAULT_GEMINI_MODEL);
+
+  let cloudBaseUrl =
+    cloudProvider === "openai"
+      ? DEFAULT_OPENAI_BASE_URL
+      : "https://generativelanguage.googleapis.com/v1beta";
+
+  if (cloudProvider === "openai") {
+    const rawBaseUrl =
+      typeof override.baseUrl === "string" ? override.baseUrl.trim() : "";
+    if (rawBaseUrl) {
+      cloudBaseUrl = validateUserBaseUrl(rawBaseUrl);
+    }
+  }
+
+  return {
+    ...baseConfig,
+    cloudProvider,
+    cloudModel,
+    cloudBaseUrl,
+    cloudApiKey: apiKey,
+    cloudConfigured: true,
+    cloudSource: "user",
   };
 }
 
@@ -134,7 +263,7 @@ export async function generateCloudCompletion(
 
   if (!cfg.cloudConfigured) {
     throw new Error(
-      `Cloud LLM (${cfg.cloudProvider}) is not configured. Add an API key in Admin → Settings or in .env.`
+      `Cloud LLM (${cfg.cloudProvider}) is not configured. Add your own API key in the chat settings or configure a shared key in Admin → Settings.`
     );
   }
 

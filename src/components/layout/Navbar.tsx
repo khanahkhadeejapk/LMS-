@@ -100,21 +100,21 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/70 px-4 sm:px-6 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-40 glass-nav px-4 sm:px-6 h-16 flex items-center justify-between md:mx-3 md:mt-3 md:rounded-2xl md:border md:border-white/60">
       <div className="flex items-center gap-3">
         <button
           onClick={onToggleSidebar}
-          className="p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-100 rounded-lg md:hidden transition-colors"
+          className="p-2 text-lilac-950 hover:bg-white/45 rounded-xl md:hidden transition-colors apple-press"
           aria-label="Toggle Navigation"
         >
           {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
 
-        <Link href="/" className="flex items-center gap-2 md:hidden">
-          <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+        <Link href="/" className="flex items-center gap-2 md:hidden apple-press">
+          <div className="w-8 h-8 rounded-xl glass-pill-solid text-lilac-950 flex items-center justify-center">
             <BookOpen className="w-4 h-4" />
           </div>
-          <span className="font-semibold text-base text-slate-950 tracking-tight">LMS</span>
+          <span className="font-semibold text-base text-lilac-950 tracking-tight">LMS</span>
         </Link>
       </div>
 
@@ -122,10 +122,10 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
         {/* AI Assistant Trigger */}
         <button
           onClick={() => setShowAIAssistant(true)}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-800 font-medium text-xs transition-colors"
+          className="glass-pill-solid liquid-shine flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-lilac-950 font-medium text-xs"
           title="Open AI Academic Assistant"
         >
-          <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+          <Sparkles className="w-3.5 h-3.5 text-lilac-700" />
           <span className="hidden sm:inline">AI Assistant</span>
         </button>
 
@@ -133,22 +133,22 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
         <div className="relative" ref={notifRef}>
           <button
             onClick={() => setShowNotifications(!showNotifications)}
-            className="p-2 text-slate-600 hover:text-slate-950 hover:bg-slate-100 rounded-full relative transition-colors"
+            className="glass-pill p-2 text-lilac-950 rounded-full relative"
             aria-label="Notifications"
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-indigo-600 ring-2 ring-white" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-lilac-800 ring-2 ring-white/80" />
             )}
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl border border-slate-200/80 shadow-lg shadow-slate-900/5 py-1.5 z-50 animate-scale-up">
-              <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-100">
+            <div className="absolute right-0 mt-2.5 w-80 sm:w-96 glass-modal rounded-3xl py-2 z-50 animate-scale-up">
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-lilac-100">
                 <div className="flex items-center gap-2">
-                  <h4 className="font-semibold text-xs text-slate-950">Notifications</h4>
+                  <h4 className="font-semibold text-xs text-lilac-950">Notifications</h4>
                   {unreadCount > 0 && (
-                    <span className="px-1.5 py-0.5 text-[10px] font-medium bg-slate-100 text-slate-700 rounded-full">
+                    <span className="px-1.5 py-0.5 text-[10px] font-medium bg-lilac-100 text-lilac-800 rounded-full">
                       {unreadCount} new
                     </span>
                   )}
@@ -156,14 +156,14 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
                 {unreadCount > 0 && (
                   <button
                     onClick={() => markAsRead(undefined, true)}
-                    className="text-[11px] font-medium text-slate-500 hover:text-slate-950 transition-colors"
+                    className="text-[11px] font-medium text-lilac-700 hover:text-lilac-950 transition-colors"
                   >
                     Mark all read
                   </button>
                 )}
               </div>
 
-              <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+              <div className="max-h-80 overflow-y-auto divide-y divide-lilac-100">
                 {notifications.length === 0 ? (
                   <div className="p-8 text-center text-slate-400 text-xs">
                     No notifications yet.
@@ -208,7 +208,7 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
         <div className="relative" ref={userMenuRef}>
           <button
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="flex items-center gap-2.5 p-1 pr-2 rounded-full hover:bg-slate-100 transition-colors"
+            className="glass-pill flex items-center gap-2.5 p-1 pr-3 rounded-full"
           >
             <img
               src={
@@ -218,20 +218,20 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
                 )}`
               }
               alt={user?.name || "User Avatar"}
-              className="w-7 h-7 rounded-full border border-slate-200 object-cover"
+              className="w-7 h-7 rounded-full border border-white/90 object-cover"
             />
             <div className="hidden md:flex flex-col text-left">
-              <span className="text-xs font-medium text-slate-900 leading-tight">{user?.name}</span>
-              <span className="text-[10px] text-slate-400 capitalize leading-tight">
+              <span className="text-xs font-medium text-lilac-950 leading-tight">{user?.name}</span>
+              <span className="text-[10px] text-lilac-800/80 capitalize leading-tight">
                 {user?.role?.toLowerCase()}
               </span>
             </div>
           </button>
 
           {showUserMenu && (
-            <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl border border-slate-200/80 shadow-lg shadow-slate-900/5 py-1.5 z-50 animate-scale-up">
-              <div className="px-4 py-2.5 border-b border-slate-100">
-                <p className="text-xs font-semibold text-slate-950">{user?.name}</p>
+            <div className="absolute right-0 mt-2.5 w-56 glass-modal rounded-3xl py-2 z-50 animate-scale-up">
+              <div className="px-4 py-2.5 border-b border-lilac-100">
+                <p className="text-xs font-semibold text-lilac-950">{user?.name}</p>
                 <p className="text-[11px] text-slate-500 truncate">{user?.email}</p>
               </div>
 
@@ -239,14 +239,14 @@ export function Navbar({ onToggleSidebar, sidebarOpen }: NavbarProps) {
                 <Link
                   href={getProfileLink()}
                   onClick={() => setShowUserMenu(false)}
-                  className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-950 transition-colors"
+                  className="flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-slate-600 hover:bg-lilac-50 hover:text-lilac-950 transition-colors"
                 >
-                  <UserIcon className="w-4 h-4 text-slate-400" />
+                  <UserIcon className="w-4 h-4 text-lilac-500" />
                   My Profile
                 </Link>
               </div>
 
-              <div className="border-t border-slate-100 pt-1">
+              <div className="border-t border-lilac-100 pt-1">
                 <button
                   onClick={() => {
                     setShowUserMenu(false);

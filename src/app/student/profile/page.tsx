@@ -71,21 +71,21 @@ export default function StudentProfilePage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="max-w-4xl space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Student Profile & Credentials</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Student Profile & Credentials</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             View academic enrollment status, registered contact information, and account security.
           </p>
         </div>
 
         {/* Identity Card */}
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/80 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <div className="p-6 rounded-3xl glass-panel flex flex-col sm:flex-row items-center sm:items-start gap-5">
           <img
             src={
               user?.avatarUrl ||
               `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(user?.name || "Student")}`
             }
             alt={user?.name || "Student"}
-            className="w-20 h-20 rounded-full border-2 border-slate-200 object-cover shrink-0"
+            className="w-20 h-20 rounded-full border-2 border-lilac-200 object-cover shrink-0"
           />
           <div className="text-center sm:text-left flex-1 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -101,20 +101,20 @@ export default function StudentProfilePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 pt-4 border-t border-slate-100 text-xs">
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 pt-4 border-t border-lilac-100 text-xs">
+              <div className="p-2.5 rounded-xl bg-lilac-50 border border-lilac-100">
                 <span className="text-slate-400 block text-[10px] uppercase font-bold">Student ID</span>
                 <span className="font-mono font-bold text-slate-800">
                   {user?.studentProfile?.studentId || "STU-2024-001"}
                 </span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div className="p-2.5 rounded-xl bg-lilac-50 border border-lilac-100">
                 <span className="text-slate-400 block text-[10px] uppercase font-bold">Grade Level</span>
                 <span className="font-bold text-slate-800">
                   {user?.studentProfile?.gradeLevel || "Sophomore (Year 2)"}
                 </span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+              <div className="p-2.5 rounded-xl bg-lilac-50 border border-lilac-100">
                 <span className="text-slate-400 block text-[10px] uppercase font-bold">Academic Session</span>
                 <span className="font-bold text-slate-800">2024-2025</span>
               </div>
@@ -124,8 +124,8 @@ export default function StudentProfilePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Edit Contact Form */}
-          <form onSubmit={handleUpdateProfile} className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4">
-            <h4 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
+          <form onSubmit={handleUpdateProfile} className="p-6 rounded-3xl glass-panel space-y-4">
+            <h4 className="text-sm font-bold text-slate-900 pb-2 border-b border-lilac-100 flex items-center gap-2">
               <User className="w-4 h-4 text-slate-900" /> Personal Information
             </h4>
 
@@ -136,7 +136,7 @@ export default function StudentProfilePage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
@@ -146,7 +146,7 @@ export default function StudentProfilePage() {
                 type="email"
                 disabled
                 value={user?.email || ""}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-xs cursor-not-allowed"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 bg-lilac-50 text-slate-400 text-xs cursor-not-allowed"
               />
             </div>
 
@@ -157,22 +157,22 @@ export default function StudentProfilePage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 (555) 000-0000"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
             <button
               type="submit"
               disabled={savingProfile}
-              className="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold transition-all disabled:opacity-50"
             >
               {savingProfile ? "Saving..." : "Save Contact Info"}
             </button>
           </form>
 
           {/* Change Password Form */}
-          <form onSubmit={handleChangePassword} className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4">
-            <h4 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
+          <form onSubmit={handleChangePassword} className="p-6 rounded-3xl glass-panel space-y-4">
+            <h4 className="text-sm font-bold text-slate-900 pb-2 border-b border-lilac-100 flex items-center gap-2">
               <Lock className="w-4 h-4 text-slate-600" /> Account Security
             </h4>
 
@@ -184,7 +184,7 @@ export default function StudentProfilePage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
@@ -196,14 +196,14 @@ export default function StudentProfilePage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
             <button
               type="submit"
               disabled={changingPass}
-              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold transition-all disabled:opacity-50"
             >
               {changingPass ? "Updating Password..." : "Update Password"}
             </button>

@@ -24,8 +24,8 @@ export default function TeacherSubjectsPage() {
     <DashboardLayout allowedRoles={["TEACHER"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Assigned Subjects</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Assigned Subjects</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Course modules and curriculum subjects assigned to your teaching workload.
           </p>
         </div>
@@ -36,18 +36,18 @@ export default function TeacherSubjectsPage() {
               <div key={i} className="h-44 rounded-2xl bg-slate-200/70 animate-pulse" />
             ))
           ) : subjects.length === 0 ? (
-            <div className="col-span-full py-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
+            <div className="col-span-full py-12 text-center text-slate-400 bg-white rounded-2xl border border-lilac-200">
               No subjects currently assigned to your profile.
             </div>
           ) : (
             subjects.map((sub) => (
               <div
                 key={sub.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all flex flex-col justify-between"
+                className="p-6 rounded-3xl glass-panel hover:border-lilac-300 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-slate-100 text-teal-700 border border-teal-200">
+                    <span className="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-lilac-100 text-teal-700 border border-teal-200">
                       {sub.code}
                     </span>
                     <Badge variant="blue" size="sm">{sub.class?.name}</Badge>
@@ -59,7 +59,7 @@ export default function TeacherSubjectsPage() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-4 border-t border-lilac-100 flex items-center justify-between">
                   <div className="flex items-center gap-3 text-xs text-slate-500 font-semibold">
                     <span className="flex items-center gap-1">
                       <FileText className="w-3.5 h-3.5 text-blue-500" />
@@ -74,7 +74,7 @@ export default function TeacherSubjectsPage() {
 
                   <Link
                     href={`/teacher/materials?subjectId=${sub.id}`}
-                    className="px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-200 text-slate-900 text-xs font-bold transition-colors"
+                    className="px-3 py-1.5 rounded-xl bg-lilac-50 hover:bg-slate-200 text-slate-900 text-xs font-bold transition-colors"
                   >
                     Materials
                   </Link>

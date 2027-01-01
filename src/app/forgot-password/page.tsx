@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, CheckCircle2, Mail } from "lucide-react";
+import { LiquidBackdrop } from "@/components/ui/LiquidBackdrop";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -32,26 +33,23 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col selection:bg-indigo-600 selection:text-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(99,102,241,0.09),transparent)]"
-      />
+    <div className="min-h-screen relative text-lilac-950 flex flex-col selection:bg-white selection:text-lilac-950">
+      <LiquidBackdrop />
 
-      <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+      <header className="sticky top-0 z-30 glass-nav">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:scale-105">
+          <Link href="/" className="flex items-center gap-2.5 group apple-press">
+            <div className="w-8 h-8 rounded-xl glass-pill-solid text-lilac-950 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
-            <span className="font-semibold text-base tracking-tight text-slate-900">
+            <span className="font-semibold text-base tracking-tight text-lilac-950">
               LMS
             </span>
           </Link>
 
           <Link
             href="/login"
-            className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1.5"
+            className="glass-pill liquid-shine px-3.5 py-1.5 rounded-full text-sm font-medium text-lilac-950 flex items-center gap-1.5"
           >
             <ArrowLeft className="w-4 h-4" />
             Sign in
@@ -61,16 +59,16 @@ export default function ForgotPasswordPage() {
 
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-14 sm:py-20">
         <div className="w-full max-w-sm">
-          <div className="text-center mb-8">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-slate-950">
+          <div className="text-center mb-8 animate-float-in">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-lilac-950">
               Reset password
             </h1>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-lilac-900/80">
               Enter your email to receive recovery instructions.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7">
+          <div className="glass-modal rounded-3xl p-6 sm:p-7 animate-float-in stagger-1">
             {submitted ? (
               <div className="text-center py-2">
                 <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200/70 flex items-center justify-center mx-auto mb-4">
@@ -103,7 +101,7 @@ export default function ForgotPasswordPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 transition-colors"
+                      className="glass-input w-full pl-10 pr-3.5 py-2.5 rounded-xl text-sm text-lilac-950 placeholder:text-lilac-900/45"
                     />
                   </div>
                 </div>
@@ -111,7 +109,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                  className="glass-pill-lilac liquid-shine w-full py-2.5 rounded-full text-lilac-950 text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {loading ? "Sending link..." : "Send reset link"}
                 </button>
@@ -119,7 +117,7 @@ export default function ForgotPasswordPage() {
                 <div className="text-center pt-1">
                   <Link
                     href="/login"
-                    className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs text-lilac-700 hover:text-lilac-950 transition-colors"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" /> Return to sign in
                   </Link>
@@ -130,8 +128,8 @@ export default function ForgotPasswordPage() {
         </div>
       </main>
 
-      <footer className="relative z-10 border-t border-slate-100">
-        <div className="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <footer className="relative z-10 border-t border-white/35">
+        <div className="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-lilac-900/70">
           <span>© {new Date().getFullYear()} LMS</span>
           <span>Next.js · Prisma · TypeScript</span>
         </div>

@@ -40,7 +40,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-800 bg-slate-950/95 text-white backdrop-blur-md transition-all duration-200 animate-slide-up"
+            className="pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-white/20 bg-lilac-950/85 text-white backdrop-blur-2xl shadow-2xl shadow-lilac-950/25 animate-slide-up"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               {toast.type === "success" && (

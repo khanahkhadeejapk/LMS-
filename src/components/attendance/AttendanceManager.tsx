@@ -230,32 +230,32 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
   };
 
   const inputClass =
-    "w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 transition-colors";
+    "w-full px-3 py-2 rounded-lg border border-lilac-200 bg-white text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-lilac-500 focus:ring-2 focus:ring-lilac-300/60 transition-colors";
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-slate-400 mb-1">
+          <p className="text-xs font-medium text-lilac-900/75 mb-1">
             {role === "ADMIN" ? "Admin portal" : "Educator portal"}
           </p>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-slate-950">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-lilac-950">
             Attendance
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-lilac-900/80 mt-1">
             Record daily attendance and review per-student attendance rates.
           </p>
         </div>
 
-        <div className="inline-flex items-center p-0.5 rounded-full border border-slate-200/80 bg-white shrink-0 w-fit">
+        <div className="inline-flex items-center p-0.5 rounded-full border border-lilac-200/80 bg-white/80 shrink-0 w-fit">
           <button
             type="button"
             onClick={() => setTab("mark")}
             className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
               tab === "mark"
-                ? "bg-slate-950 text-white"
-                : "text-slate-600 hover:text-slate-950"
+                ? "bg-lilac-300 text-lilac-950"
+                : "text-slate-600 hover:text-lilac-950"
             }`}
           >
             Take attendance
@@ -265,8 +265,8 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
             onClick={() => setTab("history")}
             className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
               tab === "history"
-                ? "bg-slate-950 text-white"
-                : "text-slate-600 hover:text-slate-950"
+                ? "bg-lilac-300 text-lilac-950"
+                : "text-slate-600 hover:text-lilac-950"
             }`}
           >
             Records & summary
@@ -275,7 +275,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
       </div>
 
       {/* Filters */}
-      <div className="p-4 sm:p-5 rounded-2xl border border-slate-200/80 bg-white grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      <div className="p-4 sm:p-5 rounded-3xl glass-panel grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         <div>
           <label className="block text-[11px] font-medium text-slate-500 mb-1">
             Class
@@ -359,7 +359,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
 
       {/* Empty state if no classes */}
       {!loadingClasses && classes.length === 0 ? (
-        <div className="p-12 rounded-2xl border border-slate-200/80 bg-white text-center space-y-2">
+        <div className="p-12 rounded-3xl glass-panel text-center space-y-2">
           <CalendarCheck className="w-7 h-7 text-slate-300 mx-auto" />
           <p className="text-sm font-medium text-slate-900">No classes assigned yet</p>
           <p className="text-xs text-slate-500">
@@ -373,7 +373,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
           {/* Summary + Bulk Actions */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="px-2.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 font-medium">
+              <span className="px-2.5 py-1 rounded-full border border-lilac-200 bg-white text-slate-700 font-medium">
                 {summary.total} enrolled
               </span>
               <span className="px-2.5 py-1 rounded-full border border-emerald-200/70 bg-emerald-50/70 text-emerald-700 font-medium">
@@ -386,7 +386,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
                 {summary.absent} absent
               </span>
               {summary.unmarked > 0 && (
-                <span className="px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 text-slate-500 font-medium">
+                <span className="px-2.5 py-1 rounded-full border border-lilac-200 bg-lilac-50 text-slate-500 font-medium">
                   {summary.unmarked} unmarked
                 </span>
               )}
@@ -397,14 +397,14 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
                 <button
                   type="button"
                   onClick={() => markAll("PRESENT")}
-                  className="px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors"
+                  className="px-3 py-1.5 rounded-full border border-lilac-200 bg-white hover:bg-lilac-50 text-xs font-medium text-slate-700 transition-colors"
                 >
                   All present
                 </button>
                 <button
                   type="button"
                   onClick={() => markAll("ABSENT")}
-                  className="px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors"
+                  className="px-3 py-1.5 rounded-full border border-lilac-200 bg-white hover:bg-lilac-50 text-xs font-medium text-slate-700 transition-colors"
                 >
                   All absent
                 </button>
@@ -412,7 +412,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
                   type="button"
                   disabled={saving}
                   onClick={handleSave}
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-medium transition-colors disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full glass-pill-solid liquid-shine text-lilac-950 text-xs font-semibold transition-colors disabled:opacity-50"
                 >
                   <Save className="w-3.5 h-3.5" />
                   {saving ? "Saving…" : "Save attendance"}
@@ -422,7 +422,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
           </div>
 
           {/* Roster Table */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
+          <div className="rounded-3xl glass-panel overflow-hidden">
             {loadingRoster ? (
               <div className="p-10 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -440,7 +440,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
                 {role === "ADMIN" && (
                   <Link
                     href="/admin/students"
-                    className="inline-block mt-2 px-4 py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-medium transition-colors"
+                    className="inline-block mt-2 px-4 py-2 rounded-full glass-pill-lilac liquid-shine text-lilac-950 text-xs font-medium transition-colors"
                   >
                     Manage students
                   </Link>
@@ -450,15 +450,15 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-100 text-[11px] font-medium text-slate-400">
+                    <tr className="border-b border-lilac-100 text-[11px] font-medium text-slate-400">
                       <th className="py-3 px-5">Student</th>
                       <th className="py-3 px-4">Status</th>
                       <th className="py-3 px-5">Notes</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-lilac-100">
                     {roster.map((row) => (
-                      <tr key={row.studentId} className="hover:bg-slate-50/50">
+                      <tr key={row.studentId} className="hover:bg-lilac-50/50">
                         <td className="py-3.5 px-5">
                           <div className="min-w-0">
                             <p className="text-xs font-medium text-slate-900">
@@ -471,7 +471,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
                           </div>
                         </td>
                         <td className="py-3.5 px-4">
-                          <div className="inline-flex items-center p-0.5 rounded-full border border-slate-200/80 bg-slate-50">
+                          <div className="inline-flex items-center p-0.5 rounded-full border border-lilac-200/80 bg-lilac-50">
                             {(
                               [
                                 {
@@ -501,7 +501,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
                                 className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors ${
                                   row.status === key
                                     ? active
-                                    : "text-slate-500 hover:text-slate-900"
+                                    : "text-slate-500 hover:text-lilac-950"
                                 }`}
                               >
                                 <Icon className="w-3 h-3" />
@@ -518,7 +518,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
                               setStudentNotes(row.studentId, e.target.value)
                             }
                             placeholder="Optional note…"
-                            className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10"
+                            className="w-full px-3 py-1.5 rounded-lg border border-lilac-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-lilac-500 focus:ring-2 focus:ring-lilac-300/60"
                           />
                         </td>
                       </tr>
@@ -532,9 +532,9 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
       ) : (
         <div className="space-y-5">
           {/* Student Summary Table */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-950">
+          <div className="rounded-3xl glass-panel overflow-hidden">
+            <div className="px-5 py-4 border-b border-lilac-100 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-lilac-950">
                 Per-student summary
               </h3>
               <span className="text-[11px] text-slate-400">
@@ -554,7 +554,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-100 text-[11px] font-medium text-slate-400">
+                    <tr className="border-b border-lilac-100 text-[11px] font-medium text-slate-400">
                       <th className="py-3 px-5">Student</th>
                       <th className="py-3 px-4">Present</th>
                       <th className="py-3 px-4">Late</th>
@@ -562,9 +562,9 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
                       <th className="py-3 px-5">Attendance rate</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-xs">
+                  <tbody className="divide-y divide-lilac-100 text-xs">
                     {studentSummaries.map((s) => (
-                      <tr key={s.studentId} className="hover:bg-slate-50/50">
+                      <tr key={s.studentId} className="hover:bg-lilac-50/50">
                         <td className="py-3 px-5">
                           <p className="font-medium text-slate-900">{s.name}</p>
                           <p className="text-[11px] text-slate-400">{s.email}</p>
@@ -580,10 +580,10 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
                         </td>
                         <td className="py-3 px-5">
                           <div className="flex items-center gap-2.5 max-w-[180px]">
-                            <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                            <div className="flex-1 h-1.5 rounded-full bg-lilac-100 overflow-hidden">
                               <div
                                 className={`h-full rounded-full ${
-                                  s.rate >= 75 ? "bg-slate-950" : "bg-amber-500"
+                                  s.rate >= 75 ? "bg-lilac-400" : "bg-amber-500"
                                 }`}
                                 style={{ width: `${s.rate}%` }}
                               />
@@ -602,9 +602,9 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
           </div>
 
           {/* Recent Entries Log */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-950">
+          <div className="rounded-3xl glass-panel overflow-hidden">
+            <div className="px-5 py-4 border-b border-lilac-100 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-lilac-950">
                 Recent entries
               </h3>
               <span className="text-[11px] text-slate-400">
@@ -620,7 +620,7 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-slate-100 text-[11px] font-medium text-slate-400">
+                    <tr className="border-b border-lilac-100 text-[11px] font-medium text-slate-400">
                       <th className="py-3 px-5">Date</th>
                       <th className="py-3 px-4">Student</th>
                       <th className="py-3 px-4">Class / Subject</th>
@@ -628,9 +628,9 @@ export function AttendanceManager({ role }: { role: "ADMIN" | "TEACHER" }) {
                       <th className="py-3 px-5">Notes</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 text-xs">
+                  <tbody className="divide-y divide-lilac-100 text-xs">
                     {historyRecords.map((rec) => (
-                      <tr key={rec.id} className="hover:bg-slate-50/50">
+                      <tr key={rec.id} className="hover:bg-lilac-50/50">
                         <td className="py-3 px-5 font-mono text-[11px] text-slate-600">
                           {rec.date}
                         </td>

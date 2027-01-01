@@ -43,14 +43,14 @@ export default function AdminAssignmentsPage() {
     <DashboardLayout allowedRoles={["ADMIN"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Assignment Monitor</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Assignment Monitor</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Global view of student tasks, homework deadlines, and submission rates.
           </p>
         </div>
 
         {/* Search */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80">
+        <div className="p-4 rounded-3xl glass-panel">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -64,16 +64,16 @@ export default function AdminAssignmentsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search assignments by title or subject..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-lilac-50 border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
             />
           </form>
         </div>
 
         {/* Assignments Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-lilac-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
+              <thead className="bg-lilac-50/80 border-b border-lilac-200/80 text-slate-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">Assignment Title</th>
                   <th className="py-3.5 px-4">Subject & Class</th>
@@ -83,7 +83,7 @@ export default function AdminAssignmentsPage() {
                   <th className="py-3.5 px-4">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-lilac-100 font-medium">
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-slate-400">
@@ -100,7 +100,7 @@ export default function AdminAssignmentsPage() {
                   assignments.map((assign) => {
                     const deadline = getDeadlineStatus(assign.dueDate);
                     return (
-                      <tr key={assign.id} className="hover:bg-slate-50/60 transition-colors">
+                      <tr key={assign.id} className="hover:bg-lilac-50/60 transition-colors">
                         <td className="py-3.5 px-4 font-bold text-slate-900">
                           {assign.title}
                           {assign.attachmentName && (
@@ -123,7 +123,7 @@ export default function AdminAssignmentsPage() {
                           {assign.maxMarks} pts
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-900 font-bold">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-lilac-50 text-slate-900 font-bold">
                             <Users className="w-3.5 h-3.5" />
                             {assign._count?.submissions || 0} Submissions
                           </span>

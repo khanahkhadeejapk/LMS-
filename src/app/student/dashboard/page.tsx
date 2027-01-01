@@ -35,13 +35,13 @@ export default function StudentDashboardPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-8">
         {/* Clean Editorial Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200/70">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-lilac-200/70">
           <div>
-            <p className="text-xs font-medium text-slate-400 mb-1">Student portal</p>
-            <h1 className="text-2xl sm:text-3xl font-semibold text-slate-950 tracking-[-0.03em]">
+            <p className="text-xs font-medium text-lilac-900/75 mb-1">Student portal</p>
+            <h1 className="text-2xl sm:text-3xl font-semibold text-lilac-950 tracking-[-0.03em]">
               Welcome back, {user?.name}
             </h1>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-lilac-900/80 mt-1">
               Track deadlines, browse lecture notes, and review feedback.
             </p>
           </div>
@@ -49,13 +49,13 @@ export default function StudentDashboardPage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href="/student/materials"
-              className="px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-950 text-xs font-medium transition-colors"
+              className="px-4 py-2 rounded-full glass-pill liquid-shine text-lilac-950 text-xs font-medium transition-colors"
             >
               Browse notes
             </Link>
             <Link
               href="/student/assignments"
-              className="px-4 py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-medium transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full glass-pill-solid liquid-shine text-lilac-950 text-xs font-semibold transition-colors flex items-center gap-1.5"
             >
               <FileCheck className="w-3.5 h-3.5" />
               Assignments ({data?.stats?.pendingAssignmentsCount || 0})
@@ -67,7 +67,7 @@ export default function StudentDashboardPage() {
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-28 rounded-2xl bg-slate-100 animate-pulse" />
+              <div key={i} className="h-28 rounded-2xl bg-lilac-100 animate-pulse" />
             ))}
           </div>
         ) : (
@@ -103,21 +103,21 @@ export default function StudentDashboardPage() {
 
         {/* Assignments & Announcements */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="lg:col-span-2 p-6 rounded-2xl bg-white border border-slate-200/80">
+          <div className="lg:col-span-2 p-6 rounded-3xl glass-panel">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <FileCheck className="w-4 h-4 text-slate-400" />
-                <h3 className="font-semibold text-sm text-slate-950">Upcoming assignments</h3>
+                <h3 className="font-semibold text-sm text-lilac-950">Upcoming assignments</h3>
               </div>
               <Link
                 href="/student/assignments"
-                className="text-xs font-medium text-slate-500 hover:text-slate-950 flex items-center gap-0.5 transition-colors"
+                className="text-xs font-medium text-slate-500 hover:text-lilac-950 flex items-center gap-0.5 transition-colors"
               >
                 View all <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-lilac-100">
               {data?.pendingAssignments?.length === 0 ? (
                 <div className="py-10 text-center text-slate-400 text-xs">
                   All caught up — no pending deadlines.
@@ -147,7 +147,7 @@ export default function StudentDashboardPage() {
 
                         <Link
                           href="/student/assignments"
-                          className="px-3.5 py-1 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-medium text-[11px] transition-colors"
+                          className="px-3.5 py-1 rounded-full glass-pill-lilac liquid-shine text-lilac-950 font-medium text-[11px] transition-colors"
                         >
                           Submit
                         </Link>
@@ -159,21 +159,21 @@ export default function StudentDashboardPage() {
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80">
+          <div className="p-6 rounded-3xl glass-panel">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Megaphone className="w-4 h-4 text-slate-400" />
-                <h3 className="font-semibold text-sm text-slate-950">Announcements</h3>
+                <h3 className="font-semibold text-sm text-lilac-950">Announcements</h3>
               </div>
               <Link
                 href="/student/announcements"
-                className="text-xs font-medium text-slate-500 hover:text-slate-950 flex items-center gap-0.5 transition-colors"
+                className="text-xs font-medium text-slate-500 hover:text-lilac-950 flex items-center gap-0.5 transition-colors"
               >
                 View all <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-lilac-100">
               {data?.recentAnnouncements?.length === 0 ? (
                 <p className="text-xs text-slate-400 py-8 text-center">No announcements.</p>
               ) : (
@@ -198,15 +198,15 @@ export default function StudentDashboardPage() {
         </div>
 
         {/* Recently Shared Materials */}
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/80">
+        <div className="p-6 rounded-3xl glass-panel">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <FileText className="w-4 h-4 text-slate-400" />
-              <h3 className="font-semibold text-sm text-slate-950">Recent materials</h3>
+              <h3 className="font-semibold text-sm text-lilac-950">Recent materials</h3>
             </div>
             <Link
               href="/student/materials"
-              className="text-xs font-medium text-slate-500 hover:text-slate-950 flex items-center gap-0.5 transition-colors"
+              className="text-xs font-medium text-slate-500 hover:text-lilac-950 flex items-center gap-0.5 transition-colors"
             >
               Browse all <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
@@ -221,7 +221,7 @@ export default function StudentDashboardPage() {
               data?.recentMaterials?.map((mat: any) => (
                 <div
                   key={mat.id}
-                  className="p-4 rounded-xl border border-slate-200/70 bg-slate-50/40 hover:bg-slate-50 transition-colors flex items-center justify-between gap-3"
+                  className="p-4 rounded-xl border border-lilac-200/70 bg-lilac-50/40 hover:bg-lilac-50 transition-colors flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-slate-900 truncate">{mat.title}</p>
@@ -234,7 +234,7 @@ export default function StudentDashboardPage() {
                   <a
                     href={mat.fileUrl}
                     download={mat.fileName}
-                    className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-950 shrink-0 transition-colors"
+                    className="p-2 rounded-lg border border-lilac-200 bg-white hover:bg-lilac-100 text-slate-600 hover:text-lilac-950 shrink-0 transition-colors"
                     title="Download material"
                   >
                     <Download className="w-3.5 h-3.5" />

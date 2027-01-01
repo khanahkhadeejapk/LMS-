@@ -149,29 +149,29 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 z-40 bg-slate-950/30 backdrop-blur-sm md:hidden animate-fade-in"
+          className="fixed inset-0 z-40 bg-lilac-950/25 backdrop-blur-sm md:hidden animate-fade-in"
         />
       )}
 
       <aside
         className={cn(
-          "fixed top-0 bottom-0 left-0 z-50 w-60 bg-white text-slate-600 flex flex-col transition-transform duration-200 ease-out md:static md:translate-x-0 border-r border-slate-200/70 shrink-0",
-          isOpen ? "translate-x-0" : "-translate-x-full"
+          "fixed top-3 bottom-3 left-3 z-50 w-60 glass-sidebar rounded-3xl text-lilac-900 flex flex-col transition-transform duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] md:sticky md:top-3 md:h-[calc(100vh-1.5rem)] md:my-3 md:ml-3 md:translate-x-0 shrink-0 overflow-hidden",
+          isOpen ? "translate-x-0" : "-translate-x-[115%]"
         )}
       >
         {/* Brand */}
-        <div className="h-16 flex items-center justify-between px-5 border-b border-slate-100">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:scale-105">
+        <div className="h-16 flex items-center justify-between px-5 border-b border-white/45">
+          <Link href="/" className="flex items-center gap-2.5 group apple-press">
+            <div className="w-8 h-8 rounded-xl glass-pill-solid text-lilac-950 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
-            <span className="font-semibold text-base text-slate-950 tracking-tight">
+            <span className="font-semibold text-base text-lilac-950 tracking-tight">
               LMS
             </span>
           </Link>
           <button
             onClick={onClose}
-            className="md:hidden text-slate-400 hover:text-slate-900 p-1 rounded-lg transition-colors"
+            className="md:hidden text-lilac-800 hover:text-lilac-950 p-1.5 rounded-xl hover:bg-white/45 transition-colors apple-press"
             aria-label="Close sidebar"
           >
             <X className="w-4 h-4" />
@@ -183,7 +183,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
           {sections.map((section, idx) => (
             <div key={idx} className="space-y-0.5">
               {section.title && (
-                <p className="px-3 text-[11px] font-medium text-slate-400 mb-1.5">
+                <p className="px-3 text-[11px] font-medium text-lilac-800/75 mb-1.5">
                   {section.title}
                 </p>
               )}
@@ -196,16 +196,16 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                     href={item.href}
                     onClick={() => onClose()}
                     className={cn(
-                      "flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors",
+                      "flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-200 apple-press",
                       isActive
-                        ? "bg-slate-950 text-white"
-                        : "text-slate-600 hover:text-slate-950 hover:bg-slate-100/80"
+                        ? "glass-pill-solid text-lilac-950 font-semibold"
+                        : "text-lilac-900/80 hover:text-lilac-950 hover:bg-white/45"
                     )}
                   >
                     <Icon
                       className={cn(
                         "w-4 h-4 shrink-0",
-                        isActive ? "text-white" : "text-slate-400"
+                        isActive ? "text-lilac-950" : "text-lilac-700"
                       )}
                     />
                     <span className="truncate">{item.name}</span>
@@ -217,14 +217,14 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         </div>
 
         {/* User Role Footer */}
-        <div className="p-4 border-t border-slate-100">
+        <div className="p-4 border-t border-white/45">
           <div className="flex items-center gap-2.5 px-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-lilac-700 shrink-0" />
             <div className="min-w-0">
-              <p className="text-xs font-medium text-slate-900 truncate">
+              <p className="text-xs font-medium text-lilac-950 truncate">
                 {user?.name}
               </p>
-              <p className="text-[10px] text-slate-400 capitalize">
+              <p className="text-[10px] text-lilac-800/75 capitalize">
                 {user?.role?.toLowerCase()} portal
               </p>
             </div>

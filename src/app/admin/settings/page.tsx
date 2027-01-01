@@ -84,27 +84,27 @@ export default function AdminSettingsPage() {
   };
 
   const inputClass =
-    "w-full px-3.5 py-2.5 rounded-lg border border-slate-200 bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10 transition-colors";
+    "w-full px-3.5 py-2.5 rounded-lg glass-input text-xs sm:text-sm text-lilac-950 placeholder:text-lilac-900/45 transition-colors";
 
   return (
     <DashboardLayout allowedRoles={["ADMIN"]}>
       <div className="max-w-3xl space-y-6">
         <div>
-          <p className="text-xs font-medium text-slate-400 mb-1">Admin portal</p>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-slate-950">
+          <p className="text-xs font-medium text-lilac-900/75 mb-1">Admin portal</p>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-lilac-950">
             Settings
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-lilac-900/80 mt-1">
             Platform identity, storage limits, and local or cloud AI provider defaults.
           </p>
         </div>
 
         <form onSubmit={handleSave} className="space-y-5">
           {/* AI Provider Configuration */}
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-5">
-            <div className="flex items-start justify-between gap-4 pb-3 border-b border-slate-100">
+          <div className="p-6 rounded-3xl glass-panel space-y-5">
+            <div className="flex items-start justify-between gap-4 pb-3 border-b border-lilac-100">
               <div>
-                <h3 className="text-sm font-semibold text-slate-950 flex items-center gap-2">
+                <h3 className="text-sm font-semibold text-lilac-950 flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-slate-500" /> AI Assistant Providers
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -115,7 +115,7 @@ export default function AdminSettingsPage() {
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-medium shrink-0 ${
                   cloudKeyConfigured
                     ? "bg-emerald-50 border-emerald-200/70 text-emerald-700"
-                    : "bg-slate-50 border-slate-200 text-slate-500"
+                    : "bg-lilac-50 border-lilac-200 text-slate-500"
                 }`}
               >
                 {cloudKeyConfigured ? (
@@ -165,7 +165,7 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Cloud LLM */}
-            <div className="pt-4 border-t border-slate-100 space-y-4">
+            <div className="pt-4 border-t border-lilac-100 space-y-4">
               <p className="text-xs font-semibold text-slate-900 flex items-center gap-1.5">
                 <Cloud className="w-3.5 h-3.5 text-slate-500" /> Cloud LLM
               </p>
@@ -257,7 +257,7 @@ export default function AdminSettingsPage() {
             </div>
 
             {/* Local Ollama Overrides */}
-            <div className="pt-4 border-t border-slate-100 space-y-4">
+            <div className="pt-4 border-t border-lilac-100 space-y-4">
               <p className="text-xs font-semibold text-slate-900 flex items-center gap-1.5">
                 <HardDrive className="w-3.5 h-3.5 text-slate-500" /> Local Ollama{" "}
                 <span className="text-slate-400 font-normal">(overrides .env)</span>
@@ -298,8 +298,8 @@ export default function AdminSettingsPage() {
           </div>
 
           {/* General Branding */}
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4">
-            <h3 className="text-sm font-semibold text-slate-950 pb-3 border-b border-slate-100 flex items-center gap-2">
+          <div className="p-6 rounded-3xl glass-panel space-y-4">
+            <h3 className="text-sm font-semibold text-lilac-950 pb-3 border-b border-lilac-100 flex items-center gap-2">
               <Settings className="w-4 h-4 text-slate-500" /> Institution Identity
             </h3>
 
@@ -350,8 +350,8 @@ export default function AdminSettingsPage() {
           </div>
 
           {/* Storage & Access */}
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4">
-            <h3 className="text-sm font-semibold text-slate-950 pb-3 border-b border-slate-100 flex items-center gap-2">
+          <div className="p-6 rounded-3xl glass-panel space-y-4">
+            <h3 className="text-sm font-semibold text-lilac-950 pb-3 border-b border-lilac-100 flex items-center gap-2">
               <HardDrive className="w-4 h-4 text-slate-500" /> Storage & Access Policies
             </h3>
 
@@ -395,7 +395,7 @@ export default function AdminSettingsPage() {
             <button
               type="submit"
               disabled={saving || loading}
-              className="px-6 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-medium flex items-center gap-2 disabled:opacity-50 transition-colors"
+              className="px-6 py-2.5 rounded-full glass-pill-solid liquid-shine text-lilac-950 text-xs font-semibold flex items-center gap-2 disabled:opacity-50 transition-colors border border-white/80"
             >
               <Save className="w-3.5 h-3.5" />
               {saving ? "Saving..." : "Save settings"}

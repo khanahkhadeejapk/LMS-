@@ -130,14 +130,14 @@ export default function TeacherSubmissionsPage() {
     <DashboardLayout allowedRoles={["TEACHER"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Grading Desk & Submissions</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Grading Desk & Submissions</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Review student files, assess deliverables, enter scores, and provide constructive feedback.
           </p>
         </div>
 
         {/* Filter Bar */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 rounded-3xl glass-panel flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <span className="text-xs font-bold text-slate-700 shrink-0">Filter by Assignment:</span>
             <select
@@ -146,7 +146,7 @@ export default function TeacherSubmissionsPage() {
                 setSelectedAssignmentId(e.target.value);
                 fetchSubmissionsForAssignment(e.target.value);
               }}
-              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/15 w-full sm:w-80"
+              className="px-3 py-2 rounded-xl border border-lilac-200 text-xs font-semibold bg-lilac-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-lilac-300/60 w-full sm:w-80"
             >
               <option value="all">All Assignments (Recent Submissions)</option>
               {assignments.map((a) => (
@@ -159,10 +159,10 @@ export default function TeacherSubmissionsPage() {
         </div>
 
         {/* Submissions Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-lilac-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
+              <thead className="bg-lilac-50/80 border-b border-lilac-200/80 text-slate-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">Student</th>
                   <th className="py-3.5 px-4">Assignment / Task</th>
@@ -173,7 +173,7 @@ export default function TeacherSubmissionsPage() {
                   <th className="py-3.5 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-lilac-100 font-medium">
                 {loading ? (
                   <tr>
                     <td colSpan={7} className="py-12 text-center text-slate-400">
@@ -188,7 +188,7 @@ export default function TeacherSubmissionsPage() {
                   </tr>
                 ) : (
                   submissions.map((sub) => (
-                    <tr key={sub.id} className="hover:bg-slate-50/60 transition-colors">
+                    <tr key={sub.id} className="hover:bg-lilac-50/60 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
                           <img
@@ -199,7 +199,7 @@ export default function TeacherSubmissionsPage() {
                               )}`
                             }
                             alt={sub.student?.name}
-                            className="w-8 h-8 rounded-full border border-slate-200 object-cover"
+                            className="w-8 h-8 rounded-full border border-lilac-200 object-cover"
                           />
                           <div>
                             <p className="font-bold text-slate-900">{sub.student?.name}</p>
@@ -215,7 +215,7 @@ export default function TeacherSubmissionsPage() {
                           <a
                             href={sub.fileUrl}
                             download={sub.fileName}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-900 hover:bg-slate-200 font-bold transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-lilac-50 text-slate-900 hover:bg-slate-200 font-bold transition-colors"
                           >
                             <Download className="w-3.5 h-3.5" />
                             <span className="max-w-[120px] truncate">{sub.fileName || "Download"}</span>
@@ -253,7 +253,7 @@ export default function TeacherSubmissionsPage() {
                       <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => openGradingModal(sub)}
-                          className="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs transition-all"
+                          className="px-3 py-1.5 rounded-lg glass-pill-lilac liquid-shine text-lilac-950 font-bold text-xs transition-all"
                         >
                           {sub.status === "GRADED" ? "Update Grade" : "Enter Grade"}
                         </button>
@@ -277,7 +277,7 @@ export default function TeacherSubmissionsPage() {
           >
             <form onSubmit={handleSaveGrade} className="space-y-4">
               {/* Submission details review */}
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+              <div className="p-3.5 rounded-xl bg-lilac-50 border border-lilac-200 text-xs space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-slate-500">Submitted at:</span>
                   <span className="font-semibold text-slate-800">
@@ -286,7 +286,7 @@ export default function TeacherSubmissionsPage() {
                 </div>
 
                 {gradingSubmission.fileUrl && (
-                  <div className="flex items-center justify-between pt-1 border-t border-slate-200">
+                  <div className="flex items-center justify-between pt-1 border-t border-lilac-200">
                     <span className="text-slate-500">Attachment:</span>
                     <a
                       href={gradingSubmission.fileUrl}
@@ -300,9 +300,9 @@ export default function TeacherSubmissionsPage() {
                 )}
 
                 {gradingSubmission.comments && (
-                  <div className="pt-1 border-t border-slate-200">
+                  <div className="pt-1 border-t border-lilac-200">
                     <span className="text-slate-500 block mb-0.5">Student Notes:</span>
-                    <p className="text-slate-700 italic bg-white p-2 rounded-lg border border-slate-200/60">
+                    <p className="text-slate-700 italic bg-white p-2 rounded-lg border border-lilac-200/60">
                       "{gradingSubmission.comments}"
                     </p>
                   </div>
@@ -322,7 +322,7 @@ export default function TeacherSubmissionsPage() {
                   value={marks}
                   onChange={(e) => setMarks(e.target.value)}
                   placeholder="e.g. 92.5"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
 
@@ -335,22 +335,22 @@ export default function TeacherSubmissionsPage() {
                   value={feedback}
                   onChange={(e) => setFeedback(e.target.value)}
                   placeholder="Constructive feedback, highlights of student code/essay, areas for improvement..."
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-100">
+              <div className="flex justify-end gap-3 pt-3 border-t border-lilac-100">
                 <button
                   type="button"
                   onClick={() => setGradingSubmission(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50"
+                  className="px-4 py-2 rounded-xl border border-lilac-200 text-slate-600 text-xs font-semibold hover:bg-lilac-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingGrade}
-                  className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold disabled:opacity-50"
                 >
                   {savingGrade ? "Submitting Grade..." : "Save Grade & Notify Student"}
                 </button>

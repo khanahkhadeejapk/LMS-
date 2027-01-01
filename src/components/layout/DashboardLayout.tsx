@@ -5,6 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import { Sidebar } from "./Sidebar";
 import { Navbar } from "./Navbar";
+import { LiquidBackdrop } from "@/components/ui/LiquidBackdrop";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -34,8 +35,9 @@ export function DashboardLayout({ children, allowedRoles }: DashboardLayoutProps
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center p-4">
-        <div className="w-6 h-6 border-2 border-slate-200 border-t-slate-900 rounded-full animate-spin" />
+      <div className="min-h-screen relative flex items-center justify-center p-4">
+        <LiquidBackdrop variant="light" />
+        <div className="relative z-10 w-7 h-7 border-2 border-lilac-200 border-t-lilac-500 rounded-full animate-spin" />
       </div>
     );
   }
@@ -45,10 +47,11 @@ export function DashboardLayout({ children, allowedRoles }: DashboardLayoutProps
   }
 
   return (
-    <div className="min-h-screen bg-slate-50/40 text-slate-900 flex flex-col md:flex-row">
+    <div className="dashboard-light min-h-screen relative text-lilac-950 flex flex-col md:flex-row selection:bg-lilac-300 selection:text-lilac-950">
+      <LiquidBackdrop variant="light" />
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="relative z-10 flex-1 flex flex-col min-w-0">
         <Navbar
           onToggleSidebar={() => setSidebarOpen(!sidebarOpen)}
           sidebarOpen={sidebarOpen}

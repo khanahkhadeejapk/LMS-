@@ -38,8 +38,8 @@ export default function TeacherClassesPage() {
     <DashboardLayout allowedRoles={["TEACHER"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">My Assigned Classes</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">My Assigned Classes</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Classes and student cohorts assigned to your teaching schedule.
           </p>
         </div>
@@ -50,18 +50,18 @@ export default function TeacherClassesPage() {
               <div key={i} className="h-44 rounded-2xl bg-slate-200/70 animate-pulse" />
             ))
           ) : classes.length === 0 ? (
-            <div className="col-span-full py-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
+            <div className="col-span-full py-12 text-center text-slate-400 bg-white rounded-2xl border border-lilac-200">
               No classes currently assigned. Contact your academic administrator.
             </div>
           ) : (
             classes.map((cls) => (
               <div
                 key={cls.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all flex flex-col justify-between"
+                className="p-6 rounded-3xl glass-panel hover:border-lilac-300 transition-all flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[11px] font-bold text-slate-900 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200/80">
+                    <span className="text-[11px] font-bold text-slate-900 bg-lilac-50 px-2 py-0.5 rounded-lg border border-lilac-200/80">
                       {cls.course?.title}
                     </span>
                     <Badge variant="outline" size="sm">{cls.academicYear}</Badge>
@@ -73,7 +73,7 @@ export default function TeacherClassesPage() {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div className="pt-4 border-t border-lilac-100 flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs text-slate-500 font-semibold">
                     <span className="flex items-center gap-1">
                       <Users className="w-3.5 h-3.5 text-blue-500" />
@@ -88,7 +88,7 @@ export default function TeacherClassesPage() {
 
                   <button
                     onClick={() => openClassDetails(cls)}
-                    className="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all"
+                    className="px-3 py-1.5 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold transition-all"
                   >
                     View Roster
                   </button>
@@ -112,7 +112,7 @@ export default function TeacherClassesPage() {
                 Enrolled Students ({selectedClass.enrollments?.length || 0})
               </h4>
 
-              <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto border border-slate-200 rounded-xl">
+              <div className="divide-y divide-lilac-100 max-h-80 overflow-y-auto border border-lilac-200 rounded-xl">
                 {selectedClass.enrollments?.length === 0 ? (
                   <p className="p-4 text-center text-xs text-slate-400">No students enrolled yet.</p>
                 ) : (
@@ -127,7 +127,7 @@ export default function TeacherClassesPage() {
                             )}`
                           }
                           alt={enr.student.name}
-                          className="w-8 h-8 rounded-full border border-slate-200 object-cover"
+                          className="w-8 h-8 rounded-full border border-lilac-200 object-cover"
                         />
                         <div>
                           <p className="text-xs font-bold text-slate-900">{enr.student.name}</p>

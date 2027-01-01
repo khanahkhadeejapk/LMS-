@@ -45,13 +45,13 @@ export function Modal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/30 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-lilac-950/25 backdrop-blur-md animate-fade-in">
       <div
-        className={`w-full ${maxWidthClasses[maxWidth]} bg-white rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-900/5 overflow-hidden animate-scale-up`}
+        className={`w-full ${maxWidthClasses[maxWidth]} glass-modal rounded-3xl overflow-hidden animate-scale-up`}
       >
-        <div className="flex items-start justify-between px-6 py-5 border-b border-slate-100">
+        <div className="flex items-start justify-between px-6 py-5 border-b border-lilac-100">
           <div>
-            <h3 className="text-base font-semibold tracking-tight text-slate-950">
+            <h3 className="text-base font-semibold tracking-tight text-lilac-950">
               {title}
             </h3>
             {description && (
@@ -60,7 +60,7 @@ export function Modal({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
+            className="p-1.5 text-lilac-500 hover:text-lilac-950 hover:bg-lilac-50 rounded-lg transition-colors"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />

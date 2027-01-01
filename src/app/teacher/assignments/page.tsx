@@ -164,21 +164,21 @@ export default function TeacherAssignmentsPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Assignment Management</h1>
-            <p className="text-xs text-slate-500 mt-1">
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Assignment Management</h1>
+            <p className="text-xs text-lilac-900/80 mt-1">
               Create homework tasks, set submission deadlines, and review student progress.
             </p>
           </div>
           <button
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all flex items-center gap-1.5 self-start sm:self-auto"
+            className="px-4 py-2.5 rounded-xl glass-pill-solid liquid-shine text-lilac-950 text-xs font-bold transition-all flex items-center gap-1.5 self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" /> Create Assignment
           </button>
         </div>
 
         {/* Search */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80">
+        <div className="p-4 rounded-3xl glass-panel">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -192,16 +192,16 @@ export default function TeacherAssignmentsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search assignments by title..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-lilac-50 border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
             />
           </form>
         </div>
 
         {/* Assignments Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-lilac-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
+              <thead className="bg-lilac-50/80 border-b border-lilac-200/80 text-slate-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">Assignment Title</th>
                   <th className="py-3.5 px-4">Subject & Class</th>
@@ -211,7 +211,7 @@ export default function TeacherAssignmentsPage() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-lilac-100 font-medium">
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-slate-400">
@@ -228,7 +228,7 @@ export default function TeacherAssignmentsPage() {
                   assignments.map((assign) => {
                     const deadline = getDeadlineStatus(assign.dueDate);
                     return (
-                      <tr key={assign.id} className="hover:bg-slate-50/60 transition-colors">
+                      <tr key={assign.id} className="hover:bg-lilac-50/60 transition-colors">
                         <td className="py-3.5 px-4 font-bold text-slate-900">
                           {assign.title}
                           {assign.instructions && (
@@ -253,7 +253,7 @@ export default function TeacherAssignmentsPage() {
                         <td className="py-3.5 px-4">
                           <Link
                             href={`/teacher/submissions?assignmentId=${assign.id}`}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-200 text-slate-900 font-bold transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-lilac-50 hover:bg-slate-200 text-slate-900 font-bold transition-colors"
                           >
                             <Users className="w-3.5 h-3.5" />
                             <span>{assign._count?.submissions || 0} Submissions</span>
@@ -263,7 +263,7 @@ export default function TeacherAssignmentsPage() {
                           <div className="flex items-center justify-end gap-1.5">
                             <Link
                               href={`/teacher/submissions?assignmentId=${assign.id}`}
-                              className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] transition-colors"
+                              className="px-2.5 py-1 rounded-lg glass-pill-lilac liquid-shine text-lilac-950 font-bold text-[11px] transition-colors"
                             >
                               Grade
                             </Link>
@@ -301,7 +301,7 @@ export default function TeacherAssignmentsPage() {
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                 placeholder="e.g. Problem Set 4: Graph Search Algorithms"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
@@ -312,7 +312,7 @@ export default function TeacherAssignmentsPage() {
                   required
                   value={formData.subjectId}
                   onChange={(e) => handleSubjectChange(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 >
                   {subjects.map((sub) => (
                     <option key={sub.id} value={sub.id}>
@@ -328,7 +328,7 @@ export default function TeacherAssignmentsPage() {
                   required
                   value={formData.classId}
                   onChange={(e) => setFormData({ ...formData, classId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 >
                   {classes.map((cls) => (
                     <option key={cls.id} value={cls.id}>
@@ -347,7 +347,7 @@ export default function TeacherAssignmentsPage() {
                   required
                   value={formData.dueDate}
                   onChange={(e) => setFormData({ ...formData, dueDate: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
 
@@ -361,7 +361,7 @@ export default function TeacherAssignmentsPage() {
                   value={formData.maxMarks}
                   onChange={(e) => setFormData({ ...formData, maxMarks: e.target.value })}
                   placeholder="100"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
             </div>
@@ -373,22 +373,22 @@ export default function TeacherAssignmentsPage() {
                 value={formData.instructions}
                 onChange={(e) => setFormData({ ...formData, instructions: e.target.value })}
                 placeholder="Submission formatting guidelines, deliverables, rubric details..."
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+            <div className="flex justify-end gap-3 pt-4 border-t border-lilac-100">
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-lilac-200 text-slate-600 text-xs font-semibold hover:bg-lilac-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-50"
+                className="px-4 py-2 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold disabled:opacity-50"
               >
                 {submitting ? "Publishing..." : "Publish Assignment"}
               </button>

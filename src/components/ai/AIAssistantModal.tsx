@@ -39,10 +39,10 @@ export function AIAssistantModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-slate-950/35 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-lilac-950/25 backdrop-blur-md animate-fade-in"
     >
       <div
-        className={`rounded-2xl border border-slate-200/80 shadow-2xl shadow-slate-900/10 overflow-hidden bg-white transition-all duration-200 animate-scale-up flex flex-col ${
+        className={`rounded-3xl glass-modal overflow-hidden transition-[width,height,max-width] duration-300 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] animate-scale-up flex flex-col ${
           isExpanded
             ? "w-full max-w-5xl h-[92vh]"
             : "w-full max-w-2xl h-[660px] max-h-[88vh]"

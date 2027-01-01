@@ -40,24 +40,24 @@ export default function AdminDashboardPage() {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-slate-400 mb-1">Admin portal</p>
-            <h1 className="text-2xl sm:text-3xl font-semibold text-slate-950 tracking-[-0.03em]">
+            <p className="text-xs font-medium text-lilac-900/75 mb-1">Admin portal</p>
+            <h1 className="text-2xl sm:text-3xl font-semibold text-lilac-950 tracking-[-0.03em]">
               Overview
             </h1>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-lilac-900/80 mt-1">
               Academic metrics, user activity, and submission status.
             </p>
           </div>
           <div className="flex items-center gap-2">
             <Link
               href="/admin/courses"
-              className="px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-slate-950 text-xs font-medium transition-colors"
+              className="px-4 py-2 rounded-full glass-pill liquid-shine text-lilac-950 text-xs font-medium transition-colors"
             >
               New course
             </Link>
             <Link
               href="/admin/students"
-              className="px-4 py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-medium transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full glass-pill-solid liquid-shine text-lilac-950 text-xs font-semibold transition-colors flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" /> Add student
             </Link>
@@ -68,7 +68,7 @@ export default function AdminDashboardPage() {
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5">
             {Array.from({ length: 10 }).map((_, i) => (
-              <div key={i} className="h-28 rounded-2xl bg-slate-100 animate-pulse" />
+              <div key={i} className="h-28 rounded-2xl bg-lilac-100 animate-pulse" />
             ))}
           </div>
         ) : (
@@ -88,9 +88,9 @@ export default function AdminDashboardPage() {
 
         {/* Telemetry & Class Distribution */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80 flex flex-col justify-between">
+          <div className="p-6 rounded-3xl glass-panel flex flex-col justify-between">
             <div>
-              <h3 className="font-semibold text-sm text-slate-950">Assignment telemetry</h3>
+              <h3 className="font-semibold text-sm text-lilac-950">Assignment telemetry</h3>
               <p className="text-xs text-slate-500 mt-1">
                 Submission distribution across active assignments.
               </p>
@@ -108,7 +108,7 @@ export default function AdminDashboardPage() {
                           {item.count} ({pct}%)
                         </span>
                       </div>
-                      <div className="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                      <div className="w-full bg-lilac-100 rounded-full h-1.5 overflow-hidden">
                         <div
                           className="h-full rounded-full transition-all duration-500"
                           style={{
@@ -123,7 +123,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+            <div className="mt-8 pt-4 border-t border-lilac-100 flex items-center justify-between text-xs text-slate-400">
               <span>Database sync</span>
               <span className="font-medium text-slate-700 flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Live
@@ -131,17 +131,17 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-2 p-6 rounded-2xl bg-white border border-slate-200/80">
+          <div className="lg:col-span-2 p-6 rounded-3xl glass-panel">
             <div className="flex items-start justify-between gap-4 mb-5">
               <div>
-                <h3 className="font-semibold text-sm text-slate-950">Class batches</h3>
+                <h3 className="font-semibold text-sm text-lilac-950">Class batches</h3>
                 <p className="text-xs text-slate-500 mt-1">
                   Enrolled students and active subjects per batch.
                 </p>
               </div>
               <Link
                 href="/admin/classes"
-                className="text-xs font-medium text-slate-500 hover:text-slate-950 flex items-center gap-0.5 shrink-0 transition-colors"
+                className="text-xs font-medium text-slate-500 hover:text-lilac-950 flex items-center gap-0.5 shrink-0 transition-colors"
               >
                 View all <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
@@ -151,7 +151,7 @@ export default function AdminDashboardPage() {
               {data?.charts?.classDistribution?.map((cls: any, i: number) => (
                 <div
                   key={i}
-                  className="p-4 rounded-xl border border-slate-200/70 bg-slate-50/40 hover:bg-slate-50 transition-colors"
+                  className="p-4 rounded-xl border border-lilac-200/70 bg-lilac-50/40 hover:bg-lilac-50 transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="text-xs font-semibold text-slate-900 truncate">{cls.name}</span>
@@ -171,21 +171,21 @@ export default function AdminDashboardPage() {
 
         {/* Activity & Users */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80">
+          <div className="p-6 rounded-3xl glass-panel">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-slate-400" />
-                <h3 className="font-semibold text-sm text-slate-950">Recent activity</h3>
+                <h3 className="font-semibold text-sm text-lilac-950">Recent activity</h3>
               </div>
               <Link
                 href="/admin/activity"
-                className="text-xs font-medium text-slate-500 hover:text-slate-950 flex items-center gap-0.5 transition-colors"
+                className="text-xs font-medium text-slate-500 hover:text-lilac-950 flex items-center gap-0.5 transition-colors"
               >
                 Audit log <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-lilac-100">
               {data?.recentActivity?.length === 0 ? (
                 <p className="text-xs text-slate-400 py-6 text-center">No recent activity.</p>
               ) : (
@@ -206,21 +206,21 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white border border-slate-200/80">
+          <div className="p-6 rounded-3xl glass-panel">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Users className="w-4 h-4 text-slate-400" />
-                <h3 className="font-semibold text-sm text-slate-950">Recent users</h3>
+                <h3 className="font-semibold text-sm text-lilac-950">Recent users</h3>
               </div>
               <Link
                 href="/admin/students"
-                className="text-xs font-medium text-slate-500 hover:text-slate-950 flex items-center gap-0.5 transition-colors"
+                className="text-xs font-medium text-slate-500 hover:text-lilac-950 flex items-center gap-0.5 transition-colors"
               >
                 Manage <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-lilac-100">
               {data?.recentUsers?.map((u: any) => (
                 <div key={u.id} className="py-3 flex items-center justify-between gap-3">
                   <div className="min-w-0">

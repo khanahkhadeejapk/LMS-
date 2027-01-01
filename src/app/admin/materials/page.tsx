@@ -68,14 +68,14 @@ export default function AdminMaterialsPage() {
     <DashboardLayout allowedRoles={["ADMIN"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Learning Materials Repository</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Learning Materials Repository</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Global repository of lecture notes, slides, lab manuals, and educational resources.
           </p>
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex flex-col md:flex-row gap-3 items-center justify-between">
+        <div className="p-4 rounded-3xl glass-panel flex flex-col md:flex-row gap-3 items-center justify-between">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -89,7 +89,7 @@ export default function AdminMaterialsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search materials by title, subject, or topic..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-lilac-50 border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
             />
           </form>
 
@@ -101,7 +101,7 @@ export default function AdminMaterialsPage() {
             <select
               value={fileTypeFilter}
               onChange={(e) => setFileTypeFilter(e.target.value)}
-              className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="px-3 py-2 rounded-xl bg-lilac-50 border border-lilac-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
             >
               <option value="all">All Formats</option>
               <option value="pdf">PDF Documents</option>
@@ -113,10 +113,10 @@ export default function AdminMaterialsPage() {
         </div>
 
         {/* Materials Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-lilac-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
+              <thead className="bg-lilac-50/80 border-b border-lilac-200/80 text-slate-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">Document Title</th>
                   <th className="py-3.5 px-4">Subject & Class</th>
@@ -126,7 +126,7 @@ export default function AdminMaterialsPage() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-lilac-100 font-medium">
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-slate-400">
@@ -141,7 +141,7 @@ export default function AdminMaterialsPage() {
                   </tr>
                 ) : (
                   materials.map((mat) => (
-                    <tr key={mat.id} className="hover:bg-slate-50/60 transition-colors">
+                    <tr key={mat.id} className="hover:bg-lilac-50/60 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2.5">
                           <div className={`p-2 rounded-lg font-bold text-xs uppercase ${getFileIconColor(mat.fileType)}`}>
@@ -175,7 +175,7 @@ export default function AdminMaterialsPage() {
                           <a
                             href={mat.fileUrl}
                             download={mat.fileName}
-                            className="p-1.5 text-slate-400 hover:text-slate-900 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-400 hover:text-lilac-950 rounded-lg transition-colors"
                             title="Download Material"
                           >
                             <Download className="w-4 h-4" />

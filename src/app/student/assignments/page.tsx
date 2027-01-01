@@ -141,23 +141,23 @@ export default function StudentAssignmentsPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">My Assignments</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">My Assignments</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Submit coursework, track upcoming deadlines, and view instructor scores and feedback.
           </p>
         </div>
 
         {/* Status Tabs & Search */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white border border-slate-200 w-full sm:w-auto">
+          <div className="flex items-center gap-1.5 p-1 rounded-3xl glass-panel w-full sm:w-auto">
             {(["ALL", "PENDING", "SUBMITTED", "GRADED"] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setStatusTab(tab)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   statusTab === tab
-                    ? "bg-slate-950 text-white"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                    ? "bg-lilac-300 text-lilac-950"
+                    : "text-slate-600 hover:text-lilac-950 hover:bg-lilac-50"
                 }`}
               >
                 {tab.charAt(0) + tab.slice(1).toLowerCase()}
@@ -172,7 +172,7 @@ export default function StudentAssignmentsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search tasks..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
             />
           </div>
         </div>
@@ -184,7 +184,7 @@ export default function StudentAssignmentsPage() {
               <div key={i} className="h-56 rounded-2xl bg-slate-200/70 animate-pulse" />
             ))
           ) : filteredAssignments.length === 0 ? (
-            <div className="col-span-full py-16 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
+            <div className="col-span-full py-16 text-center text-slate-400 bg-white rounded-2xl border border-lilac-200">
               No assignments found matching this filter.
             </div>
           ) : (
@@ -197,11 +197,11 @@ export default function StudentAssignmentsPage() {
               return (
                 <div
                   key={assign.id}
-                  className="p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all flex flex-col justify-between"
+                  className="p-6 rounded-3xl glass-panel hover:border-lilac-300 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-[11px] font-bold text-slate-900 bg-slate-50 px-2.5 py-0.5 rounded-lg border border-slate-200">
+                      <span className="text-[11px] font-bold text-slate-900 bg-lilac-50 px-2.5 py-0.5 rounded-lg border border-lilac-200">
                         {assign.subject?.name}
                       </span>
                       <span
@@ -222,7 +222,7 @@ export default function StudentAssignmentsPage() {
                       </p>
                     )}
 
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <div className="mt-4 pt-3 border-t border-lilac-100 flex items-center justify-between text-xs">
                       <span className="text-slate-400">Due Date:</span>
                       <span className="font-semibold text-slate-700">{formatDate(assign.dueDate)}</span>
                     </div>
@@ -249,10 +249,10 @@ export default function StudentAssignmentsPage() {
                     )}
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                  <div className="mt-6 pt-4 border-t border-lilac-100 flex items-center justify-between gap-2">
                     <button
                       onClick={() => setViewingAssignment(assign)}
-                      className="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold"
+                      className="px-3 py-1.5 rounded-xl border border-lilac-200 hover:bg-lilac-50 text-slate-600 text-xs font-semibold"
                     >
                       Instructions
                     </button>
@@ -264,10 +264,10 @@ export default function StudentAssignmentsPage() {
                       }}
                       className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                         isGraded
-                          ? "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                          ? "bg-lilac-100 text-slate-700 hover:bg-slate-200"
                           : isSubmitted
                           ? "bg-amber-600 hover:bg-amber-700 text-white"
-                          : "bg-slate-950 hover:bg-slate-800 text-white"
+                          : "glass-pill-lilac liquid-shine text-lilac-950"
                       }`}
                     >
                       <Upload className="w-3.5 h-3.5" />
@@ -293,7 +293,7 @@ export default function StudentAssignmentsPage() {
                 <label className="block text-xs font-bold text-slate-700 mb-1">
                   Upload Assignment File (PDF, DOCX, Code ZIP, Images)
                 </label>
-                <div className="border-2 border-dashed border-slate-200 rounded-xl p-4 text-center hover:border-slate-400 transition-colors">
+                <div className="border-2 border-dashed border-lilac-200 rounded-xl p-4 text-center hover:border-lilac-400 transition-colors">
                   <input
                     type="file"
                     onChange={(e) => setSubmissionFile(e.target.files?.[0] || null)}
@@ -314,22 +314,22 @@ export default function StudentAssignmentsPage() {
                   value={comments}
                   onChange={(e) => setComments(e.target.value)}
                   placeholder="Notes about your implementation, test cases executed, citations..."
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-3 border-t border-slate-100">
+              <div className="flex justify-end gap-3 pt-3 border-t border-lilac-100">
                 <button
                   type="button"
                   onClick={() => setActiveAssignment(null)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50"
+                  className="px-4 py-2 rounded-xl border border-lilac-200 text-slate-600 text-xs font-semibold hover:bg-lilac-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold disabled:opacity-50"
                 >
                   {submitting ? "Uploading Submission..." : "Confirm & Submit"}
                 </button>
@@ -347,7 +347,7 @@ export default function StudentAssignmentsPage() {
             description={`Subject: ${viewingAssignment.subject?.name}`}
           >
             <div className="space-y-4">
-              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+              <div className="p-3.5 rounded-xl bg-lilac-50 border border-lilac-200 text-xs space-y-1.5">
                 <div className="flex justify-between">
                   <span className="text-slate-500">Deadline:</span>
                   <span className="font-semibold text-slate-800">{formatDateTime(viewingAssignment.dueDate)}</span>
@@ -357,7 +357,7 @@ export default function StudentAssignmentsPage() {
                   <span className="font-bold text-slate-800">{viewingAssignment.maxMarks} marks</span>
                 </div>
                 {viewingAssignment.attachmentName && (
-                  <div className="flex justify-between pt-1 border-t border-slate-200">
+                  <div className="flex justify-between pt-1 border-t border-lilac-200">
                     <span className="text-slate-500">Starter Attachment:</span>
                     <a
                       href={viewingAssignment.attachmentUrl}
@@ -374,7 +374,7 @@ export default function StudentAssignmentsPage() {
                 <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Assignment Instructions
                 </h4>
-                <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line bg-white p-3 rounded-xl border border-slate-200">
+                <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line bg-white p-3 rounded-xl border border-lilac-200">
                   {viewingAssignment.instructions || viewingAssignment.description || "No specific instructions provided."}
                 </p>
               </div>

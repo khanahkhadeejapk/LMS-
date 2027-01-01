@@ -142,8 +142,8 @@ export default function AdminSubjectsPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Academic Subjects</h1>
-            <p className="text-xs text-slate-500 mt-1">
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Academic Subjects</h1>
+            <p className="text-xs text-lilac-900/80 mt-1">
               Curriculum disciplines, course topics, and faculty instructor assignments.
             </p>
           </div>
@@ -160,14 +160,14 @@ export default function AdminSubjectsPage() {
               });
               setShowAddModal(true);
             }}
-            className="px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all flex items-center gap-2 self-start sm:self-auto"
+            className="px-4 py-2.5 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold transition-all flex items-center gap-2 self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" /> Create Subject
           </button>
         </div>
 
         {/* Search */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80">
+        <div className="p-4 rounded-3xl glass-panel">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -181,16 +181,16 @@ export default function AdminSubjectsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search subjects by name, code, or description..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-lilac-50 border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
             />
           </form>
         </div>
 
         {/* Subjects Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-lilac-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
+              <thead className="bg-lilac-50/80 border-b border-lilac-200/80 text-slate-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">Subject Name & Code</th>
                   <th className="py-3.5 px-4">Class Batch</th>
@@ -200,7 +200,7 @@ export default function AdminSubjectsPage() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-lilac-100 font-medium">
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-slate-400">
@@ -215,10 +215,10 @@ export default function AdminSubjectsPage() {
                   </tr>
                 ) : (
                   subjects.map((sub) => (
-                    <tr key={sub.id} className="hover:bg-slate-50/60 transition-colors">
+                    <tr key={sub.id} className="hover:bg-lilac-50/60 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2.5">
-                          <span className="font-mono font-bold text-xs px-2 py-0.5 rounded-lg bg-slate-100 text-teal-700 border border-teal-200">
+                          <span className="font-mono font-bold text-xs px-2 py-0.5 rounded-lg bg-lilac-100 text-teal-700 border border-teal-200">
                             {sub.code}
                           </span>
                           <div>
@@ -243,7 +243,7 @@ export default function AdminSubjectsPage() {
                                 )}`
                               }
                               alt={sub.teacher.name}
-                              className="w-6 h-6 rounded-full border border-slate-200 object-cover"
+                              className="w-6 h-6 rounded-full border border-lilac-200 object-cover"
                             />
                             <span className="font-semibold text-slate-900">{sub.teacher.name}</span>
                           </div>
@@ -252,13 +252,13 @@ export default function AdminSubjectsPage() {
                         )}
                       </td>
                       <td className="py-3.5 px-4 text-slate-600">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-blue-700 font-semibold">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-lilac-100 text-blue-700 font-semibold">
                           <FileText className="w-3.5 h-3.5" />
                           {sub._count?.materials || 0}
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-slate-600">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-50 text-slate-900 font-semibold">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-lilac-50 text-slate-900 font-semibold">
                           <FileCheck className="w-3.5 h-3.5" />
                           {sub._count?.assignments || 0}
                         </span>
@@ -278,7 +278,7 @@ export default function AdminSubjectsPage() {
                               });
                               setShowAddModal(true);
                             }}
-                            className="p-1.5 text-slate-400 hover:text-slate-900 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-400 hover:text-lilac-950 rounded-lg transition-colors"
                             title="Edit Subject"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -317,7 +317,7 @@ export default function AdminSubjectsPage() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Data Structures & Algorithms"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
               <div>
@@ -328,7 +328,7 @@ export default function AdminSubjectsPage() {
                   value={formData.code}
                   onChange={(e) => setFormData({ ...formData, code: e.target.value })}
                   placeholder="e.g. CS-201"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
             </div>
@@ -340,7 +340,7 @@ export default function AdminSubjectsPage() {
                   required
                   value={formData.classId}
                   onChange={(e) => setFormData({ ...formData, classId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 >
                   {classes.map((cls) => (
                     <option key={cls.id} value={cls.id}>
@@ -354,7 +354,7 @@ export default function AdminSubjectsPage() {
                 <select
                   value={formData.teacherId}
                   onChange={(e) => setFormData({ ...formData, teacherId: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 >
                   <option value="">Unassigned</option>
                   {teachers.map((tea) => (
@@ -373,22 +373,22 @@ export default function AdminSubjectsPage() {
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="Key topics, lecture modules, prerequisites..."
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+            <div className="flex justify-end gap-3 pt-4 border-t border-lilac-100">
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-lilac-200 text-slate-600 text-xs font-semibold hover:bg-lilac-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-50"
+                className="px-4 py-2 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold disabled:opacity-50"
               >
                 {submitting ? "Saving..." : editingSubject ? "Update Subject" : "Create Subject"}
               </button>

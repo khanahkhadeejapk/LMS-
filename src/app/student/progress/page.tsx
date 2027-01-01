@@ -29,8 +29,8 @@ export default function StudentProgressPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Academic Progress & Metrics</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Academic Progress & Metrics</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Visual milestones tracking coursework completion rates and performance per subject.
           </p>
         </div>
@@ -48,7 +48,7 @@ export default function StudentProgressPage() {
               title="Overall Completion"
               value={`${data?.overallSummary?.overallCompletionRate || 0}%`}
               icon={TrendingUp}
-              iconBg="bg-slate-100"
+              iconBg="bg-lilac-100"
               iconColor="text-slate-600"
             />
             <StatCard
@@ -70,7 +70,7 @@ export default function StudentProgressPage() {
               title="Mean Score"
               value={data?.overallSummary?.overallAverageGrade ? `${data.overallSummary.overallAverageGrade}%` : "100%"}
               icon={Award}
-              iconBg="bg-slate-100"
+              iconBg="bg-lilac-100"
               iconColor="text-slate-600"
             />
           </div>
@@ -84,11 +84,11 @@ export default function StudentProgressPage() {
             {data?.subjectProgress?.map((sub: any) => (
               <div
                 key={sub.subjectId}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 flex flex-col justify-between space-y-4"
+                className="p-6 rounded-3xl glass-panel flex flex-col justify-between space-y-4"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono font-bold text-xs px-2.5 py-0.5 rounded-lg bg-slate-100 text-teal-700 border border-teal-200">
+                    <span className="font-mono font-bold text-xs px-2.5 py-0.5 rounded-lg bg-lilac-100 text-teal-700 border border-teal-200">
                       {sub.subjectCode}
                     </span>
                     {sub.averageScore !== null && (
@@ -110,9 +110,9 @@ export default function StudentProgressPage() {
                     </span>
                   </div>
 
-                  <div className="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                  <div className="w-full bg-lilac-100 rounded-full h-3 overflow-hidden">
                     <div
-                      className="bg-slate-950 h-full rounded-full transition-all duration-500"
+                      className="bg-lilac-400 h-full rounded-full transition-all duration-500"
                       style={{ width: `${sub.completionRate}%` }}
                     />
                   </div>

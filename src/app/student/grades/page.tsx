@@ -31,8 +31,8 @@ export default function StudentGradesPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Gradebook & Academic Transcript</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Gradebook & Academic Transcript</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Detailed breakdown of completed coursework, points awarded, and instructor evaluative feedback.
           </p>
         </div>
@@ -50,23 +50,23 @@ export default function StudentGradesPage() {
             title="Evaluated Deliverables"
             value={evaluatedTasks.length}
             icon={CheckCircle}
-            iconBg="bg-slate-100"
+            iconBg="bg-lilac-100"
             iconColor="text-slate-600"
           />
           <StatCard
             title="Total Coursework Units"
             value={assignments.length}
             icon={BookOpen}
-            iconBg="bg-slate-50"
+            iconBg="bg-lilac-50"
             iconColor="text-slate-900"
           />
         </div>
 
         {/* Grades Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-lilac-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
+              <thead className="bg-lilac-50/80 border-b border-lilac-200/80 text-slate-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">Subject & Assignment</th>
                   <th className="py-3.5 px-4">Score Awarded</th>
@@ -76,7 +76,7 @@ export default function StudentGradesPage() {
                   <th className="py-3.5 px-4">Instructor Feedback</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-lilac-100 font-medium">
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-slate-400">
@@ -96,7 +96,7 @@ export default function StudentGradesPage() {
                     const pct = isGraded && assign.maxMarks > 0 ? Math.round((sub.gradeMarks / assign.maxMarks) * 100) : null;
 
                     return (
-                      <tr key={assign.id} className="hover:bg-slate-50/60 transition-colors">
+                      <tr key={assign.id} className="hover:bg-lilac-50/60 transition-colors">
                         <td className="py-3.5 px-4">
                           <p className="font-bold text-slate-900">{assign.title}</p>
                           <p className="text-[11px] text-slate-400">{assign.subject?.name}</p>

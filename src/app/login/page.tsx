@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import team from "@/config/team.json";
+import { LiquidBackdrop } from "@/components/ui/LiquidBackdrop";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -133,31 +134,27 @@ export default function LoginPage() {
   ];
 
   const inputClassName =
-    "w-full rounded-lg border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 transition-colors";
+    "glass-input w-full rounded-xl text-sm text-lilac-950 placeholder:text-lilac-900/45";
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col selection:bg-indigo-600 selection:text-white">
-      {/* Subtle top wash matching landing page */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(99,102,241,0.09),transparent)]"
-      />
+    <div className="min-h-screen relative text-lilac-950 flex flex-col selection:bg-white selection:text-lilac-950">
+      <LiquidBackdrop />
 
-      {/* Minimal Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+      {/* Glass Header */}
+      <header className="sticky top-0 z-30 glass-nav">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:scale-105">
+          <Link href="/" className="flex items-center gap-2.5 group apple-press">
+            <div className="w-8 h-8 rounded-xl glass-pill-solid text-lilac-950 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
-            <span className="font-semibold text-base tracking-tight text-slate-900">
+            <span className="font-semibold text-base tracking-tight text-lilac-950">
               LMS
             </span>
           </Link>
 
           <Link
             href="/"
-            className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1.5"
+            className="glass-pill liquid-shine px-3.5 py-1.5 rounded-full text-sm font-medium text-lilac-950 flex items-center gap-1.5"
           >
             <ArrowLeft className="w-4 h-4" />
             Back
@@ -169,19 +166,19 @@ export default function LoginPage() {
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 py-14 sm:py-20">
         <div className="w-full max-w-sm">
           {/* Heading */}
-          <div className="text-center mb-8">
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-slate-950">
+          <div className="text-center mb-8 animate-float-in">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-lilac-950">
               {isRegister ? "Create an account" : "Welcome back"}
             </h1>
-            <p className="mt-2 text-sm text-slate-500">
+            <p className="mt-2 text-sm text-lilac-900/80">
               {isRegister
                 ? "Register as a student to access your courses."
                 : "Sign in to continue to your academic portal."}
             </p>
           </div>
 
-          {/* Auth Card */}
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7">
+          {/* Glass Auth Card */}
+          <div className="glass-modal rounded-3xl p-6 sm:p-7 animate-float-in stagger-1">
             {error && (
               <div className="mb-4 px-3.5 py-2.5 rounded-lg bg-rose-50 border border-rose-200/80 text-rose-700 text-xs font-medium">
                 {error}
@@ -270,7 +267,7 @@ export default function LoginPage() {
                   {!isRegister && (
                     <Link
                       href="/forgot-password"
-                      className="text-xs text-slate-500 hover:text-slate-900 transition-colors"
+                      className="text-xs text-lilac-700 hover:text-lilac-950 transition-colors"
                     >
                       Forgot password?
                     </Link>
@@ -292,11 +289,11 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-2 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 active:bg-slate-900 text-white text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                className="glass-pill-lilac liquid-shine w-full mt-2 py-2.5 rounded-full text-lilac-950 text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <div className="w-4 h-4 border-2 border-lilac-950/25 border-t-lilac-950 rounded-full animate-spin" />
                     <span>{isRegister ? "Creating account..." : "Signing in..."}</span>
                   </>
                 ) : (
@@ -316,7 +313,7 @@ export default function LoginPage() {
                   setIsRegister(!isRegister);
                   setError("");
                 }}
-                className="text-xs text-slate-500 hover:text-slate-900 transition-colors"
+                className="text-xs text-lilac-700 hover:text-lilac-950 transition-colors"
               >
                 {isRegister
                   ? "Already have an account? Sign in"
@@ -329,25 +326,25 @@ export default function LoginPage() {
           {!isRegister && (
             <div className="mt-6">
               <div className="flex items-center gap-3 mb-3">
-                <div className="h-px flex-1 bg-slate-200/80" />
-                <span className="text-[11px] font-medium text-slate-400">
+                <div className="h-px flex-1 bg-white/50" />
+                <span className="text-[11px] font-medium text-lilac-900/75">
 
                 </span>
-                <div className="h-px flex-1 bg-slate-200/80" />
+                <div className="h-px flex-1 bg-white/50" />
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-2.5 animate-float-in stagger-2">
                 {demoAccounts.map(({ label, name: memberName, icon: Icon, email: demoEmail, password: demoPass }) => (
                   <button
                     key={label}
                     type="button"
                     disabled={loading}
                     onClick={() => handleDemoLogin(demoEmail, demoPass)}
-                    className="flex flex-col items-center justify-center px-2 py-3 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-slate-100/80 hover:border-slate-300 text-slate-900 transition-colors disabled:opacity-50"
+                    className="glass-panel glass-panel-hover apple-press flex flex-col items-center justify-center px-2 py-3 rounded-2xl text-lilac-950 disabled:opacity-50"
                   >
-                    <Icon className="w-4 h-4 mb-1.5 text-slate-700" />
+                    <Icon className="w-4 h-4 mb-1.5 text-lilac-800" />
                     <span className="text-xs font-medium">{label}</span>
-                    <span className="text-[10px] text-slate-400 truncate max-w-full">
+                    <span className="text-[10px] text-lilac-900/70 truncate max-w-full">
                       {memberName}
                     </span>
                   </button>
@@ -359,8 +356,8 @@ export default function LoginPage() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-slate-100">
-        <div className="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <footer className="relative z-10 border-t border-white/35">
+        <div className="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-lilac-900/70">
           <span>© {new Date().getFullYear()} LMS</span>
           <span>Next.js · Prisma · TypeScript</span>
         </div>

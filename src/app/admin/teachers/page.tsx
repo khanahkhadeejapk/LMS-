@@ -138,21 +138,21 @@ export default function AdminTeachersPage() {
         {/* Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Faculty Directory</h1>
-            <p className="text-xs text-slate-500 mt-1">
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Faculty Directory</h1>
+            <p className="text-xs text-lilac-900/80 mt-1">
               Manage instructors, assigned classes, subjects, and teaching credentials.
             </p>
           </div>
           <button
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all flex items-center gap-2 self-start sm:self-auto"
+            className="px-4 py-2.5 rounded-xl glass-pill-solid liquid-shine text-lilac-950 text-xs font-bold transition-all flex items-center gap-2 self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" /> Add New Teacher
           </button>
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex flex-col md:flex-row gap-3 items-center justify-between">
+        <div className="p-4 rounded-3xl glass-panel flex flex-col md:flex-row gap-3 items-center justify-between">
           <form onSubmit={handleSearchSubmit} className="flex-1 w-full md:max-w-md relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -160,7 +160,7 @@ export default function AdminTeachersPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by instructor name, qualification, or email..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15 text-slate-800"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-lilac-50 border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60 text-slate-800"
             />
           </form>
 
@@ -175,7 +175,7 @@ export default function AdminTeachersPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="px-3 py-2 rounded-xl bg-lilac-50 border border-lilac-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
             >
               <option value="all">All Faculty</option>
               <option value="active">Active Only</option>
@@ -184,7 +184,7 @@ export default function AdminTeachersPage() {
 
             <button
               onClick={() => fetchTeachers()}
-              className="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 transition-colors"
+              className="p-2 rounded-xl border border-lilac-200 hover:bg-lilac-50 text-slate-600 transition-colors"
               title="Refresh"
             >
               <RefreshCw className="w-4 h-4" />
@@ -193,10 +193,10 @@ export default function AdminTeachersPage() {
         </div>
 
         {/* Table of Teachers */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-lilac-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
+              <thead className="bg-lilac-50/80 border-b border-lilac-200/80 text-slate-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">Instructor</th>
                   <th className="py-3.5 px-4">Qualification</th>
@@ -206,12 +206,12 @@ export default function AdminTeachersPage() {
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-lilac-100 font-medium">
                 {loading ? (
                   <tr>
                     <td colSpan={6} className="py-12 text-center text-slate-400">
                       <div className="flex flex-col items-center gap-2">
-                        <div className="w-6 h-6 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-6 h-6 border-2 border-lilac-400 border-t-transparent rounded-full animate-spin" />
                         <span>Loading teacher records...</span>
                       </div>
                     </td>
@@ -226,7 +226,7 @@ export default function AdminTeachersPage() {
                   teachers.map((teacher) => {
                     const assignedSubjects = teacher.teacherAssignments?.map((ta: any) => ta.subject?.name).filter(Boolean) || [];
                     return (
-                      <tr key={teacher.id} className="hover:bg-slate-50/60 transition-colors">
+                      <tr key={teacher.id} className="hover:bg-lilac-50/60 transition-colors">
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
                             <img
@@ -237,7 +237,7 @@ export default function AdminTeachersPage() {
                                 )}`
                               }
                               alt={teacher.name}
-                              className="w-8 h-8 rounded-full border border-slate-200 object-cover"
+                              className="w-8 h-8 rounded-full border border-lilac-200 object-cover"
                             />
                             <div>
                               <p className="font-bold text-slate-900">{teacher.name}</p>
@@ -281,7 +281,7 @@ export default function AdminTeachersPage() {
                                 setSelectedTeacher(teacher);
                                 setShowDetailModal(true);
                               }}
-                              className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
+                              className="p-1.5 text-slate-500 hover:text-lilac-950 hover:bg-lilac-100 rounded-lg transition-colors"
                               title="View Profile"
                             >
                               <Eye className="w-4 h-4" />
@@ -324,7 +324,7 @@ export default function AdminTeachersPage() {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="e.g. Dr. Marcus Vance"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
@@ -337,7 +337,7 @@ export default function AdminTeachersPage() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="teacher@example.com"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
               <div>
@@ -348,7 +348,7 @@ export default function AdminTeachersPage() {
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   placeholder="••••••••"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
             </div>
@@ -361,7 +361,7 @@ export default function AdminTeachersPage() {
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="+1 (555) 000-0000"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
               <div>
@@ -371,7 +371,7 @@ export default function AdminTeachersPage() {
                   value={formData.qualification}
                   onChange={(e) => setFormData({ ...formData, qualification: e.target.value })}
                   placeholder="e.g. Ph.D. in Physics, MIT"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                  className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
                 />
               </div>
             </div>
@@ -383,22 +383,22 @@ export default function AdminTeachersPage() {
                 value={formData.bio}
                 onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                 placeholder="Background, teaching interests, and office hours..."
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+            <div className="flex justify-end gap-3 pt-4 border-t border-lilac-100">
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50"
+                className="px-4 py-2 rounded-xl border border-lilac-200 text-slate-600 text-xs font-semibold hover:bg-lilac-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-50"
+                className="px-4 py-2 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold disabled:opacity-50"
               >
                 {submitting ? "Adding..." : "Add Instructor"}
               </button>
@@ -414,7 +414,7 @@ export default function AdminTeachersPage() {
             title="Faculty Member Profile"
           >
             <div className="space-y-4">
-              <div className="flex items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <div className="flex items-center gap-4 p-4 rounded-xl bg-lilac-50 border border-lilac-100">
                 <img
                   src={
                     selectedTeacher.avatarUrl ||
@@ -423,7 +423,7 @@ export default function AdminTeachersPage() {
                     )}`
                   }
                   alt={selectedTeacher.name}
-                  className="w-14 h-14 rounded-full border border-slate-200 object-cover"
+                  className="w-14 h-14 rounded-full border border-lilac-200 object-cover"
                 />
                 <div>
                   <h4 className="text-base font-semibold tracking-[-0.02em] text-slate-900">{selectedTeacher.name}</h4>
@@ -437,7 +437,7 @@ export default function AdminTeachersPage() {
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl border border-slate-100 text-xs">
+              <div className="p-3 rounded-xl border border-lilac-100 text-xs">
                 <span className="text-slate-400 block mb-1">Qualification:</span>
                 <span className="font-bold text-slate-800">
                   {selectedTeacher.teacherProfile?.qualification || "None specified"}
@@ -460,7 +460,7 @@ export default function AdminTeachersPage() {
                     selectedTeacher.teacherAssignments?.map((ta: any) => (
                       <div
                         key={ta.id}
-                        className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs"
+                        className="p-3 rounded-xl bg-lilac-50 border border-lilac-100 flex items-center justify-between text-xs"
                       >
                         <span className="font-bold text-slate-800">{ta.subject?.name || "All Subjects"}</span>
                         <span className="text-slate-500">{ta.class.name}</span>

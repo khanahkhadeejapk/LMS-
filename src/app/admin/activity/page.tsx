@@ -60,14 +60,14 @@ export default function AdminActivityPage() {
     <DashboardLayout allowedRoles={["ADMIN"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">System Audit & Activity Logs</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">System Audit & Activity Logs</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Real-time chronological record of authentication events, content modifications, and administrative actions.
           </p>
         </div>
 
         {/* Filter Bar */}
-        <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex flex-col md:flex-row gap-3 items-center justify-between">
+        <div className="p-4 rounded-3xl glass-panel flex flex-col md:flex-row gap-3 items-center justify-between">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -82,7 +82,7 @@ export default function AdminActivityPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search audit details or user names..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-lilac-50 border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
             />
           </form>
 
@@ -97,7 +97,7 @@ export default function AdminActivityPage() {
                 setActionFilter(e.target.value);
                 setPage(1);
               }}
-              className="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="px-3 py-2 rounded-xl bg-lilac-50 border border-lilac-200 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
             >
               <option value="ALL">All Actions</option>
               <option value="USER_LOGIN">Logins</option>
@@ -110,10 +110,10 @@ export default function AdminActivityPage() {
         </div>
 
         {/* Activity Logs Table */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
+        <div className="bg-white border border-lilac-200/80 rounded-2xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
+              <thead className="bg-lilac-50/80 border-b border-lilac-200/80 text-slate-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="py-3.5 px-4">Event Description</th>
                   <th className="py-3.5 px-4">Action Code</th>
@@ -122,7 +122,7 @@ export default function AdminActivityPage() {
                   <th className="py-3.5 px-4">Timestamp</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 font-medium">
+              <tbody className="divide-y divide-lilac-100 font-medium">
                 {loading ? (
                   <tr>
                     <td colSpan={5} className="py-12 text-center text-slate-400">
@@ -137,7 +137,7 @@ export default function AdminActivityPage() {
                   </tr>
                 ) : (
                   logs.map((log) => (
-                    <tr key={log.id} className="hover:bg-slate-50/60 transition-colors">
+                    <tr key={log.id} className="hover:bg-lilac-50/60 transition-colors">
                       <td className="py-3.5 px-4 font-semibold text-slate-900 max-w-md truncate">
                         {log.details || log.action}
                       </td>
@@ -170,7 +170,7 @@ export default function AdminActivityPage() {
           </div>
 
           {totalPages > 1 && (
-            <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <div className="px-4 py-3 border-t border-lilac-100 flex items-center justify-between text-xs text-slate-500">
               <span>
                 Page {page} of {totalPages}
               </span>
@@ -178,14 +178,14 @@ export default function AdminActivityPage() {
                 <button
                   disabled={page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 disabled:opacity-50 hover:bg-slate-50"
+                  className="px-3 py-1.5 rounded-lg border border-lilac-200 disabled:opacity-50 hover:bg-lilac-50"
                 >
                   Previous
                 </button>
                 <button
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="px-3 py-1.5 rounded-lg border border-slate-200 disabled:opacity-50 hover:bg-slate-50"
+                  className="px-3 py-1.5 rounded-lg border border-lilac-200 disabled:opacity-50 hover:bg-lilac-50"
                 >
                   Next
                 </button>

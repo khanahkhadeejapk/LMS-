@@ -67,11 +67,11 @@ export default function StudentAttendancePage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-8">
         <div>
-          <p className="text-xs font-medium text-slate-400 mb-1">Student portal</p>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-slate-950">
+          <p className="text-xs font-medium text-lilac-900/75 mb-1">Student portal</p>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-lilac-950">
             Attendance
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-lilac-900/80 mt-1">
             Your attendance record across enrolled classes and subjects.
           </p>
         </div>
@@ -80,7 +80,7 @@ export default function StudentAttendancePage() {
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="h-28 rounded-2xl bg-slate-100 animate-pulse" />
+              <div key={i} className="h-28 rounded-2xl bg-lilac-100 animate-pulse" />
             ))}
           </div>
         ) : (
@@ -104,15 +104,15 @@ export default function StudentAttendancePage() {
 
         {/* Per-subject breakdown */}
         {breakdown.length > 0 && (
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-6 space-y-4">
-            <h3 className="text-sm font-semibold text-slate-950">
+          <div className="rounded-3xl glass-panel p-6 space-y-4">
+            <h3 className="text-sm font-semibold text-lilac-950">
               By class & subject
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {breakdown.map((row) => (
                 <div
                   key={row.key}
-                  className="p-4 rounded-xl border border-slate-200/70 bg-slate-50/40 space-y-2.5"
+                  className="p-4 rounded-xl border border-lilac-200/70 bg-lilac-50/40 space-y-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -133,7 +133,7 @@ export default function StudentAttendancePage() {
                   <div className="h-1.5 w-full rounded-full bg-slate-200/70 overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
-                        row.rate >= 75 ? "bg-slate-950" : "bg-amber-500"
+                        row.rate >= 75 ? "bg-lilac-400" : "bg-amber-500"
                       }`}
                       style={{ width: `${row.rate}%` }}
                     />
@@ -148,9 +148,9 @@ export default function StudentAttendancePage() {
         )}
 
         {/* Attendance Log */}
-        <div className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-slate-950">History</h3>
+        <div className="rounded-3xl glass-panel overflow-hidden">
+          <div className="px-5 py-4 border-b border-lilac-100 flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-lilac-950">History</h3>
             <span className="text-[11px] text-slate-400">
               {records.length} record(s)
             </span>
@@ -174,16 +174,16 @@ export default function StudentAttendancePage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-100 text-[11px] font-medium text-slate-400">
+                  <tr className="border-b border-lilac-100 text-[11px] font-medium text-slate-400">
                     <th className="py-3 px-5">Date</th>
                     <th className="py-3 px-4">Class / Subject</th>
                     <th className="py-3 px-4">Status</th>
                     <th className="py-3 px-5">Notes</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-xs">
+                <tbody className="divide-y divide-lilac-100 text-xs">
                   {records.map((rec) => (
-                    <tr key={rec.id} className="hover:bg-slate-50/50">
+                    <tr key={rec.id} className="hover:bg-lilac-50/50">
                       <td className="py-3 px-5 font-mono text-[11px] text-slate-600">
                         {rec.date}
                       </td>

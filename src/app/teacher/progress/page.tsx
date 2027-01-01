@@ -68,8 +68,8 @@ export default function TeacherProgressPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Student Academic Progress</h1>
-            <p className="text-xs text-slate-500 mt-1">
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Student Academic Progress</h1>
+            <p className="text-xs text-lilac-900/80 mt-1">
               Analyze assignment submission ratios, grade distributions, and curriculum engagement.
             </p>
           </div>
@@ -79,7 +79,7 @@ export default function TeacherProgressPage() {
             <select
               value={selectedStudentId}
               onChange={(e) => handleStudentChange(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              className="px-3 py-2 rounded-xl border border-lilac-200 text-xs font-semibold bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
             >
               {students.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -93,7 +93,7 @@ export default function TeacherProgressPage() {
         {/* Selected Student Banner & Stats */}
         {currentStudent && progressData && (
           <>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-between">
+            <div className="p-4 rounded-3xl glass-panel flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <img
                   src={
@@ -103,7 +103,7 @@ export default function TeacherProgressPage() {
                     )}`
                   }
                   alt={currentStudent.name}
-                  className="w-12 h-12 rounded-full border border-slate-200 object-cover"
+                  className="w-12 h-12 rounded-full border border-lilac-200 object-cover"
                 />
                 <div>
                   <h3 className="text-base font-semibold tracking-[-0.02em] text-slate-900">{currentStudent.name}</h3>
@@ -128,7 +128,7 @@ export default function TeacherProgressPage() {
                 title="Enrolled Subjects"
                 value={progressData.overallSummary?.totalSubjects || 0}
                 icon={Users}
-                iconBg="bg-slate-100"
+                iconBg="bg-lilac-100"
                 iconColor="text-slate-600"
               />
               <StatCard
@@ -150,20 +150,20 @@ export default function TeacherProgressPage() {
                 title="Completion Rate"
                 value={`${progressData.overallSummary?.overallCompletionRate || 0}%`}
                 icon={TrendingUp}
-                iconBg="bg-slate-100"
+                iconBg="bg-lilac-100"
                 iconColor="text-slate-600"
               />
             </div>
 
             {/* Subject Breakdown Table */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden">
-              <div className="px-6 py-4 border-b border-slate-100">
+            <div className="bg-white border border-lilac-200/80 rounded-2xl overflow-hidden">
+              <div className="px-6 py-4 border-b border-lilac-100">
                 <h3 className="font-bold text-sm text-slate-900">Subject Breakdown & Grades</h3>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
+                  <thead className="bg-lilac-50/80 border-b border-lilac-200/80 text-slate-500 uppercase tracking-wider font-semibold">
                     <tr>
                       <th className="py-3.5 px-4">Subject</th>
                       <th className="py-3.5 px-4">Class Batch</th>
@@ -172,9 +172,9 @@ export default function TeacherProgressPage() {
                       <th className="py-3.5 px-4 text-right">Average Grade</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 font-medium">
+                  <tbody className="divide-y divide-lilac-100 font-medium">
                     {progressData.subjectProgress?.map((sub: any) => (
-                      <tr key={sub.subjectId} className="hover:bg-slate-50/60 transition-colors">
+                      <tr key={sub.subjectId} className="hover:bg-lilac-50/60 transition-colors">
                         <td className="py-3.5 px-4">
                           <p className="font-bold text-slate-900">{sub.subjectName}</p>
                           <p className="text-[11px] font-mono text-slate-400">{sub.subjectCode}</p>
@@ -185,9 +185,9 @@ export default function TeacherProgressPage() {
                         </td>
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-2">
-                            <div className="w-24 bg-slate-100 rounded-full h-2 overflow-hidden">
+                            <div className="w-24 bg-lilac-100 rounded-full h-2 overflow-hidden">
                               <div
-                                className="bg-slate-950 h-full rounded-full"
+                                className="bg-lilac-400 h-full rounded-full"
                                 style={{ width: `${sub.completionRate}%` }}
                               />
                             </div>

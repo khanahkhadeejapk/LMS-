@@ -24,8 +24,8 @@ export default function StudentCoursesPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">My Courses & Academic Batches</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">My Courses & Academic Batches</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Official degree programs and class cohorts you are currently actively enrolled in.
           </p>
         </div>
@@ -36,18 +36,18 @@ export default function StudentCoursesPage() {
               <div key={i} className="h-44 rounded-2xl bg-slate-200/70 animate-pulse" />
             ))
           ) : classes.length === 0 ? (
-            <div className="p-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
+            <div className="p-12 text-center text-slate-400 bg-white rounded-2xl border border-lilac-200">
               You are not currently enrolled in any classes. Please contact the administrator.
             </div>
           ) : (
             classes.map((cls) => (
               <div
                 key={cls.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4"
+                className="p-6 rounded-3xl glass-panel space-y-4"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-lilac-100 pb-3">
                   <div>
-                    <span className="text-[11px] font-bold text-slate-900 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200/80">
+                    <span className="text-[11px] font-bold text-slate-900 bg-lilac-50 px-2 py-0.5 rounded-lg border border-lilac-200/80">
                       {cls.course?.title} ({cls.course?.code})
                     </span>
                     <h2 className="text-lg font-semibold tracking-[-0.02em] text-slate-900 mt-1">{cls.name}</h2>
@@ -66,10 +66,10 @@ export default function StudentCoursesPage() {
                     {cls.subjects?.map((sub: any) => (
                       <div
                         key={sub.id}
-                        className="p-3.5 rounded-xl border border-slate-100 bg-slate-50/60 hover:bg-slate-50 transition-colors flex flex-col justify-between"
+                        className="p-3.5 rounded-xl border border-lilac-100 bg-lilac-50/60 hover:bg-lilac-50 transition-colors flex flex-col justify-between"
                       >
                         <div>
-                          <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-teal-700 border border-teal-200 w-fit block mb-1">
+                          <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-lilac-100 text-teal-700 border border-teal-200 w-fit block mb-1">
                             {sub.code}
                           </span>
                           <h5 className="font-bold text-xs text-slate-900">{sub.name}</h5>
@@ -78,13 +78,13 @@ export default function StudentCoursesPage() {
                           </p>
                         </div>
 
-                        <div className="mt-4 pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px]">
+                        <div className="mt-4 pt-2 border-t border-lilac-200/60 flex items-center justify-between text-[11px]">
                           <span className="text-slate-500">
                             {sub._count?.materials || 0} Materials
                           </span>
                           <Link
                             href="/student/materials"
-                            className="font-bold text-slate-900 hover:text-slate-950"
+                            className="font-bold text-slate-900 hover:text-lilac-950"
                           >
                             Open Notes
                           </Link>

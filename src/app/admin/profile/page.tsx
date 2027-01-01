@@ -70,19 +70,19 @@ export default function AdminProfilePage() {
     <DashboardLayout allowedRoles={["ADMIN"]}>
       <div className="max-w-4xl space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Admin Profile & Security</h1>
-          <p className="text-xs text-slate-500 mt-1">Manage personal administrator account details and credentials.</p>
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Admin Profile & Security</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">Manage personal administrator account details and credentials.</p>
         </div>
 
         {/* Identity Card */}
-        <div className="p-6 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-5">
+        <div className="p-6 rounded-3xl glass-panel flex items-center gap-5">
           <img
             src={
               user?.avatarUrl ||
               `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(user?.name || "Admin")}`
             }
             alt={user?.name || "Admin"}
-            className="w-16 h-16 rounded-full border-2 border-slate-200 object-cover"
+            className="w-16 h-16 rounded-full border-2 border-lilac-200 object-cover"
           />
           <div>
             <h3 className="text-lg font-semibold tracking-[-0.02em] text-slate-900">{user?.name}</h3>
@@ -97,8 +97,8 @@ export default function AdminProfilePage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Edit Profile Form */}
-          <form onSubmit={handleUpdateProfile} className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4">
-            <h4 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
+          <form onSubmit={handleUpdateProfile} className="p-6 rounded-3xl glass-panel space-y-4">
+            <h4 className="text-sm font-bold text-slate-900 pb-2 border-b border-lilac-100 flex items-center gap-2">
               <User className="w-4 h-4 text-slate-900" /> Personal Information
             </h4>
 
@@ -109,7 +109,7 @@ export default function AdminProfilePage() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
@@ -119,7 +119,7 @@ export default function AdminProfilePage() {
                 type="email"
                 disabled
                 value={user?.email || ""}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 text-xs cursor-not-allowed"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 bg-lilac-50 text-slate-400 text-xs cursor-not-allowed"
               />
             </div>
 
@@ -130,22 +130,22 @@ export default function AdminProfilePage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 (555) 000-0000"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
             <button
               type="submit"
               disabled={savingProfile}
-              className="w-full py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold transition-all disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold transition-all disabled:opacity-50"
             >
               {savingProfile ? "Saving..." : "Save Profile Details"}
             </button>
           </form>
 
           {/* Change Password Form */}
-          <form onSubmit={handleChangePassword} className="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-4">
-            <h4 className="text-sm font-bold text-slate-900 pb-2 border-b border-slate-100 flex items-center gap-2">
+          <form onSubmit={handleChangePassword} className="p-6 rounded-3xl glass-panel space-y-4">
+            <h4 className="text-sm font-bold text-slate-900 pb-2 border-b border-lilac-100 flex items-center gap-2">
               <Lock className="w-4 h-4 text-slate-600" /> Change Password
             </h4>
 
@@ -157,7 +157,7 @@ export default function AdminProfilePage() {
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
@@ -169,14 +169,14 @@ export default function AdminProfilePage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className="w-full px-3 py-2 rounded-xl border border-lilac-200 text-xs focus:outline-none focus:ring-2 focus:ring-lilac-300/60"
               />
             </div>
 
             <button
               type="submit"
               disabled={changingPass}
-              className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all disabled:opacity-50"
+              className="w-full py-2.5 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 text-xs font-bold transition-all disabled:opacity-50"
             >
               {changingPass ? "Updating Password..." : "Update Password"}
             </button>

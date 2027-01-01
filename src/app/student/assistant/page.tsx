@@ -7,7 +7,7 @@ import { AIChatPanel } from "@/components/ai/AIChatPanel";
 export default function AssistantPage() {
   return (
     <DashboardLayout allowedRoles={["STUDENT", "TEACHER", "ADMIN"]}>
-      <div className="h-[calc(100vh-8rem)] min-h-[540px] max-w-4xl mx-auto rounded-2xl border border-slate-200/80 bg-white overflow-hidden">
+      <div className="h-[calc(100vh-9rem)] min-h-[540px] max-w-4xl mx-auto rounded-3xl glass-panel overflow-hidden animate-float-in">
         <AIChatPanel variant="page" />
       </div>
     </DashboardLayout>

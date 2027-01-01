@@ -12,6 +12,7 @@ import {
   Shield,
   Users,
 } from "lucide-react";
+import { LiquidBackdrop } from "@/components/ui/LiquidBackdrop";
 
 const portals = [
   {
@@ -51,35 +52,32 @@ export default function HomePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-slate-200 border-t-slate-900 rounded-full animate-spin" />
+      <div className="min-h-screen relative flex items-center justify-center">
+        <LiquidBackdrop />
+        <div className="relative z-10 w-7 h-7 border-2 border-white/60 border-t-lilac-950 rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 flex flex-col selection:bg-indigo-600 selection:text-white">
-      {/* Subtle top wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(99,102,241,0.09),transparent)]"
-      />
+    <div className="min-h-screen relative text-lilac-950 flex flex-col selection:bg-white selection:text-lilac-950">
+      <LiquidBackdrop />
 
-      {/* Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-100 bg-white/80 backdrop-blur-md">
+      {/* Floating Glass Header */}
+      <header className="sticky top-0 z-30 glass-nav">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center transition-transform group-hover:scale-105">
+          <Link href="/" className="flex items-center gap-2.5 group apple-press">
+            <div className="w-8 h-8 rounded-xl glass-pill-solid text-lilac-950 flex items-center justify-center">
               <BookOpen className="w-4 h-4" />
             </div>
-            <span className="font-semibold text-base tracking-tight text-slate-900">
+            <span className="font-semibold text-base tracking-tight text-lilac-950">
               LMS
             </span>
           </Link>
 
           <Link
             href="/login"
-            className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1"
+            className="glass-pill liquid-shine px-4 py-1.5 rounded-full text-sm font-medium text-lilac-950 flex items-center gap-1"
           >
             Sign in
             <ArrowUpRight className="w-4 h-4" />
@@ -90,58 +88,55 @@ export default function HomePage() {
       {/* Main */}
       <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-6">
         {/* Hero */}
-        <section className="pt-24 pb-20 sm:pt-32 sm:pb-28 text-center">
-          <p className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-slate-200 bg-white text-xs font-medium text-slate-600 mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
+        <section className="pt-20 pb-16 sm:pt-28 sm:pb-24 text-center">
+          <p className="animate-float-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-medium text-lilac-950 mb-8">
+            <span className="w-1.5 h-1.5 rounded-full bg-lilac-800" />
             Role-based academic platform
           </p>
 
-          <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.035em] text-slate-950 max-w-3xl mx-auto leading-[1.08]">
+          <h1 className="animate-float-in stagger-1 text-4xl sm:text-6xl font-semibold tracking-[-0.035em] text-lilac-950 max-w-3xl mx-auto leading-[1.08]">
             Simple, focused learning for modern campuses.
           </h1>
 
-          <p className="mt-6 text-base sm:text-lg text-slate-500 max-w-xl mx-auto leading-relaxed">
+          <p className="animate-float-in stagger-2 mt-6 text-base sm:text-lg text-lilac-900/80 max-w-xl mx-auto leading-relaxed">
             Courses, materials, assignments, and grades—organized cleanly for
             administrators, teachers, and students.
           </p>
 
-          <div className="mt-10 flex items-center justify-center gap-4">
+          <div className="animate-float-in stagger-3 mt-10 flex items-center justify-center gap-3.5">
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-sm font-medium transition-colors"
+              className="glass-pill-solid liquid-shine inline-flex items-center gap-2 px-7 py-3 rounded-full text-lilac-950 text-sm font-semibold"
             >
               Open portal
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href="#portals"
-              className="inline-flex items-center px-5 py-3 rounded-full border border-slate-200 hover:border-slate-300 bg-white text-slate-700 hover:text-slate-950 text-sm font-medium transition-colors"
+              className="glass-pill liquid-shine inline-flex items-center px-6 py-3 rounded-full text-lilac-950 text-sm font-medium"
             >
               Explore roles
             </a>
           </div>
         </section>
 
-        {/* Portals */}
-        <section
-          id="portals"
-          className="border-t border-slate-200/80 py-16 sm:py-20"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200/80">
-            {portals.map(({ icon: Icon, role, description, highlights }) => (
+        {/* Floating Liquid Glass Portal Cards */}
+        <section id="portals" className="pb-20 sm:pb-24">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {portals.map(({ icon: Icon, role, description, highlights }, idx) => (
               <div
                 key={role}
-                className="py-8 md:py-2 md:px-8 first:pt-0 md:first:pl-0 last:pb-0 md:last:pr-0 flex flex-col"
+                className={`animate-float-in stagger-${idx + 1} glass-panel glass-panel-hover rounded-3xl p-7 flex flex-col`}
               >
-                <div className="w-9 h-9 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 flex items-center justify-center mb-5">
+                <div className="w-10 h-10 rounded-2xl glass-pill-solid text-lilac-900 flex items-center justify-center mb-5">
                   <Icon className="w-4 h-4" />
                 </div>
 
-                <h2 className="text-base font-semibold text-slate-950 tracking-tight">
+                <h2 className="text-base font-semibold text-lilac-950 tracking-tight">
                   {role}
                 </h2>
 
-                <p className="mt-2 text-sm text-slate-500 leading-relaxed flex-1">
+                <p className="mt-2 text-sm text-lilac-900/75 leading-relaxed flex-1">
                   {description}
                 </p>
 
@@ -149,7 +144,7 @@ export default function HomePage() {
                   {highlights.map((item) => (
                     <span
                       key={item}
-                      className="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-100 text-[11px] font-medium text-slate-600"
+                      className="px-2.5 py-1 rounded-full bg-white/60 border border-white/80 text-[11px] font-medium text-lilac-900"
                     >
                       {item}
                     </span>
@@ -162,8 +157,8 @@ export default function HomePage() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-slate-100">
-        <div className="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <footer className="relative z-10 border-t border-white/35">
+        <div className="max-w-5xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-lilac-900/70">
           <span>© {new Date().getFullYear()} LMS</span>
           <span>Next.js · Prisma · TypeScript</span>
         </div>

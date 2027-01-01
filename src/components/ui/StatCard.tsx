@@ -27,19 +27,19 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "p-5 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300/80 transition-colors flex flex-col justify-between",
+        "glass-panel glass-panel-hover p-5 rounded-3xl flex flex-col justify-between",
         className
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-slate-500 truncate">{title}</span>
-        <div className="w-8 h-8 rounded-lg border border-slate-200/70 bg-slate-50 flex items-center justify-center shrink-0">
-          <Icon className="w-4 h-4 text-slate-600" />
+        <span className="text-xs font-medium text-lilac-900/70 truncate">{title}</span>
+        <div className="w-8 h-8 rounded-xl glass-pill-solid flex items-center justify-center shrink-0">
+          <Icon className="w-4 h-4 text-lilac-800" />
         </div>
       </div>
       <div className="mt-4">
         <div className="flex items-baseline gap-2 flex-wrap">
-          <span className="text-2xl sm:text-3xl font-semibold text-slate-950 tracking-[-0.03em]">
+          <span className="text-2xl sm:text-3xl font-semibold text-lilac-950 tracking-[-0.03em]">
             {value}
           </span>
           {trend && (

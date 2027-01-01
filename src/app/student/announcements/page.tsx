@@ -22,8 +22,8 @@ export default function StudentAnnouncementsPage() {
     <DashboardLayout allowedRoles={["STUDENT"]}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-slate-900 tracking-tight">Campus & Class Announcements</h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl font-semibold tracking-[-0.02em] text-lilac-950 tracking-tight">Campus & Class Announcements</h1>
+          <p className="text-xs text-lilac-900/80 mt-1">
             Stay updated with academic bulletins, schedule notices, and teacher communications.
           </p>
         </div>
@@ -34,14 +34,14 @@ export default function StudentAnnouncementsPage() {
               <div key={i} className="h-32 rounded-2xl bg-slate-200/70 animate-pulse" />
             ))
           ) : announcements.length === 0 ? (
-            <div className="p-12 text-center text-slate-400 bg-white rounded-2xl border border-slate-200">
+            <div className="p-12 text-center text-slate-400 bg-white rounded-2xl border border-lilac-200">
               No current announcements. Check back later for campus notices.
             </div>
           ) : (
             announcements.map((item) => (
               <div
                 key={item.id}
-                className="p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-slate-300 transition-all space-y-2.5"
+                className="p-6 rounded-3xl glass-panel hover:border-lilac-300 transition-all space-y-2.5"
               >
                 <div className="flex items-center gap-2">
                   <Badge
@@ -64,7 +64,7 @@ export default function StudentAnnouncementsPage() {
                   {item.content}
                 </p>
 
-                <p className="text-[11px] text-slate-400 pt-1 border-t border-slate-100">
+                <p className="text-[11px] text-slate-400 pt-1 border-t border-lilac-100">
                   Posted by <span className="font-semibold text-slate-700">{item.author?.name}</span> ({item.author?.role})
                 </p>
               </div>

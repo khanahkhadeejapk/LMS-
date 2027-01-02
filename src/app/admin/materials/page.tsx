@@ -13,8 +13,10 @@ import {
   Trash2,
   ExternalLink,
   BookOpen,
+  Sparkles,
 } from "lucide-react";
 import { formatDate, formatFileSize, getFileIconColor } from "@/lib/utils";
+import { MaterialSummarizerModal } from "@/components/ai/MaterialSummarizerModal";
 
 export default function AdminMaterialsPage() {
   const [materials, setMaterials] = useState<any[]>([]);
@@ -22,6 +24,7 @@ export default function AdminMaterialsPage() {
   const [search, setSearch] = useState("");
   const [fileTypeFilter, setFileTypeFilter] = useState("all");
   const [deletingMaterial, setDeletingMaterial] = useState<any>(null);
+  const [summarizingMaterial, setSummarizingMaterial] = useState<any>(null);
 
   const { showToast } = useToast();
 
@@ -172,6 +175,15 @@ export default function AdminMaterialsPage() {
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => setSummarizingMaterial(mat)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass-pill text-[11px] font-medium text-lilac-950"
+                            title="AI Study Pack: Revision Bullets, Flashcards, Definitions & Formulas"
+                          >
+                            <Sparkles className="w-3.5 h-3.5 text-lilac-700" />
+                            <span>Summarize</span>
+                          </button>
                           <a
                             href={mat.fileUrl}
                             download={mat.fileName}
@@ -196,6 +208,11 @@ export default function AdminMaterialsPage() {
             </table>
           </div>
         </div>
+
+        <MaterialSummarizerModal
+          material={summarizingMaterial}
+          onClose={() => setSummarizingMaterial(null)}
+        />
 
         {/* Delete Confirm */}
         <ConfirmDialog

@@ -12,14 +12,17 @@ import {
   Eye,
   BookOpen,
   FolderKanban,
+  Sparkles,
 } from "lucide-react";
 import { formatDate, formatFileSize, getFileIconColor } from "@/lib/utils";
+import { MaterialSummarizerModal } from "@/components/ai/MaterialSummarizerModal";
 
 export default function StudentMaterialsPage() {
   const [materials, setMaterials] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [fileTypeFilter, setFileTypeFilter] = useState("all");
+  const [summarizingMaterial, setSummarizingMaterial] = useState<any>(null);
 
   const { showToast } = useToast();
 
@@ -143,20 +146,35 @@ export default function StudentMaterialsPage() {
                   )}
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-lilac-100 flex items-center justify-between text-xs text-slate-400">
-                  <span>By {mat.uploadedBy?.name || "Teacher"}</span>
-                  <a
-                    href={mat.fileUrl}
-                    download={mat.fileName}
-                    className="px-3 py-1.5 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 font-bold transition-all flex items-center gap-1.5"
-                  >
-                    <Download className="w-3.5 h-3.5" /> Download
-                  </a>
+                <div className="pt-4 mt-4 border-t border-lilac-100 flex items-center justify-between gap-2 text-xs text-slate-400">
+                  <span className="truncate">By {mat.uploadedBy?.name || "Teacher"}</span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setSummarizingMaterial(mat)}
+                      className="px-2.5 py-1.5 rounded-xl glass-pill text-lilac-950 font-semibold flex items-center gap-1"
+                      title="AI Summary, Flashcards, Definitions & Formulas"
+                    >
+                      <Sparkles className="w-3.5 h-3.5 text-lilac-700" /> Summarize
+                    </button>
+                    <a
+                      href={mat.fileUrl}
+                      download={mat.fileName}
+                      className="px-3 py-1.5 rounded-xl glass-pill-lilac liquid-shine text-lilac-950 font-bold transition-all flex items-center gap-1.5"
+                    >
+                      <Download className="w-3.5 h-3.5" /> Download
+                    </a>
+                  </div>
                 </div>
               </div>
             ))
           )}
         </div>
+
+        <MaterialSummarizerModal
+          material={summarizingMaterial}
+          onClose={() => setSummarizingMaterial(null)}
+        />
       </div>
     </DashboardLayout>
   );
